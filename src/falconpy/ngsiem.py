@@ -811,8 +811,11 @@ class NGSIEM(ServiceClass):
               all
               falcon
               third-party
+        ids : str
+            ID of the dashboard to update.
         name : str
-            Name of the dashboard.
+            Name of the dashboard. Accepted for backward compatibility; the API identifies the
+            dashboard by ids.
         yaml_template : bytes
             LogScale dashboard YAML template content, see schema at https://schemas.humio.com/
         parameters : dict
@@ -829,16 +832,20 @@ class NGSIEM(ServiceClass):
         file_extended = {}
         if kwargs.get("search_domain", None):
             file_extended["search_domain"] = kwargs.get("search_domain")
+        if kwargs.get("ids", None):
+            file_extended["ids"] = kwargs.get("ids")
         if kwargs.get("name", None):
             file_extended["name"] = kwargs.get("name")
         if yaml_data:
             kwargs.pop("yaml_template", None)
+            # The API reads yaml_template only from a file part, and requests sends one only with a filename.
+            filename = file_extended.get("name", file_extended.get("ids", "dashboard"))
             returned = process_service_request(
                 calling_object=self,
                 endpoints=Endpoints,
                 operation_id="UpdateDashboardFromTemplate",
                 data=file_extended,
-                files=[("yaml_template", (None, yaml_data))],
+                files=[("yaml_template", (filename, yaml_data))],
                 params=parameters,
                 keywords=kwargs
                 )
@@ -1132,13 +1139,17 @@ class NGSIEM(ServiceClass):
             Dictionary object containing API response.
         """
         yaml_data = kwargs.get("yaml_template", None)
+        file_extended = {}
+        if kwargs.get("schema_validation_enabled", None) is not None:
+            file_extended["schema_validation_enabled"] = str(bool(kwargs.get("schema_validation_enabled"))).lower()
         if yaml_data:
             kwargs.pop("yaml_template", None)
             returned = process_service_request(
                 calling_object=self,
                 endpoints=Endpoints,
                 operation_id="TestParserFromTemplate",
-                files=[("yaml_template", (None, yaml_data))],
+                data=file_extended,
+                files=[("yaml_template", ("parser", yaml_data))],
                 params=parameters,
                 keywords=kwargs
                 )
@@ -1738,7 +1749,7 @@ class NGSIEM(ServiceClass):
                 endpoints=Endpoints,
                 operation_id="CreateSavedQuery",
                 data=file_extended,
-                files=[("yaml_template", (None, yaml_data))],
+                files=[("yaml_template", ("saved_query", yaml_data))],
                 params=parameters,
                 keywords=kwargs
                 )
@@ -1788,6 +1799,8 @@ class NGSIEM(ServiceClass):
         file_extended = {}
         if kwargs.get("search_domain", None):
             file_extended["search_domain"] = kwargs.get("search_domain")
+        if kwargs.get("ids", None):
+            file_extended["ids"] = kwargs.get("ids")
         if yaml_data:
             kwargs.pop("yaml_template", None)
             returned = process_service_request(
@@ -1795,7 +1808,7 @@ class NGSIEM(ServiceClass):
                 endpoints=Endpoints,
                 operation_id="UpdateSavedQueryFromTemplate",
                 data=file_extended,
-                files=[("yaml_template", (None, yaml_data))],
+                files=[("yaml_template", (file_extended.get("ids", "saved_query"), yaml_data))],
                 params=parameters,
                 keywords=kwargs
                 )
