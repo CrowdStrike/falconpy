@@ -513,3 +513,55 @@ class TestNGSIEMStartSearchBody:
         falcon.create_scheduled_report(footer_show_page_numbers="string", max_number_of_rows="string", paper_layout="string", paper_orientation="string", paper_size="string", show_description="string", show_export_date="string", show_parameters="string", show_title_frontpage="string", show_title_header="string", cron_expression="string", end_date="string", start_date="string", time_zone="string")
         falcon.update_scheduled_report(footer_show_page_numbers="string", max_number_of_rows="string", paper_layout="string", paper_orientation="string", paper_size="string", show_description="string", show_export_date="string", show_parameters="string", show_title_frontpage="string", show_title_header="string", cron_expression="string", end_date="string", start_date="string", time_zone="string")
         assert True
+
+
+class TestNGSIEMTemplateUploads:
+    """Every NGSIEM method that uploads a YAML template sends it as a file part, with its form fields.
+
+    Checks the encoded request body, not the keywords passed in: the API reads yaml_template only from a
+    file part, and requests encodes a part with no filename as a plain form field.
+    """
+
+    def _sent(self, monkeypatch, method, **kwargs):
+        """The request ``method`` would send, captured before it leaves the process."""
+        import requests
+        captured = {}
+
+        def fake_send(session, request, **_kwargs):
+            captured["request"] = request
+            response = Response()
+            response.status_code = 200
+            response._content = b'{"meta": {}, "resources": [], "errors": []}'
+            response.headers["Content-Type"] = "application/json"
+            response.request = request
+            return response
+
+        monkeypatch.setattr(requests.Session, "send", fake_send)
+        getattr(NGSIEM(access_token="offline-test"), method)(yaml_template=b"name: test\n", **kwargs)
+        return captured["request"].body
+
+    def test_template_uploads_are_file_parts(self, monkeypatch):
+        """yaml_template carries a filename in every template upload."""
+        calls = {
+            "create_dashboard_from_template": {"search_domain": "all", "name": "d"},
+            "update_dashboard_from_template": {"search_domain": "all", "ids": "abc"},
+            "create_saved_query": {"search_domain": "all"},
+            "update_saved_query_from_template": {"search_domain": "all", "ids": "abc"},
+            "test_parser_from_template": {},
+            "create_parser_from_template": {"repository": "r", "name": "p"},
+            "update_parser_from_template": {"repository": "r", "ids": "abc"},
+        }
+        for method, kwargs in calls.items():
+            body = self._sent(monkeypatch, method, **kwargs)
+            assert b'name="yaml_template"; filename="' in body, method
+
+    def test_updates_send_the_object_id(self, monkeypatch):
+        """Both template updates identify the object by ids, as the API expects."""
+        for method in ("update_dashboard_from_template", "update_saved_query_from_template"):
+            body = self._sent(monkeypatch, method, search_domain="all", ids="abc123")
+            assert b'name="ids"\r\n\r\nabc123' in body, method
+
+    def test_parser_test_sends_schema_validation(self, monkeypatch):
+        """schema_validation_enabled reaches the API as a form field."""
+        body = self._sent(monkeypatch, "test_parser_from_template", schema_validation_enabled=True)
+        assert b'name="schema_validation_enabled"\r\n\r\ntrue' in body
