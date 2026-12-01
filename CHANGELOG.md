@@ -211,6 +211,11 @@
     - `tests/test_user_management.py`
 
 ## Issues resolved
++ Fixed: The `id` keyword documented for _run_integration_task_admin_ and _run_integration_task_v2_ was accepted and then dropped, so both operations transmitted the literal `{}` path placeholder instead of the integration task ID. Every other operation in the family (_run_integration_task_, _update_integration_task_ and _delete_integration_task_) places the ID in the route, and the API declares `ID` as a required path parameter for all five. Both operations now validate the ID the same way their siblings do and pass it to the path, so a call that omits the ID returns a `400` result instead of issuing a request to a route the API does not serve.
+    - `aspm.py`
+    > Unit testing expanded to cover the integration task ID path parameter.
+    - `tests/test_aspm_path_id.py`
+
 + Fixed: A CA_BUNDLE path (file or directory of trusted certificates) provided to the `ssl_verify` keyword was silently discarded and replaced with `True` when passed to the constructor of the Uber Class (`APIHarnessV2`), the __OAuth2__ class, or any Service Class. Requests were then verified against the default trust store, breaking connectivity behind TLS-inspecting proxies and private CAs. This was a regression introduced in v1.3.0; the legacy Uber Class and v1.2.x Service Classes accepted a path. The constructor and the `ssl_verify` property setter now share the same handling: booleans and CA_BUNDLE paths (`str` or `os.PathLike`) are passed to requests, while empty strings and unsupported types fall back to `True` so verification is never disabled unintentionally. Closes #1521.
     - `_api_request/_request.py`
     - `_api_request/_request_connection.py`
