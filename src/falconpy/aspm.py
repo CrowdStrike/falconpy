@@ -2147,6 +2147,13 @@ class ASPM(ServiceClass):
         dict
             Dictionary object containing API response.
         """
+        target_id = kwargs.get("id", parameters.get("id", None))
+        if not target_id:
+            return generate_error_result(
+                message="You must provide the id keyword or parameter in order to use this operation.",
+                code=400
+                )
+
         if not body:
             body = aspm_integration_task_payload(kwargs)
 
@@ -2156,7 +2163,8 @@ class ASPM(ServiceClass):
             operation_id="RunIntegrationTaskAdmin",
             keywords=kwargs,
             params=parameters,
-            body=body
+            body=body,
+            path_id=target_id
             )
 
     @force_default(defaults=["parameters", "body"], default_types=["dict", "dict"])
@@ -2199,6 +2207,13 @@ class ASPM(ServiceClass):
         dict
             Dictionary object containing API response.
         """
+        target_id = kwargs.get("id", parameters.get("id", None))
+        if not target_id:
+            return generate_error_result(
+                message="You must provide the id keyword or parameter in order to use this operation.",
+                code=400
+                )
+
         if not body:
             body = aspm_integration_task_payload(kwargs)
 
@@ -2207,7 +2222,8 @@ class ASPM(ServiceClass):
             endpoints=Endpoints,
             operation_id="RunIntegrationTaskV2",
             keywords=kwargs,
-            params=parameters
+            params=parameters,
+            path_id=target_id
             )
 
     def get_integration_types(self: object) -> Union[Dict[str, Union[int, dict]], Result]:
