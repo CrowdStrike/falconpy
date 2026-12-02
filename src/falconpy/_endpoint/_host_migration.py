@@ -216,9 +216,21 @@ _host_migration_endpoints = [
       {
         "type": "string",
         "enum": [
+          "hostgroups|asc",
+          "hostgroups|desc",
+          "hostgroups",
           "status|asc",
           "status|desc",
           "status",
+          "target_cid|asc",
+          "target_cid|desc",
+          "target_cid",
+          "static_host_groups|asc",
+          "static_host_groups|desc",
+          "static_host_groups",
+          "hostname|asc",
+          "hostname|desc",
+          "hostname",
           "source_cid|asc",
           "source_cid|desc",
           "source_cid",
@@ -228,27 +240,15 @@ _host_migration_endpoints = [
           "id|asc",
           "id|desc",
           "id",
+          "created_time|asc",
+          "created_time|desc",
+          "created_time",
           "host_migration_id|asc",
           "host_migration_id|desc",
           "host_migration_id",
           "groups|asc",
           "groups|desc",
-          "groups",
-          "hostgroups|asc",
-          "hostgroups|desc",
-          "hostgroups",
-          "target_cid|asc",
-          "target_cid|desc",
-          "target_cid",
-          "created_time|asc",
-          "created_time|desc",
-          "created_time",
-          "static_host_groups|asc",
-          "static_host_groups|desc",
-          "static_host_groups",
-          "hostname|asc",
-          "hostname|desc",
-          "hostname"
+          "groups"
         ],
         "description": "The property to sort by.",
         "name": "sort",
@@ -256,9 +256,9 @@ _host_migration_endpoints = [
       },
       {
         "type": "string",
-        "description": "The filter expression that should be used to limit the results. Valid fields: status, "
-        "source_cid, migration_id, id, host_migration_id, groups, hostgroups, target_cid, created_time, "
-        "static_host_groups, hostname",
+        "description": "The filter expression that should be used to limit the results. Valid fields: id, "
+        "created_time, host_migration_id, groups, hostgroups, status, target_cid, static_host_groups, hostname, "
+        "source_cid, migration_id",
         "name": "filter",
         "in": "query"
       }
@@ -286,6 +286,15 @@ _host_migration_endpoints = [
       {
         "type": "string",
         "enum": [
+          "name|asc",
+          "name|desc",
+          "name",
+          "id|asc",
+          "id|desc",
+          "id",
+          "migration_id|asc",
+          "migration_id|desc",
+          "migration_id",
           "target_cid|asc",
           "target_cid|desc",
           "target_cid",
@@ -300,16 +309,7 @@ _host_migration_endpoints = [
           "created_by",
           "created_time|asc",
           "created_time|desc",
-          "created_time",
-          "name|asc",
-          "name|desc",
-          "name",
-          "id|asc",
-          "id|desc",
-          "id",
-          "migration_id|asc",
-          "migration_id|desc",
-          "migration_id"
+          "created_time"
         ],
         "description": "The property to sort by.",
         "name": "sort",
@@ -318,7 +318,7 @@ _host_migration_endpoints = [
       {
         "type": "string",
         "description": "The filter expression that should be used to limit the results. Valid fields: "
-        "created_time, name, id, migration_id, target_cid, status, migration_status, created_by",
+        "created_by, created_time, name, id, migration_id, target_cid, status, migration_status",
         "name": "filter",
         "in": "query"
       }
