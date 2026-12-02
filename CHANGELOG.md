@@ -1,3 +1,289 @@
+# Version 1.6.8
+## Added features and functionality
++ Updated: Updated the `agent_id` parameter description in the _aggregateDetectionsV1_ and _queryDetectionsV1_ operations, updated the `ids` parameter description in the _entitiesAgentsV1_ and _entitiesSessionActivityV1_ operations, updated the `id` parameter description in the _entitiesExecutionsV1_, _entitiesFileEventsV1_, _entitiesNetworkEventsV1_, and _entitiesProcessTreeV1_ operations, updated the `limit` parameter description in the _queryExecutionsV1_, _querySkillUsageV1_, and _queryToolUsageV1_ operations, and updated the `offset` parameter description in the _queryExecutionsV1_, _querySkillUsageV1_, and _queryToolUsageV1_ operations within the __AIDR__ service collection.
+    - `_endpoint/_aidr.py`
+    - `aidr.py`
+
++ Added: Added nine new operations to the __Browser Security__ service collection.
+    - _combined_query_audit_log_entries_
+    - _combined_query_browser_extensions_
+    - _get_audit_log_entries_
+    - _get_browser_extensions_
+    - _update_browser_rule_
+    - _delete_sensitive_data_profiles_
+    - _query_audit_log_entries_
+    - _query_browser_extensions_
+    - _query_rules_by_category_
+    - `_endpoint/_browser_security.py`
+    - `browser_security.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_browser_security.py`
+
++ Decommissioned: Decommissioned `GetAuditLogsMixin0` operation in the __Browser Security__ service collection.
+    - `_endpoint/_browser_security.py`
+    - `_endpoint/deprecated/_browser_security.py`
+    - `_endpoint/deprecated/_mapping.py`
+    - `browser_security.py`
+
++ Decommissioned: Decommissioned `QueryRulesMixin0` operation in the __Browser Security__ service collection.
+    - `_endpoint/_browser_security.py`
+    - `_endpoint/deprecated/_browser_security.py`
+    - `_endpoint/deprecated/_mapping.py`
+    - `browser_security.py`
+
++ Decommissioned: Decommissioned `UpdateRuleMixin0` operation in the __Browser Security__ service collection.
+    - `_endpoint/_browser_security.py`
+    - `_endpoint/deprecated/_browser_security.py`
+    - `_endpoint/deprecated/_mapping.py`
+    - `browser_security.py`
+
++ Added: Added seven new operations to the __Case Management__ service collection.
+    - _combined_case_comments_
+    - _combined_case_entities_
+    - _get_case_comments_
+    - _create_case_comment_
+    - _delete_case_comments_
+    - _update_case_comment_
+    - _queries_case_comments_
+    - `_endpoint/_case_management.py`
+    - `case_management.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_case_management.py`
+
++ Added: Added two new operations to the __Cloud Azure Registration__ service collection.
+    - _download_certificate_
+    - _refresh_certificate_
+    - `_endpoint/_cloud_azure_registration.py`
+    - `cloud_azure_registration.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_cloud_azure_registration.py`
+
++ Added: Added five new operations to the __Cloud Google Cloud Registration__ service collection.
+    - _get_user_scripts_download_
+    - _check_workspace_availability_
+    - _delete_workspace_registration_
+    - _post_workspace_infra_manager_script_
+    - _post_workspace_terraform_script_
+    - `_endpoint/_cloud_google_cloud_registration.py`
+    - `cloud_google_cloud_registration.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_cloud_google_cloud_registration.py`
+
++ Added: Added `cloud_security_registration_oci_download_script_v2` operation to the __Cloud OCI Registration__ service collection.
+    - _cloud_security_registration_oci_download_script_v2_
+    - `_endpoint/_cloud_oci_registration.py`
+    - `cloud_oci_registration.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_cloud_oci_registration.py`
+
++ Updated: Added `gws` as allowed `cloud_provider` value in the _GetRuleInputSchema_ and _GetEvaluationResult_ operations, updated the `filter` parameter description in the _QueryRule_ operation, and updated the `sort` parameter description in the _QueryRule_ operation within the __Cloud Policies__ service collection.
+    - `_endpoint/_cloud_policies.py`
+    - `cloud_policies.py`
+
++ Updated: Updated the `filter` parameter description in the _cloud_security_assets_queries_ operation and updated the `sort` parameter description in the _cloud_security_assets_queries_ operation within the __Cloud Security Assets__ service collection.
+    - `_endpoint/_cloud_security_assets.py`
+    - `cloud_security_assets.py`
+
++ Updated: Updated the `filter` parameter description in the _cloud_compliance_framework_posture_summaries_ and _cloud_compliance_rule_posture_summaries_ operations within the __Cloud Security Compliance__ service collection.
+    - `_endpoint/_cloud_security_compliance.py`
+    - `cloud_security_compliance.py`
+
++ Updated: Updated the `filter` parameter description in the _cspm_evaluations_combined_iom_by_rule_ and _cspm_evaluations_iom_queries_ operations and updated the `sort` parameter description in the _cspm_evaluations_iom_queries_ operation within the __Cloud Security Detections__ service collection.
+    - `_endpoint/_cloud_security_detections.py`
+    - `cloud_security_detections.py`
+
++ Added: Added four new operations to the __Code Security__ service collection.
+    - _get_pull_job_
+    - _list_scm_repositories_legacy_
+    - _list_scm_repository_branches_
+    - _create_pull_job_
+    - `_endpoint/_code_security.py`
+    - `code_security.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_code_security.py`
+
++ Updated: Updated the `filter` parameter description in the _AggregateImageCount_ and _ReadCombinedImagesExport_ operations and updated the `sort` parameter description in the _ReadCombinedImagesExport_ operation within the __Container Images__ service collection.
+    - `_endpoint/_container_images.py`
+    - `container_images.py`
+
++ Updated: Updated the `filter` parameter description in the _ReadVulnerabilityCountByActivelyExploited_, _ReadVulnerabilityCountByCPSRating_, _ReadVulnerabilityCountByCVSSScore_, _ReadVulnerabilityCountBySeverity_, _ReadVulnerabilityCount_, and _ReadCombinedVulnerabilities_ operations and updated the `sort` parameter description in the _ReadCombinedVulnerabilities_ operation within the __Container Vulnerabilities__ service collection.
+    - `_endpoint/_container_vulnerabilities.py`
+    - `container_vulnerabilities.py`
+
++ Added: Added two new operations to the __Custom Storage__ service collection.
+    - _batch_get_objects_
+    - _batch_get_objects_by_version_
+    - `_endpoint/_custom_storage.py`
+    - `custom_storage.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_custom_storage.py`
+
++ Updated: Updated the `filter` parameter description in the _queries_classification_get_v2_ and _queries_policy_get_v2_ operations and updated the `sort` parameter description in the _queries_classification_get_v2_ and _queries_policy_get_v2_ operations within the __Data Protection Configuration__ service collection.
+    - `_endpoint/_data_protection_configuration.py`
+    - `data_protection_configuration.py`
+
++ Updated: Added `include_deleted` as an allowed parameter in the _EntitiesEvalDatasetEntriesV1_ and _QueriesEvalDatasetEntriesV1_ operations within the __Eval Dataset Entries__ service collection.
+    - `_endpoint/_eval_dataset_entries.py`
+    - `eval_dataset_entries.py`
+
++ Updated: Added `cid` as an allowed parameter in the _combined_ecosystem_subsidiaries_ operation and added `id` as an allowed parameter in the _combined_ecosystem_subsidiaries_ operation within the __Exposure Management__ service collection.
+    - `_endpoint/_exposure_management.py`
+    - `exposure_management.py`
+
++ Added: Added two new operations to the __Falcon Container__ service collection.
+    - _handle_get_report_by_reference_
+    - _handle_get_report_by_scan_id_
+    - `_endpoint/_falcon_container.py`
+    - `falcon_container.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_falcon_container.py`
+
++ Added: Added three new operations to the __FDR__ service collection.
+    - _get_key_credentials_
+    - _create_key_credentials_
+    - _delete_key_credentials_
+    - `_endpoint/_fdr.py`
+    - `fdr.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_fdr.py`
+
++ Added: Added five new operations to the __Federated Connections__ service collection.
+    - _create_federated_connection_
+    - _update_federated_connection_
+    - _get_federated_connections_
+    - _delete_federated_connection_
+    - _query_federated_connections_
+    - `_endpoint/_federated_connections.py`
+    - `federated_connections.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_federated_connections.py`
+
++ Added: New __Forensics__ service collection with 24 operations.
+    - _get_hec_collection_counts_
+    - _get_combined_hec_collections_
+    - _get_combined_hec_collectors_
+    - _get_combined_hec_configs_
+    - _get_combined_hec_templates_
+    - _validate_hec_collection_
+    - _get_hec_collections_
+    - _update_hec_collections_
+    - _create_hec_collections_
+    - _delete_hec_collections_
+    - _deploy_hec_collector_
+    - _shutdown_hec_collectors_
+    - _get_hec_collectors_
+    - _download_hec_config_
+    - _validate_hec_config_
+    - _get_hec_configs_
+    - _upsert_hec_config_
+    - _create_hec_config_
+    - _delete_hec_config_
+    - _get_hec_templates_
+    - _search_hec_collections_
+    - _search_hec_collectors_
+    - _search_hec_configs_
+    - _search_hec_templates_
+    - `_endpoint/__init__.py`
+    - `_endpoint/_forensics.py`
+    - `_payload/__init__.py`
+    - `_payload/_forensics.py`
+    - `__init__.py`
+    - `forensics.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_forensics.py`
+
++ Updated: Added `device_policies.file-indexing.applied`, `device_policies.file-indexing.policy_id`, `device_policies.file-indexing.policy_type`, `device_policies.seraphic-browser.applied`, `device_policies.seraphic-browser.policy_id`, `device_policies.seraphic-browser.policy_type`, `fqdn` as allowed `sort` values in the _CombinedHiddenDevicesByFilter_ and _CombinedDevicesByFilter_ operations within the __Hosts__ service collection.
+    - `_endpoint/_hosts.py`
+    - `hosts.py`
+
++ Added: Added `AggregateHostDeploymentErrorsV1` operation to the __It Automation__ service collection.
+    - _aggregate_host_deployment_errors_
+    - `_endpoint/_it_automation.py`
+    - `it_automation.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_it_automation.py`
+
++ Updated: Updated the `sort` parameter description in the _CombinedKnowledgeBasesV1_ and _QueriesKnowledgeBasesV1_ operations within the __Knowledge Bases__ service collection.
+    - `_endpoint/_knowledge_bases.py`
+    - `knowledge_bases.py`
+
++ Updated: Updated the `filter` parameter description in the _ReadKubernetesIomByDateRange_ operation within the __Kubernetes Protection__ service collection.
+    - `_endpoint/_kubernetes_protection.py`
+    - `kubernetes_protection.py`
+
++ Added: Added ten new operations to the __NGSIEM__ service collection.
+    - _get_parser_dependencies_
+    - _list_fleet_configurations_
+    - _list_enrollment_tokens_
+    - _get_fleet_configuration_entities_
+    - _get_enrollment_token_entities_
+    - _create_enrollment_token_
+    - _delete_enrollment_tokens_
+    - _update_enrollment_tokens_
+    - _get_fleet_configuration_ids_
+    - _get_enrollment_token_ids_
+    - `_endpoint/_ngsiem.py`
+    - `ngsiem.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_ngsiem.py`
+
++ Added: Added two new operations to the __Oauth2__ service collection.
+    - _get_authorization_server_metadata_
+    - _oauth2_auth_
+    - `_endpoint/_oauth2.py`
+    - `oauth2.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_oauth2.py`
+
++ Updated: Updated the `q` parameter description in the _QueryQuarantineFiles_ operation within the __Quarantine__ service collection.
+    - `_endpoint/_quarantine.py`
+    - `quarantine.py`
+
++ Updated: Updated the `sort` parameter description in the _QueryRulesV1_ operation and updated the `secondarySort` parameter description in the _QueryRulesV1_ operation within the __Recon__ service collection.
+    - `_endpoint/_recon.py`
+    - `recon.py`
+
++ Added: Added eight new operations to the __SaaS Security__ service collection.
+    - _get_discovered_instances_
+    - _get_discovered_vendor_devices_
+    - _get_discovered_vendor_journal_v3_
+    - _create_discovered_vendor_journal_comment_v3_
+    - _get_discovered_vendors_
+    - _update_discovered_vendor_relevance_
+    - _save_integration_v3_
+    - _get_vendor_details_
+    - `_endpoint/_saas_security.py`
+    - `saas_security.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_saas_security.py`
+
++ Added: Added `create_scansMixin0` operation to the __Scanning Orchestrator__ service collection.
+    - _create_on_demand_scans_
+    - `_endpoint/_scanning_orchestrator.py`
+    - `scanning_orchestrator.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_scanning_orchestrator.py`
+
++ Updated: Updated the `sort` parameter description in the _QueriesSkillsV1_ operation within the __Skills__ service collection.
+    - `_endpoint/_skills.py`
+    - `skills.py`
+
++ Updated: Added `associated_ods_detection` as allowed `edge_type` value in the _combined_edges_get_ operation and added `on-demand-scan-detections`, `on_demand_scan_detection` as allowed `vertex_type` values in the _combined_summary_get_, _entities_vertices_get_, and _entities_vertices_getv2_ operations within the __Threatgraph__ service collection.
+    - `_endpoint/_threatgraph.py`
+    - `threatgraph.py`
+
++ Updated: Updated the `cid` parameter description in the _queriesRolesV1_ operation, updated the `user_uuid` parameter description in the _queriesRolesV1_ operation, and updated the `action` parameter description in the _queriesRolesV1_ operation within the __User Management__ service collection.
+    - `_endpoint/_user_management.py`
+    - `user_management.py`
+
++ Added: Added two new operations to the __Workflows__ service collection.
+    - _check_workflow_limits_
+    - _list_workflow_limits_
+    - `_endpoint/_workflows.py`
+    - `workflows.py`
+    > Unit testing expanded to complete code coverage.
+    - `tests/test_workflows.py`
+
 # Version 1.6.7
 ## Added features and functionality
 + Updated: Renamed the __AgenticStudio__ parent service collection to __Charlotte__, since every one of its sub-services requires a Charlotte AI scope, and added __Eval Cases__, __Eval Dataset Entries__, __Eval Datasets__, __Eval Evaluators__ and __Eval Runs__ to it. `AgenticStudio` remains available as a backward compatible alias, including from `falconpy.agentic_studio`.
