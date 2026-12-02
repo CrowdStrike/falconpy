@@ -801,6 +801,7 @@ def create_persisted_aggregation_payload(passed_keywords: dict) -> dict:
         "name",
         "query_ownership_type",
         "query_string",
+        "rollupable",
         "schedule",
         "search_domain",
         "static_fields",
@@ -1032,5 +1033,39 @@ def update_scheduled_report_payload(passed_keywords: dict) -> dict:
     for key in schedule_keys:
         if passed_keywords.get(key, None) is not None:
             returned_payload["schedule"][key] = passed_keywords.get(key)
+
+    return returned_payload
+
+
+def create_enrollment_token_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a CreateEnrollmentToken request.
+
+    {
+        "config_id": "string",
+        "expires_at": "string",
+        "name": "string"
+    }
+    """
+    returned_payload = {}
+    keys = ["config_id", "expires_at", "name"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    return returned_payload
+
+
+def update_enrollment_tokens_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a UpdateEnrollmentTokens request.
+
+    {
+        "config_id": "string"
+    }
+    """
+    returned_payload = {}
+    keys = ["config_id"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
 
     return returned_payload

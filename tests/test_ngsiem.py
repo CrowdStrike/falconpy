@@ -133,6 +133,16 @@ class TestNGSIEM:
                 show_title_header="string", cron_expression="string",
                 end_date="string", start_date="string",
                 time_zone="string"),
+            "CreateEnrollmentToken": falcon.create_enrollment_token(config_id="string", expires_at="string", name="string"),
+            "DeleteEnrollmentTokens": falcon.delete_enrollment_tokens(ids="12345678"),
+            "GetEnrollmentTokenEntities": falcon.get_enrollment_token_entities(ids="12345678"),
+            "GetEnrollmentTokenIDs": falcon.get_enrollment_token_ids(limit="string", offset="string"),
+            "GetFleetConfigurationEntities": falcon.get_fleet_configuration_entities(ids="12345678"),
+            "GetFleetConfigurationIDs": falcon.get_fleet_configuration_ids(limit="string", offset="string"),
+            "GetParserDependencies": falcon.get_parser_dependencies(ids="string", name="string"),
+            "ListEnrollmentTokens": falcon.list_enrollment_tokens(limit="string", offset="string"),
+            "ListFleetConfigurations": falcon.list_fleet_configurations(limit="string", offset="string"),
+            "UpdateEnrollmentTokens": falcon.update_enrollment_tokens(ids=["string"], config_id="string"),
         }
         for key in tests:
             if tests[key]["status_code"] not in AllowedResponses:
