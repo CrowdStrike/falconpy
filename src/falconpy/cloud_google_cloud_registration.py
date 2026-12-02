@@ -44,6 +44,8 @@ from ._payload import (
     cloud_google_registration_create_payload,
     cloud_registration_gcp_post_terraform_script_payload,
     generate_gcp_infra_manager_script_payload,
+    post_workspace_infra_manager_script_payload,
+    post_workspace_terraform_script_payload,
     )
 
 
@@ -668,8 +670,225 @@ class CloudGoogleCloudRegistration(ServiceClass):
             body=body
             )
 
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def check_workspace_availability(self: object,
+                                     parameters: dict = None,
+                                     **kwargs
+                                     ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Report whether a Google Workspace customer ID or organization ID is already registered.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cloud-google-cloud-registration/cloud-registration-gcp-check-workspace-availability
+
+        Keyword arguments
+        -----------------
+        customer_id : str
+            Google Workspace customer ID to check. A match blocks registration.
+        organization_id : str
+            Google Cloud organization ID to check. A match is registered only when its Google Workspace is
+            complete.
+        exclude_gcp_registration_id : str
+            Google Cloud registration ID being edited. A match on this registration is reported as
+            not registered.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="cloud_registration_gcp_check_workspace_availability",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def delete_workspace_registration(self: object,
+                                      parameters: dict = None,
+                                      **kwargs
+                                      ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Delete the Google Workspace registration attached to a Google Cloud Registration.
+
+        Delete the Google Workspace registration attached to a Google Cloud Registration, and returns the deleted Workspace
+        in the response body.
+
+        HTTP Method: DELETE
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cloud-google-cloud-registration/cloud-registration-gcp-delete-workspace-registration
+
+        Keyword arguments
+        -----------------
+        gcp_registration_id : str
+            Google Cloud Registration ID the Google Workspace is attached to.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="cloud_registration_gcp_delete_workspace_registration",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_user_scripts_download(self: object,
+                                  parameters: dict = None,
+                                  **kwargs
+                                  ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Return a script for customer to run in their cloud environment to grant access to their GCP environment as a.
+
+        Return a script for customer to run in their cloud environment to grant access to their GCP environment as a
+        downloadable attachment.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cloud-google-cloud-registration/cloud-registration-gcp-get-user-scripts-download
+
+        Keyword arguments
+        -----------------
+        parent_type : str
+            GCP parent type filter (organization, folder, project)
+        ids : list
+            Parent entity IDs to filter by; repeat the parameter for each ID.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="cloud_registration_gcp_get_user_scripts_download",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def post_workspace_infra_manager_script(self: object,
+                                            body: dict = None,
+                                            **kwargs
+                                            ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Generate Google Workspace Infrastructure Manager deployment commands.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cloud-google-cloud-registration/cloud-registration-gcp-post-workspace-infra-manager-script
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "resources": [
+                        {
+                            "gcp_registration_id": "string",
+                            "infra_manager_region": "string",
+                            "resource_name_prefix": "string",
+                            "resource_name_suffix": "string"
+                        }
+                    ]
+                }
+        resources : list
+            The resources value.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = post_workspace_infra_manager_script_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="cloud_registration_gcp_post_workspace_infra_manager_script",
+            body=body
+            )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def post_workspace_terraform_script(self: object,
+                                        body: dict = None,
+                                        **kwargs
+                                        ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Generate Google Workspace Terraform deployment scripts (zip file).
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cloud-google-cloud-registration/cloud-registration-gcp-post-workspace-terraform-script
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "resources": [
+                        {
+                            "gcp_registration_id": "string",
+                            "resource_name_prefix": "string",
+                            "resource_name_suffix": "string"
+                        }
+                    ]
+                }
+        resources : list
+            The resources value.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = post_workspace_terraform_script_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="cloud_registration_gcp_post_workspace_terraform_script",
+            body=body
+            )
+
+    cloud_registration_gcp_check_workspace_availability = check_workspace_availability
+    cloud_registration_gcp_delete_workspace_registration = delete_workspace_registration
     cloud_registration_gcp_get_entities = get_entities
+    cloud_registration_gcp_get_user_scripts_download = get_user_scripts_download
     cloud_registration_gcp_post_infra_manager_script = generate_gcp_infra_manager_script
+    cloud_registration_gcp_post_workspace_infra_manager_script = post_workspace_infra_manager_script
+    cloud_registration_gcp_post_workspace_terraform_script = post_workspace_terraform_script
     cloud_registration_gcp_trigger_health_check = trigger_health_check
     cloud_registration_gcp_get_registration = get_registration
     cloud_registration_gcp_put_registration = update_registration
