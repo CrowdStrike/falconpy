@@ -1375,12 +1375,8 @@ class Recon(ServiceClass):
             Ex: last_updated_timestamp|desc
             The keyword "secondarySort" will also be accepted for this value.
         sort : str
-            The property to sort by. FQL syntax.
-            Possible order by fields:
-                created_timestamp       last_updated_timestamp,
-                permissions             priority
-                template_priority       topic
-            (e.g. created_timestamp|asc, last_updated_timestamp|desc)
+            Possible order by fields: ai_summaries_risk_score_threshold,created_timestamp,last_upd
+            ated_timestamp,permissions,priority,template_priority,topic. Ex: last_updated_timestamp|desc.
 
         This method only supports keywords for providing arguments.
 
