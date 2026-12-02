@@ -223,5 +223,105 @@ _cloud_google_cloud_registration_endpoints = [
         "required": True
       }
     ]
+  ],
+  [
+    "cloud_registration_gcp_get_user_scripts_download",
+    "GET",
+    "/cloud-security-registration-google-cloud/entities/user-scripts-download/v1",
+    "Return a script for customer to run in their cloud environment to grant access to their GCP environment "
+    "as a downloadable attachment",
+    "cloud_google_cloud_registration",
+    [
+      {
+        "type": "string",
+        "description": "GCP parent type filter (organization, folder, project)",
+        "name": "parent_type",
+        "in": "query"
+      },
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "multi",
+        "description": "Parent entity IDs to filter by; repeat the parameter for each ID",
+        "name": "ids",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "cloud_registration_gcp_check_workspace_availability",
+    "GET",
+    "/cloud-security-registration-google-workspace/entities/availability/v1",
+    "Report whether a Google Workspace customer ID or organization ID is already registered",
+    "cloud_google_cloud_registration",
+    [
+      {
+        "type": "string",
+        "description": "Google Workspace customer ID to check. A match blocks registration.",
+        "name": "customer_id",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Google Cloud organization ID to check. A match is registered only when its Google "
+        "Workspace is complete.",
+        "name": "organization_id",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Google Cloud registration ID being edited. A match on this registration is reported as "
+        "not registered.",
+        "name": "exclude_gcp_registration_id",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "cloud_registration_gcp_delete_workspace_registration",
+    "DELETE",
+    "/cloud-security-registration-google-workspace/entities/registrations/v1",
+    "Deletes the Google Workspace registration attached to a Google Cloud Registration, and returns the "
+    "deleted Workspace in the response body. The Google Cloud Registration itself is not affected.",
+    "cloud_google_cloud_registration",
+    [
+      {
+        "type": "string",
+        "description": "Google Cloud Registration ID the Google Workspace is attached to",
+        "name": "gcp_registration_id",
+        "in": "query",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "cloud_registration_gcp_post_workspace_infra_manager_script",
+    "POST",
+    "/cloud-security-registration-google-workspace/entities/scripts-infra-manager/v1",
+    "Generate Google Workspace Infrastructure Manager deployment commands",
+    "cloud_google_cloud_registration",
+    [
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "cloud_registration_gcp_post_workspace_terraform_script",
+    "POST",
+    "/cloud-security-registration-google-workspace/entities/scripts-terraform/v1",
+    "Generate Google Workspace Terraform deployment scripts (zip file)",
+    "cloud_google_cloud_registration",
+    [
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
+      }
+    ]
   ]
 ]
