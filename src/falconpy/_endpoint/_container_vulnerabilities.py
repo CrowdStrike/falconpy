@@ -47,10 +47,11 @@ _container_vulnerabilities_endpoints = [
       {
         "type": "string",
         "description": "Filter vulnerabilities using a query in Falcon Query Language (FQL). Supported filter "
-        "fields:  ai_related  base_os  cid  container_id  container_running_status  containers_impacted_range  "
-        "cps_rating  cve_id  cvss_score  description  exploited_status_name  exploited_status  fix_status  image_digest"
-        "  image_id  images_impacted_range  include_base_image_vuln  index_digest  package_name_version  registry  "
-        "repository  severity  tag",
+        "fields:  ai_related  base_os  cid  cisa_kev_date_added  cisa_kev_date_due  container_id  "
+        "container_running_status  containers_impacted_range  cps_rating  cve_id  cvss_score  description  "
+        "exploited_status_name  exploited_status  fix_status  image_digest  image_id  images_impacted_range  "
+        "include_base_image_vuln  index_digest  is_on_cisa_kev  package_name_version  registry  repository  severity  "
+        "tag",
         "name": "filter",
         "in": "query"
       },
@@ -79,10 +80,11 @@ _container_vulnerabilities_endpoints = [
       {
         "type": "string",
         "description": "Filter vulnerabilities using a query in Falcon Query Language (FQL). Supported filter "
-        "fields:  ai_related  base_os  cid  container_id  container_running_status  containers_impacted_range  "
-        "cps_rating  cve_id  cvss_score  description  exploited_status_name  exploited_status  fix_status  image_digest"
-        "  image_id  images_impacted_range  include_base_image_vuln  index_digest  package_name_version  registry  "
-        "repository  severity  tag",
+        "fields:  ai_related  base_os  cid  cisa_kev_date_added  cisa_kev_date_due  container_id  "
+        "container_running_status  containers_impacted_range  cps_rating  cve_id  cvss_score  description  "
+        "exploited_status_name  exploited_status  fix_status  image_digest  image_id  images_impacted_range  "
+        "include_base_image_vuln  index_digest  is_on_cisa_kev  package_name_version  registry  repository  severity  "
+        "tag",
         "name": "filter",
         "in": "query"
       },
@@ -111,10 +113,11 @@ _container_vulnerabilities_endpoints = [
       {
         "type": "string",
         "description": "Filter vulnerabilities using a query in Falcon Query Language (FQL). Supported filter "
-        "fields:  ai_related  base_os  cid  container_id  container_running_status  containers_impacted_range  "
-        "cps_rating  cve_id  cvss_score  description  exploited_status_name  exploited_status  fix_status  image_digest"
-        "  image_id  images_impacted_range  include_base_image_vuln  index_digest  package_name_version  registry  "
-        "repository  severity  tag",
+        "fields:  ai_related  base_os  cid  cisa_kev_date_added  cisa_kev_date_due  container_id  "
+        "container_running_status  containers_impacted_range  cps_rating  cve_id  cvss_score  description  "
+        "exploited_status_name  exploited_status  fix_status  image_digest  image_id  images_impacted_range  "
+        "include_base_image_vuln  index_digest  is_on_cisa_kev  package_name_version  registry  repository  severity  "
+        "tag",
         "name": "filter",
         "in": "query"
       },
@@ -143,10 +146,11 @@ _container_vulnerabilities_endpoints = [
       {
         "type": "string",
         "description": "Filter vulnerabilities using a query in Falcon Query Language (FQL). Supported filter "
-        "fields:  ai_related  base_os  cid  container_id  container_running_status  containers_impacted_range  "
-        "cps_rating  cve_id  cvss_score  description  exploited_status_name  exploited_status  fix_status  image_digest"
-        "  image_id  images_impacted_range  include_base_image_vuln  index_digest  package_name_version  registry  "
-        "repository  severity  tag",
+        "fields:  ai_related  base_os  cid  cisa_kev_date_added  cisa_kev_date_due  container_id  "
+        "container_running_status  containers_impacted_range  cps_rating  cve_id  cvss_score  description  "
+        "exploited_status_name  exploited_status  fix_status  image_digest  image_id  images_impacted_range  "
+        "include_base_image_vuln  index_digest  is_on_cisa_kev  package_name_version  registry  repository  severity  "
+        "tag",
         "name": "filter",
         "in": "query"
       },
@@ -175,10 +179,11 @@ _container_vulnerabilities_endpoints = [
       {
         "type": "string",
         "description": "Filter vulnerabilities using a query in Falcon Query Language (FQL). Supported filter "
-        "fields:  ai_related  base_os  cid  container_id  container_running_status  containers_impacted_range  "
-        "cps_rating  cve_id  cvss_score  description  exploited_status_name  exploited_status  fix_status  image_digest"
-        "  image_id  images_impacted_range  include_base_image_vuln  index_digest  package_name_version  registry  "
-        "repository  severity  tag",
+        "fields:  ai_related  base_os  cid  cisa_kev_date_added  cisa_kev_date_due  container_id  "
+        "container_running_status  containers_impacted_range  cps_rating  cve_id  cvss_score  description  "
+        "exploited_status_name  exploited_status  fix_status  image_digest  image_id  images_impacted_range  "
+        "include_base_image_vuln  index_digest  is_on_cisa_kev  package_name_version  registry  repository  severity  "
+        "tag",
         "name": "filter",
         "in": "query"
       },
@@ -332,10 +337,11 @@ _container_vulnerabilities_endpoints = [
       {
         "type": "string",
         "description": "Filter vulnerabilities using a query in Falcon Query Language (FQL). Supported filter "
-        "fields:  ai_related  base_os  cid  container_id  container_running_status  containers_impacted_range  "
-        "cps_rating  cve_id  cvss_score  description  exploited_status_name  exploited_status  fix_status  image_digest"
-        "  image_id  images_impacted_range  include_base_image_vuln  index_digest  package_name_version  registry  "
-        "repository  severity  tag",
+        "fields:  ai_related  base_os  cid  cisa_kev_date_added  cisa_kev_date_due  container_id  "
+        "container_running_status  containers_impacted_range  cps_rating  cve_id  cvss_score  description  "
+        "exploited_status_name  exploited_status  fix_status  image_digest  image_id  images_impacted_range  "
+        "include_base_image_vuln  index_digest  is_on_cisa_kev  package_name_version  registry  repository  severity  "
+        "tag",
         "name": "filter",
         "in": "query"
       },
@@ -354,8 +360,9 @@ _container_vulnerabilities_endpoints = [
       },
       {
         "type": "string",
-        "description": "The fields to sort the records on. Supported columns:  cps_current_rating  cve_id  "
-        "cvss_score  description  images_impacted  packages_impacted  severity",
+        "description": "The fields to sort the records on. Supported columns:  cisa_kev_date_added  "
+        "cisa_kev_date_due  cps_current_rating  cve_id  cvss_score  description  images_impacted  is_on_cisa_kev  "
+        "packages_impacted  severity",
         "name": "sort",
         "in": "query"
       }

@@ -67,6 +67,7 @@ class MessageCenter(ServiceClass):
         *,
         body: Optional[str] = None,
         detections: Optional[list] = None,
+        due_date: Optional[str] = None,
         incidents: Optional[list] = None,
         malware_submission_id: Optional[str] = None,
         recon_rule_type: Optional[str] = None,

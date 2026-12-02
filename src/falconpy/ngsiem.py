@@ -83,6 +83,8 @@ from ._payload import (
     update_persisted_aggregation_payload,
     create_scheduled_report_payload,
     update_scheduled_report_payload,
+    create_enrollment_token_payload,
+    update_enrollment_tokens_payload,
     )
 from ._result import Result
 from ._service_class import ServiceClass
@@ -119,7 +121,16 @@ class NGSIEM(ServiceClass):
         lookup_file : str
             File to be uploaded. Binary data.  (CSV format)
         repository : str
-            Name of the repository.
+            Name of the view or repository (search domain) that holds the lookup file.
+            Common views for lookup files, with their name in Advanced Event Search in parentheses:
+            - search-all (All)
+            - investigate_view (Falcon)
+            - third-party (Third Party)
+            - falcon_for_it_view (IT Automation)
+            - audit_view (Query Audit)
+            The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend
+            on the subscriptions and permissions of the API client. Other repositories may also be available based on
+            customer-specific configuration.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -192,7 +203,16 @@ class NGSIEM(ServiceClass):
         Keyword arguments
         -----------------
         repository : str
-            Name of the repository.
+            Name of the view or repository (search domain) that holds the lookup file.
+            Common views for lookup files, with their name in Advanced Event Search in parentheses:
+            - search-all (All)
+            - investigate_view (Falcon)
+            - third-party (Third Party)
+            - falcon_for_it_view (IT Automation)
+            - audit_view (Query Audit)
+            The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend
+            on the subscriptions and permissions of the API client. Other repositories may also be available based on
+            customer-specific configuration.
         filename : str
             Name of the lookup file.
         parameters : dict
@@ -246,7 +266,16 @@ class NGSIEM(ServiceClass):
         Keyword arguments
         -----------------
         repository : str
-            Name of repository.
+            Name of the view or repository (search domain) that holds the lookup file.
+            Common views for lookup files, with their name in Advanced Event Search in parentheses:
+            - search-all (All)
+            - investigate_view (Falcon)
+            - third-party (Third Party)
+            - falcon_for_it_view (IT Automation)
+            - audit_view (Query Audit)
+            The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend
+            on the subscriptions and permissions of the API client. Other repositories may also be available based on
+            customer-specific configuration.
         namespace : str
             Name of namespace.
         package : str
@@ -308,7 +337,16 @@ class NGSIEM(ServiceClass):
         Keyword arguments
         -----------------
         repository : str
-            Name of repository.
+            Name of the view or repository (search domain) that holds the lookup file.
+            Common views for lookup files, with their name in Advanced Event Search in parentheses:
+            - search-all (All)
+            - investigate_view (Falcon)
+            - third-party (Third Party)
+            - falcon_for_it_view (IT Automation)
+            - audit_view (Query Audit)
+            The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend
+            on the subscriptions and permissions of the API client. Other repositories may also be available based on
+            customer-specific configuration.
         package : str
             Name of package.
         filename : str
@@ -409,7 +447,26 @@ class NGSIEM(ServiceClass):
         query_string : str
             Search query.
         repository : str (required)
-            Name of repository.
+            Name of the view or repository (search domain) to use.
+            Common views, with their name in Advanced Event Search in parentheses:
+            - search-all (All)
+            - investigate_view (Falcon)
+            - third-party (Third Party)
+            - falcon_for_it_view (IT Automation)
+            Additional views:
+            - forensics_view (Forensics)
+            - saas_security_view (SaaS Security)
+            - audit_view (Query Audit)
+            - risks_view (Risks)
+            - aidr_view (AIDR Prompts)
+            - aidr_metadata_view (AIDR Metadata)
+            - rtr_responses_view (RTR Sensor Responses)
+            - fcs_cloud_logs (FCS Cloud Logs)
+            - falcon_idp_view (Identity Protection)
+            - ai_gateway_view (AI Gateway)
+            The event_search_all view is deprecated and should not be queried, use search-all instead. Not every value of the
+            #repo field shown in results can be used here. The views available depend on the subscriptions and permissions of
+            the API client. Other repositories may also be available based on customer-specific configuration.
         search : str
             Search to perform. JSON formatted string. Can be used instead of body.
             Not required if using other keywords.
@@ -490,7 +547,26 @@ class NGSIEM(ServiceClass):
         Keyword arguments
         -----------------
         repository : str
-            Name of repository.
+            Name of the view or repository (search domain) to use.
+            Common views, with their name in Advanced Event Search in parentheses:
+            - search-all (All)
+            - investigate_view (Falcon)
+            - third-party (Third Party)
+            - falcon_for_it_view (IT Automation)
+            Additional views:
+            - forensics_view (Forensics)
+            - saas_security_view (SaaS Security)
+            - audit_view (Query Audit)
+            - risks_view (Risks)
+            - aidr_view (AIDR Prompts)
+            - aidr_metadata_view (AIDR Metadata)
+            - rtr_responses_view (RTR Sensor Responses)
+            - fcs_cloud_logs (FCS Cloud Logs)
+            - falcon_idp_view (Identity Protection)
+            - ai_gateway_view (AI Gateway)
+            The event_search_all view is deprecated and should not be queried, use search-all instead. Not every value of the
+            #repo field shown in results can be used here. The views available depend on the subscriptions and permissions of
+            the API client. Other repositories may also be available based on customer-specific configuration.
         id : str
             ID of the query. String. Can be used instead of search_id keyword.
         search_id : str
@@ -559,7 +635,26 @@ class NGSIEM(ServiceClass):
         Keyword arguments
         -----------------
         repository : str
-            Name of repository.
+            Name of the view or repository (search domain) to use.
+            Common views, with their name in Advanced Event Search in parentheses:
+            - search-all (All)
+            - investigate_view (Falcon)
+            - third-party (Third Party)
+            - falcon_for_it_view (IT Automation)
+            Additional views:
+            - forensics_view (Forensics)
+            - saas_security_view (SaaS Security)
+            - audit_view (Query Audit)
+            - risks_view (Risks)
+            - aidr_view (AIDR Prompts)
+            - aidr_metadata_view (AIDR Metadata)
+            - rtr_responses_view (RTR Sensor Responses)
+            - fcs_cloud_logs (FCS Cloud Logs)
+            - falcon_idp_view (Identity Protection)
+            - ai_gateway_view (AI Gateway)
+            The event_search_all view is deprecated and should not be queried, use search-all instead. Not every value of the
+            #repo field shown in results can be used here. The views available depend on the subscriptions and permissions of
+            the API client. Other repositories may also be available based on customer-specific configuration.
         id : str
             ID of the query. String. Can be used instead of search_id keyword.
         search_id : str
@@ -4108,6 +4203,8 @@ class NGSIEM(ServiceClass):
             Ownership type (defaults to 'Organization' if not specified; valid values: 'Organization', 'User')
         query_string : str
             LogScale query.
+        rollupable : str
+            Whether PA should be rollupable for future rollup functionality (defaults to false if not specified). Boolean.
         schedule : dict
             Schedule configuration.
         search_domain : str
@@ -4700,6 +4797,402 @@ class NGSIEM(ServiceClass):
             body=body
             )
 
+    @force_default(defaults=["body"], default_types=["dict"])
+    def create_enrollment_token(self: object,
+                                body: dict = None,
+                                **kwargs
+                                ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Create enrollment token.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/ngsiem/CreateEnrollmentToken
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "config_id": "string",
+                    "expires_at": "string",
+                    "name": "string"
+                }
+        config_id : str
+            (Optional) Configuration ID to assign to this token. Can be set later if omitted.
+        expires_at : str
+            (Optional) Expiration timestamp in RFC 3339 format (UTC). Uses system default if omitted.
+        name : str
+            (Required) The name of the enrollment token - must be unique.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = create_enrollment_token_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="CreateEnrollmentToken",
+            body=body
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def delete_enrollment_tokens(self: object,
+                                 *args,
+                                 parameters: dict = None,
+                                 **kwargs
+                                 ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Delete one or more enrollment tokens by ID.
+
+        HTTP Method: DELETE
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/ngsiem/DeleteEnrollmentTokens
+
+        Keyword arguments
+        -----------------
+        ids : str or list[str]
+            enrollment token ID value(s) to delete. Supports single or multiple IDs for bulk delete, up to 100 per request.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        Arguments
+        ---------
+        When not specified, the first argument to this method is assumed to be 'ids'.
+        All others are ignored.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="DeleteEnrollmentTokens",
+            keywords=kwargs,
+            params=handle_single_argument(args, parameters, "ids")
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_enrollment_token_entities(self: object,
+                                      *args,
+                                      parameters: dict = None,
+                                      **kwargs
+                                      ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Get enrollment token(s) by ID (entities endpoint).
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/ngsiem/GetEnrollmentTokenEntities
+
+        Keyword arguments
+        -----------------
+        ids : str or list[str]
+            enrollment token ID value(s)
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        Arguments
+        ---------
+        When not specified, the first argument to this method is assumed to be 'ids'.
+        All others are ignored.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="GetEnrollmentTokenEntities",
+            keywords=kwargs,
+            params=handle_single_argument(args, parameters, "ids")
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_enrollment_token_ids(self: object,
+                                 parameters: dict = None,
+                                 **kwargs
+                                 ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Get enrollment token IDs only (queries endpoint for pagination).
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/ngsiem/GetEnrollmentTokenIDs
+
+        Keyword arguments
+        -----------------
+        limit : str
+            maximum number of results to return.
+        offset : str
+            number of results to offset the returned results by.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="GetEnrollmentTokenIDs",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_fleet_configuration_entities(self: object,
+                                         *args,
+                                         parameters: dict = None,
+                                         **kwargs
+                                         ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Get fleet configuration(s) by ID.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/ngsiem/GetFleetConfigurationEntities
+
+        Keyword arguments
+        -----------------
+        ids : str or list[str]
+            fleet configuration ID value(s). Supports single or multiple IDs, up to 100 per request.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        Arguments
+        ---------
+        When not specified, the first argument to this method is assumed to be 'ids'.
+        All others are ignored.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="GetFleetConfigurationEntities",
+            keywords=kwargs,
+            params=handle_single_argument(args, parameters, "ids")
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_fleet_configuration_ids(self: object,
+                                    parameters: dict = None,
+                                    **kwargs
+                                    ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Get fleet configuration IDs only (queries endpoint for pagination).
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/ngsiem/GetFleetConfigurationIDs
+
+        Keyword arguments
+        -----------------
+        limit : str
+            maximum number of results to return.
+        offset : str
+            number of results to offset the returned results by.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="GetFleetConfigurationIDs",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_parser_dependencies(self: object,
+                                parameters: dict = None,
+                                **kwargs
+                                ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Show which active correlation rules read the fields and tag values of one parser.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/ngsiem/GetParserDependencies
+
+        Keyword arguments
+        -----------------
+        ids : str
+            ID of the parser. Provide ids or name, not both.
+        name : str
+            Name of the parser, as in the LogScale #type field. Provide ids or name, not both.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="GetParserDependencies",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def list_enrollment_tokens(self: object,
+                               parameters: dict = None,
+                               **kwargs
+                               ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """List enrollment tokens with offset/limit pagination.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/ngsiem/ListEnrollmentTokens
+
+        Keyword arguments
+        -----------------
+        limit : str
+            maximum number of results to return.
+        offset : str
+            number of results to offset the returned results by.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="ListEnrollmentTokens",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def list_fleet_configurations(self: object,
+                                  parameters: dict = None,
+                                  **kwargs
+                                  ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """List fleet configurations with offset/limit pagination.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/ngsiem/ListFleetConfigurations
+
+        Keyword arguments
+        -----------------
+        limit : str
+            maximum number of results to return.
+        offset : str
+            number of results to offset the returned results by.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="ListFleetConfigurations",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["body", "parameters"], default_types=["dict", "dict"])
+    def update_enrollment_tokens(self: object,
+                                 body: dict = None,
+                                 parameters: dict = None,
+                                 **kwargs
+                                 ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Update the configuration assignment of one or more enrollment tokens by ID.
+
+        HTTP Method: PATCH
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/ngsiem/UpdateEnrollmentTokens
+
+        Keyword arguments
+        -----------------
+        ids : list
+            enrollment token ID value(s) to update. Supports single or multiple IDs, up to 100 per request; every ID
+            receives the same configuration assignment.
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "config_id": "string"
+                }
+        config_id : str
+            (Optional) Configuration ID to assign to the token. Omit field or set to null to unassign current configuration.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = update_enrollment_tokens_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="UpdateEnrollmentTokens",
+            keywords=kwargs,
+            params=parameters,
+            body=body
+            )
+
     addDashboardLabels = add_dashboard_labels
     addFileLabels = add_file_labels
     addSavedQueryLabels = add_saved_query_labels
@@ -4721,14 +5214,23 @@ class NGSIEM(ServiceClass):
     BulkUpdatePersistedAggregations = bulk_update_persisted_aggregations
     BulkUpdateSavedQueriesFromTemplate = bulk_update_saved_queries_from_template
     bulkUpdateSavedQueryLabels = bulk_update_saved_query_labels
+    CreateEnrollmentToken = create_enrollment_token
     CreateParserExtension = create_parser_extension
     CreatePersistedAggregation = create_persisted_aggregation
     CreateScheduledReport = create_scheduled_report
+    DeleteEnrollmentTokens = delete_enrollment_tokens
     DeletePersistedAggregation = delete_persisted_aggregation
     DeleteScheduledReport = delete_scheduled_report
+    GetEnrollmentTokenEntities = get_enrollment_token_entities
+    GetEnrollmentTokenIDs = get_enrollment_token_ids
+    GetFleetConfigurationEntities = get_fleet_configuration_entities
+    GetFleetConfigurationIDs = get_fleet_configuration_ids
+    GetParserDependencies = get_parser_dependencies
     GetParserRollbackOptions = get_parser_rollback_options
     GetPersistedAggregation = get_persisted_aggregation
     GetScheduledReport = get_scheduled_report
+    ListEnrollmentTokens = list_enrollment_tokens
+    ListFleetConfigurations = list_fleet_configurations
     ListPersistedAggregations = list_persisted_aggregations
     ListScheduledReports = query_scheduled_reports
     removeDashboardLabels = remove_dashboard_labels
@@ -4736,6 +5238,7 @@ class NGSIEM(ServiceClass):
     removeSavedQueryLabels = remove_saved_query_labels
     RollbackParser = rollback_parser
     updateDashboardLabels = update_dashboard_labels
+    UpdateEnrollmentTokens = update_enrollment_tokens
     updateFileLabels = update_file_labels
     UpdateParserExtension = update_parser_extension
     UpdatePersistedAggregation = update_persisted_aggregation

@@ -196,6 +196,7 @@ class Recon(ServiceClass):
     def create_rules(
         self,
         *,
+        ai_summaries_risk_score_threshold: Optional[str] = None,
         breach_monitor_only: Optional[bool] = None,
         breach_monitoring_enabled: Optional[bool] = None,
         exposed_data_match_type: Optional[str] = None,
@@ -224,6 +225,7 @@ class Recon(ServiceClass):
     def update_rules(
         self,
         *,
+        ai_summaries_risk_score_threshold: Optional[str] = None,
         breach_monitor_only: Optional[bool] = None,
         breach_monitoring_enabled: Optional[bool] = None,
         exposed_data_match_type: Optional[str] = None,
@@ -234,6 +236,7 @@ class Recon(ServiceClass):
         permissions: Optional[str] = None,
         pir_ids: Optional[Union[str, List[str]]] = None,
         priority: Optional[str] = None,
+        status: Optional[str] = None,
         substring_matching_enabled: Optional[bool] = None,
         tsq_match_edit_distance: Optional[str] = None,
         body: Optional[dict] = None,

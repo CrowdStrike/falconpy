@@ -40,7 +40,7 @@ class TestDeviceControlPolicy:
                                                                                   group_id="12345678943413135245"
                                                                                   ),
             "set_device_control_policies_precedence": falcon.setDeviceControlPoliciesPrecedence(ids="12345678", platform_name="Windows"),
-#            "get_device_control_policies": falcon.getDeviceControlPolicies(ids='12345678'),
+            "get_device_control_policies": falcon.getDeviceControlPolicies(ids='12345678'),
             "get_device_control_policies_v2": falcon.get_policies_v2(ids='12345678'),
             "create_device_control_policies": falcon.createDeviceControlPolicies(clone_id="12345678",
                                                                                  description="whatever",

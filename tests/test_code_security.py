@@ -40,6 +40,14 @@ class TestCodeSecurity:
                                                                      state="string"),
             "RegisterSCMApp": falcon.register_scm_app(app_id="string", installation_id="string", org="string",
                                                       private_key="string", webhook_secret="string"),
+            "CreatePullJob": falcon.create_pull_job(ref="string"),
+            "CreatePullJobWithPathParam": falcon.create_pull_job(repository_id="12345678", ref="string"),
+            "GetPullJob": falcon.get_pull_job(),
+            "GetPullJobWithPathParam": falcon.get_pull_job(pull_job_id="12345678"),
+            "ListSCMRepositoriesLegacy": falcon.list_scm_repositories_legacy(filter="string", sort="string", limit=1,
+                offset=1),
+            "ListSCMRepositoryBranches": falcon.list_scm_repository_branches(),
+            "ListSCMRepositoryBranchesWithPathParam": falcon.list_scm_repository_branches(repository_id="12345678"),
         }
         for key in tests:
             if tests[key]["status_code"] not in AllowedResponses:

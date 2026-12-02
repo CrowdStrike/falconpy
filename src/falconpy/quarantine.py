@@ -315,11 +315,8 @@ class Quarantine(ServiceClass):
             first_behavior                max_confidence
             last_behavior                 max_severity
         q : str
-            Match phrase_prefix query criteria, searches all filter string fields.
-            sha256                 hostname
-            state                  username
-            paths.path             date_updated
-            paths.state            date_created
+            Full-text match query criteria; matches any word against all string fields (such as sha256, state, paths.path,
+            paths.state, hostname, username). Date fields are not included.
         limit : int
             The maximum number of records to return in this response. Integer.
             Use with the offset parameter to manage pagination of results.

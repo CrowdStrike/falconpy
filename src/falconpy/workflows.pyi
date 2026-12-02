@@ -63,6 +63,7 @@ class Workflows(ServiceClass):
         id: Optional[str] = None,
         sanitize: Optional[bool] = None,
         include_mocks: Optional[bool] = None,
+        include_sharing_options: Optional[bool] = None,
         version: Optional[int] = None,
         parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
@@ -83,8 +84,11 @@ class Workflows(ServiceClass):
         Definition: Optional[dict] = None,
         change_log: Optional[str] = None,
         enabled: Optional[bool] = None,
+        exposed_as_activity: Optional[bool] = None,
         flight_control: Optional[dict] = None,
         id: Optional[str] = None,
+        invoker_bindings: Optional[dict] = None,
+        project_id: Optional[str] = None,
         body: Optional[dict] = None,
         parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
@@ -242,12 +246,33 @@ class Workflows(ServiceClass):
         parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
+    def check_workflow_limits(
+        self,
+        *,
+        trigger_id: Optional[str] = None,
+        cid: Optional[str] = None,
+        definition_id: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def list_workflow_limits(
+        self,
+        *,
+        trigger_id: Optional[str] = None,
+        cid: Optional[str] = None,
+        condition: Optional[str] = None,
+        definition_id: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
     WorkflowActivitiesCombined = search_activities
     WorkflowDefinitionsCombined = search_definitions
     WorkflowActivitiesContentCombined = search_activities_content
     WorkflowDefinitionsDelete = workflow_definitions_delete
     delete_definitions = workflow_definitions_delete
     WorkflowExecutionsCombined = search_executions
+    WorkflowLimitsCheck = check_workflow_limits
+    WorkflowLimitsList = list_workflow_limits
     WorkflowSystemDefinitionsDeProvision = deprovision
     WorkflowSystemDefinitionsPromote = promote
     WorkflowSystemDefinitionsProvision = provision

@@ -284,6 +284,15 @@ _workflows_endpoints = [
         "in": "query"
       },
       {
+        "type": "boolean",
+        "default": False,
+        "description": "when enabled, includes the workflow's sharing options (invoker_bindings and "
+        "exposed_as_activity) in the exported YAML, so that importing it shares the new workflow the same way. Only on-"
+        "demand workflows have sharing options; exposed_as_activity is omitted if it was never set.",
+        "name": "include_sharing_options",
+        "in": "query"
+      },
+      {
         "type": "integer",
         "description": "version of the definition to export (e.g. 0 for draft); omit for active/published",
         "name": "version",
@@ -670,6 +679,73 @@ _workflows_endpoints = [
     ]
   ],
   [
+    "WorkflowLimitsCheck",
+    "GET",
+    "/workflows/entities/workflow-limits/check/v1",
+    "Check workflow limit status for a trigger: current counts, configured limits and available capacity for "
+    "the caller's CID or one of its flight control child CIDs",
+    "workflows",
+    [
+      {
+        "type": "string",
+        "description": "Trigger ID",
+        "name": "trigger_id",
+        "in": "query",
+        "required": True
+      },
+      {
+        "type": "string",
+        "description": "CID to report on; defaults to the caller's CID. A flight control parent may pass one "
+        "of its child CIDs",
+        "name": "cid",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Definition ID to exclude from the counts, e.g. the workflow being edited",
+        "name": "definition_id",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "WorkflowLimitsList",
+    "GET",
+    "/workflows/entities/workflow-limits/workflows/v1",
+    "List the workflows that count toward a trigger's workflow limit for the caller's CID or one of its flight "
+    "control child CIDs",
+    "workflows",
+    [
+      {
+        "type": "string",
+        "description": "Trigger ID",
+        "name": "trigger_id",
+        "in": "query",
+        "required": True
+      },
+      {
+        "type": "string",
+        "description": "CID to report on; defaults to the caller's CID. A flight control parent may pass one "
+        "of its child CIDs",
+        "name": "cid",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Only list workflows matching this condition (tier) of the trigger, for example "
+        "sub_hourly or hourly for scheduled workflows",
+        "name": "condition",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Definition ID to exclude from the counts, e.g. the workflow being edited",
+        "name": "definition_id",
+        "in": "query"
+      }
+    ]
+  ],
+  [
     "v1_child_executions_query",
     "GET",
     "/workflows/queries/child-executions/v1",
@@ -755,9 +831,7 @@ _workflows_endpoints = [
     "POST",
     "/workflows/entities/execute/internal/v1",
     "DECOMMISSIONED: Executes an on-demand Workflow - internal workflows permitted, the body is JSON used to "
-
     "trigger the execution, the response the execution ID(s)",
-
     "workflows",
     [
       {
@@ -767,9 +841,7 @@ _workflows_endpoints = [
         },
         "collectionFormat": "csv",
         "description": "CID(s) to execute on. This can be a child if this is a flight control enabled "
-
         "definition. If unset the definition CID is used.",
-
         "name": "execution_cid",
         "in": "query"
       },
@@ -798,9 +870,7 @@ _workflows_endpoints = [
       {
         "type": "integer",
         "description": "Used to record the execution depth to help limit execution loops when a workflow "
-
         "triggers another. The maximum depth is 4.",
-
         "name": "depth",
         "in": "query"
       },

@@ -74,18 +74,19 @@ class ContainerVulnerabilities(ServiceClass):
         filter : str
             Filter vulnerabilities using a query in Falcon Query Language (FQL). String.
             Supported filters:
-              ai_related                  fix_status
-              base_os                     image_digest
-              cid                         image_id
-              container_id                images_impacted_range
-              container_running_status    include_base_image_vuln
-              containers_impacted_range   index_digest
-              cps_rating                  package_name_version
-              cve_id                      registry
-              cvss_score                  repository
-              description                 severity
-              exploited_status            tag
-              exploited_status_name
+              ai_related                   base_os
+              cid                          cisa_kev_date_added
+              cisa_kev_date_due            container_id
+              container_running_status     containers_impacted_range
+              cps_rating                   cve_id
+              cvss_score                   description
+              exploited_status             exploited_status_name
+              fix_status                   image_digest
+              image_id                     images_impacted_range
+              include_base_image_vuln      index_digest
+              is_on_cisa_kev               package_name_version
+              registry                     repository
+              severity                     tag
         limit : int
             The upper-bound on the number of records to retrieve.
         offset : int
@@ -127,18 +128,19 @@ class ContainerVulnerabilities(ServiceClass):
         filter : str
             Filter vulnerabilities using a query in Falcon Query Language (FQL). String.
             Supported filters:
-              ai_related                  fix_status
-              base_os                     image_digest
-              cid                         image_id
-              container_id                images_impacted_range
-              container_running_status    include_base_image_vuln
-              containers_impacted_range   index_digest
-              cps_rating                  package_name_version
-              cve_id                      registry
-              cvss_score                  repository
-              description                 severity
-              exploited_status            tag
-              exploited_status_name
+              ai_related                   base_os
+              cid                          cisa_kev_date_added
+              cisa_kev_date_due            container_id
+              container_running_status     containers_impacted_range
+              cps_rating                   cve_id
+              cvss_score                   description
+              exploited_status             exploited_status_name
+              fix_status                   image_digest
+              image_id                     images_impacted_range
+              include_base_image_vuln      index_digest
+              is_on_cisa_kev               package_name_version
+              registry                     repository
+              severity                     tag
         limit : int
             The upper-bound on the number of records to retrieve.
         offset : int
@@ -180,18 +182,19 @@ class ContainerVulnerabilities(ServiceClass):
         filter : str
             Filter vulnerabilities using a query in Falcon Query Language (FQL). String.
             Supported filters:
-              ai_related                  fix_status
-              base_os                     image_digest
-              cid                         image_id
-              container_id                images_impacted_range
-              container_running_status    include_base_image_vuln
-              containers_impacted_range   index_digest
-              cps_rating                  package_name_version
-              cve_id                      registry
-              cvss_score                  repository
-              description                 severity
-              exploited_status            tag
-              exploited_status_name
+              ai_related                   base_os
+              cid                          cisa_kev_date_added
+              cisa_kev_date_due            container_id
+              container_running_status     containers_impacted_range
+              cps_rating                   cve_id
+              cvss_score                   description
+              exploited_status             exploited_status_name
+              fix_status                   image_digest
+              image_id                     images_impacted_range
+              include_base_image_vuln      index_digest
+              is_on_cisa_kev               package_name_version
+              registry                     repository
+              severity                     tag
         limit : int
             The upper-bound on the number of records to retrieve.
         offset : int
@@ -233,18 +236,19 @@ class ContainerVulnerabilities(ServiceClass):
         filter : str
             Filter vulnerabilities using a query in Falcon Query Language (FQL). String.
             Supported filters:
-              ai_related                  fix_status
-              base_os                     image_digest
-              cid                         image_id
-              container_id                images_impacted_range
-              container_running_status    include_base_image_vuln
-              containers_impacted_range   index_digest
-              cps_rating                  package_name_version
-              cve_id                      registry
-              cvss_score                  repository
-              description                 severity
-              exploited_status            tag
-              exploited_status_name
+              ai_related                   base_os
+              cid                          cisa_kev_date_added
+              cisa_kev_date_due            container_id
+              container_running_status     containers_impacted_range
+              cps_rating                   cve_id
+              cvss_score                   description
+              exploited_status             exploited_status_name
+              fix_status                   image_digest
+              image_id                     images_impacted_range
+              include_base_image_vuln      index_digest
+              is_on_cisa_kev               package_name_version
+              registry                     repository
+              severity                     tag
         limit : int
             The upper-bound on the number of records to retrieve.
         offset : int
@@ -285,18 +289,19 @@ class ContainerVulnerabilities(ServiceClass):
         filter : str
             Filter vulnerabilities using a query in Falcon Query Language (FQL). String.
             Supported filters:
-              ai_related                  fix_status
-              base_os                     image_digest
-              cid                         image_id
-              container_id                images_impacted_range
-              container_running_status    include_base_image_vuln
-              containers_impacted_range   index_digest
-              cps_rating                  package_name_version
-              cve_id                      registry
-              cvss_score                  repository
-              description                 severity
-              exploited_status            tag
-              exploited_status_name
+              ai_related                   base_os
+              cid                          cisa_kev_date_added
+              cisa_kev_date_due            container_id
+              container_running_status     containers_impacted_range
+              cps_rating                   cve_id
+              cvss_score                   description
+              exploited_status             exploited_status_name
+              fix_status                   image_digest
+              image_id                     images_impacted_range
+              include_base_image_vuln      index_digest
+              is_on_cisa_kev               package_name_version
+              registry                     repository
+              severity                     tag
         limit : int
             The upper-bound on the number of records to retrieve.
         offset : int
@@ -507,18 +512,19 @@ class ContainerVulnerabilities(ServiceClass):
         filter : str
             Filter vulnerabilities using a query in Falcon Query Language (FQL). String.
             Supported filters:
-              ai_related                  fix_status
-              base_os                     image_digest
-              cid                         image_id
-              container_id                images_impacted_range
-              container_running_status    include_base_image_vuln
-              containers_impacted_range   index_digest
-              cps_rating                  package_name_version
-              cve_id                      registry
-              cvss_score                  repository
-              description                 severity
-              exploited_status            tag
-              exploited_status_name
+              ai_related                   base_os
+              cid                          cisa_kev_date_added
+              cisa_kev_date_due            container_id
+              container_running_status     containers_impacted_range
+              cps_rating                   cve_id
+              cvss_score                   description
+              exploited_status             exploited_status_name
+              fix_status                   image_digest
+              image_id                     images_impacted_range
+              include_base_image_vuln      index_digest
+              is_on_cisa_kev               package_name_version
+              registry                     repository
+              severity                     tag
         limit : int
             The upper-bound on the number of records to retrieve.
         offset : int
@@ -526,10 +532,11 @@ class ContainerVulnerabilities(ServiceClass):
         sort : str
             The fields to sort the records on. String.
             Supported columns:
-              cps_current_rating    images_impacted
-              cve_id                packages_impacted
-              cvss_score            severity
-              description
+              cisa_kev_date_added    cisa_kev_date_due
+              cps_current_rating     cve_id
+              cvss_score             description
+              images_impacted        is_on_cisa_kev
+              packages_impacted      severity
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 

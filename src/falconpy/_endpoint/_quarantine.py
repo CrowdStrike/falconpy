@@ -132,8 +132,8 @@ _quarantine_endpoints = [
       },
       {
         "type": "string",
-        "description": "Match phrase_prefix query criteria; included fields: _all (all filter string fields), "
-        "sha256, state, paths.path, paths.state, hostname, username, date_updated, date_created.",
+        "description": "Full-text match query criteria; matches any word against all string fields (such as "
+        "sha256, state, paths.path, paths.state, hostname, username). Date fields are not included.",
         "name": "q",
         "in": "query"
       }

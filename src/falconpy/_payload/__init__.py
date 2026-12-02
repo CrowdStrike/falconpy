@@ -37,27 +37,53 @@ from ._browser_security import (
     add_url_domain_list_payload,
     apply_agent_tasks_payload,
     classify_domains_payload,
+    combined_query_audit_log_entries_payload,
+    combined_query_browser_extensions_payload,
     create_destination_group_payload,
     create_sensitive_data_profile_payload,
     deactivate_agents_payload,
+    query_audit_log_entries_payload,
+    query_browser_extensions_payload,
     query_combined_seraphic_agents_payload,
     query_destination_groups_payload,
+    query_rules_by_category_payload,
     query_sensitive_data_profiles_payload,
     query_seraphic_agents_payload,
     query_seraphic_rules_payload,
+    update_browser_rule_payload,
     update_destination_group_payload,
     update_sensitive_data_profile_payload,
     update_seraphic_rule_payload,
     )
 from ._cloud_security_assets import cloud_security_assets_entities_post_payload
 from ._cloud_security_detections import cspm_evaluations_iom_entities_post_payload
-from ._code_security import exchange_github_app_code_payload, register_scm_app_payload
+from ._code_security import (
+    create_pull_job_payload,
+    exchange_github_app_code_payload,
+    register_scm_app_payload,
+    )
 from ._eval_dataset_entries import create_eval_dataset_entry_payload, update_eval_dataset_entry_payload
 from ._eval_datasets import create_eval_dataset_payload, update_eval_dataset_payload
 from ._eval_evaluators import create_eval_evaluator_payload, update_eval_evaluator_payload
 from ._eval_runs import create_eval_run_payload, perform_eval_run_action_payload
 from ._falcon_id import update_third_party_passkey_registry_payload
-from ._federated_connections import patch_federated_connections_config_payload, post_federated_connections_config_payload
+from ._fdr import create_key_credentials_payload
+from ._federated_connections import (
+    create_federated_connection_payload,
+    patch_federated_connections_config_payload,
+    post_federated_connections_config_payload,
+    update_federated_connection_payload,
+    )
+from ._forensics import (
+    create_hec_collections_payload,
+    create_hec_config_payload,
+    deploy_hec_collector_payload,
+    shutdown_hec_collectors_payload,
+    update_hec_collections_payload,
+    upsert_hec_config_payload,
+    validate_hec_collection_payload,
+    validate_hec_config_payload,
+    )
 from ._generic import (
     generic_payload_list,
     aggregate_payload,
@@ -101,8 +127,10 @@ from ._case_management import (
     case_management_rtr_recent_file_payload,
     case_management_sla_payload,
     case_management_template_payload,
+    create_case_comment_payload,
     entities_merge_post_v1_payload,
     specified_case_payload,
+    update_case_comment_payload,
     update_case_payload,
     )
 from ._host_group import host_group_create_payload, host_group_update_payload
@@ -131,21 +159,25 @@ from ._recon import (
 from ._malquery import malquery_exact_search_payload, malquery_hunt_payload, malquery_fuzzy_payload
 from ._cloud_aws_registration import cloud_aws_registration_payload
 from ._cloud_azure_registration import (
-    cloud_azure_registration_payload,
     cloud_azure_registration_create_payload,
     cloud_azure_registration_legacy_payload,
+    cloud_azure_registration_payload,
     cloud_registration_azure_create_suppressions_payload,
-    cloud_registration_azure_update_suppressions_payload
+    cloud_registration_azure_update_suppressions_payload,
+    refresh_certificate_payload,
     )
 from ._cloud_google_cloud_registration import (
     cloud_google_registration_create_payload,
     cloud_registration_gcp_post_terraform_script_payload,
     generate_gcp_infra_manager_script_payload,
+    post_workspace_infra_manager_script_payload,
+    post_workspace_terraform_script_payload,
     )
 from ._cloud_oci_registration import (
+    cloud_oci_create_payload,
     cloud_oci_refresh_payload,
     cloud_oci_validate_payload,
-    cloud_oci_create_payload
+    cloud_security_registration_oci_download_script_v2_payload,
     )
 from ._cloud_policies import (
     cloud_policies_rule_assign_payload,
@@ -200,6 +232,7 @@ from ._ioa_exclusions import (
     ioa_ss_default_exclusion_payload
     )
 from ._it_automation import (
+    aggregate_host_deployment_errors_payload,
     aggregate_patch_deployment_configs_payload,
     aggregate_patch_deployment_executions_payload,
     aggregate_patch_host_deployments_payload,
@@ -257,6 +290,7 @@ from ._ngsiem import (
     bulk_update_persisted_aggregations_payload,
     bulk_update_saved_queries_from_template_payload,
     bulk_update_saved_query_labels_payload,
+    create_enrollment_token_payload,
     create_parser_extension_payload,
     create_persisted_aggregation_payload,
     create_scheduled_report_payload,
@@ -270,6 +304,7 @@ from ._ngsiem import (
     ngsiem_search_payload,
     rollback_parser_payload,
     update_dashboard_labels_payload,
+    update_enrollment_tokens_payload,
     update_file_labels_payload,
     update_parser_extension_payload,
     update_persisted_aggregation_payload,
@@ -280,12 +315,20 @@ from ._prevention_policy import prevention_policy_payload
 from ._saas_security import (
     create_app_journal_comment_payload,
     create_check_journal_comment_payload,
+    create_discovered_vendor_journal_comment_v3_payload,
     create_user_journal_comment_payload,
     restore_affected_entity_payload,
+    save_integration_v3_payload,
     set_check_impact_payload,
     set_check_param_payload,
+    update_discovered_vendor_relevance_payload,
     )
-from ._scanning_orchestrator import create_schedules_payload, trigger_scan_by_schedule_payload, update_schedules_payload
+from ._scanning_orchestrator import (
+    create_on_demand_scans_payload,
+    create_schedules_payload,
+    trigger_scan_by_schedule_payload,
+    update_schedules_payload,
+    )
 from ._sensor_update_policy import sensor_policy_payload, maintenance_token_payload
 from ._response_policy import response_policy_payload
 from ._real_time_response import command_payload, data_payload
@@ -495,5 +538,21 @@ __all__ = [
     "aggregate_patch_host_deployments_payload", "create_patch_deployment_config_payload",
     "update_patch_deployment_config_payload", "create_scheduled_report_payload",
     "update_scheduled_report_payload", "set_check_impact_payload",
-    "get_permission_groups_payload", "get_permissions_payload"
+    "get_permission_groups_payload", "get_permissions_payload",
+    "combined_query_audit_log_entries_payload", "combined_query_browser_extensions_payload",
+    "query_audit_log_entries_payload", "query_browser_extensions_payload",
+    "query_rules_by_category_payload", "update_browser_rule_payload",
+    "create_case_comment_payload", "update_case_comment_payload",
+    "refresh_certificate_payload", "post_workspace_infra_manager_script_payload",
+    "post_workspace_terraform_script_payload", "cloud_security_registration_oci_download_script_v2_payload",
+    "create_pull_job_payload", "create_key_credentials_payload",
+    "create_federated_connection_payload", "update_federated_connection_payload",
+    "create_hec_collections_payload", "create_hec_config_payload",
+    "deploy_hec_collector_payload", "shutdown_hec_collectors_payload",
+    "update_hec_collections_payload", "upsert_hec_config_payload",
+    "validate_hec_collection_payload", "validate_hec_config_payload",
+    "aggregate_host_deployment_errors_payload", "create_enrollment_token_payload",
+    "update_enrollment_tokens_payload", "create_discovered_vendor_journal_comment_v3_payload",
+    "save_integration_v3_payload", "update_discovered_vendor_relevance_payload",
+    "create_on_demand_scans_payload"
 ]

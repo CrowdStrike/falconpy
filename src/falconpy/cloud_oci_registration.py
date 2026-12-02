@@ -37,7 +37,12 @@ For more information, please refer to <https://unlicense.org>
 """
 from typing import Dict, Union
 from ._util import force_default, process_service_request, handle_single_argument
-from ._payload import cloud_oci_refresh_payload, cloud_oci_validate_payload, cloud_oci_create_payload
+from ._payload import (
+    cloud_oci_refresh_payload,
+    cloud_oci_validate_payload,
+    cloud_oci_create_payload,
+    cloud_security_registration_oci_download_script_v2_payload,
+    )
 from ._result import Result
 from ._service_class import ServiceClass
 from ._endpoint._cloud_oci_registration import _cloud_oci_registration_endpoints as Endpoints
@@ -71,17 +76,17 @@ class CloudOCIRegistration(ServiceClass):
         filter : str
             FQL (Falcon Query Language) string for filtering results. String.
             Allowed filters:
-              tenancy_name      created_at
-              home_region       updated_at
-              key_age           tenancy_ocid
-              overall_status
+              created_at           home_region
+              key_age              overall_status
+              registration_name    tenancy_name
+              tenancy_ocid         updated_at
         sort : str
             Field and direction for sorting results. String.
             Allowed sort fields:
-                tenancy_name        created_at
-                home_region         updated_at
-                key_age             tenancy_ocid
-                overall_status
+                created_at           home_region
+                key_age              overall_status
+                registration_name    tenancy_name
+                tenancy_ocid         updated_at
         next_token : str
             Token for cursor-based pagination. String. Currently unsupported.
         limit : int
@@ -431,6 +436,54 @@ class CloudOCIRegistration(ServiceClass):
             calling_object=self,
             endpoints=Endpoints,
             operation_id="cloud_security_registration_oci_download_script",
+            body=body
+            )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def cloud_security_registration_oci_download_script_v2(self: object,
+                                                           body: dict = None,
+                                                           **kwargs
+                                                           ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Generate OCI deployment script zip with optional parameter overrides for the modify workflow.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cloud-oci-registration/cloud-security-registration-oci-download-script-v2
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "resources": [
+                        {
+                            "group_name": "string",
+                            "policy_name": "string",
+                            "tenancy_ocid": "string",
+                            "user_email": "string",
+                            "user_name": "string"
+                        }
+                    ]
+                }
+        resources : list
+            The resources value.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = cloud_security_registration_oci_download_script_v2_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="cloud_security_registration_oci_download_script_v2",
             body=body
             )
 

@@ -158,8 +158,7 @@ class AIDR(ServiceClass):
         time_range : str
             Lookback period (e.g., 7d, 24h). Max 90d.
         agent_id : str
-            Filter by agent ID (see endpoint notes: some use the 64-hex AIAgent.Id, detections use the 32-hex
-            SensorId)
+            Filter by the detection's agent host: the 32-hex SensorId (aid) from queryAgentsV1 — NOT the agent Id
         product : str
             Filter by AI product name (e.g., CLAUDE_CODE, CURSOR)
         parameters : dict
@@ -481,8 +480,8 @@ class AIDR(ServiceClass):
         Keyword arguments
         -----------------
         ids : str or list[str]
-            One or more AIAgent IDs (repeatable: ids=A&ids=B). This is the 64-hex content hash from the Id field of
-            queryAgentsV1 — NOT the 32-hex SensorId.
+            One or more agent IDs (repeatable: ids=A&ids=B). Use the Id value from queryAgentsV1, an opaque record token — NOT
+            the 32-hex SensorId.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -561,8 +560,9 @@ class AIDR(ServiceClass):
         Keyword arguments
         -----------------
         id : str
-            A session ID (AgenticSessionId from queryExecutionsV1 or queryAgentSessionsV1). Returns the process invocation(s)
-            for that session; add context_process_id to narrow to a single execution.
+            A session ID: AgenticSessionId from queryExecutionsV1, or Cim.AIAgentSession.sessionId from queryAgentSessionsV1
+            (the same value). Pass it exactly as returned, including any sess- prefix. Returns the process invocation(s) for
+            that session; add context_process_id to narrow to a single execution.
         context_process_id : str
             Narrow an execution to a single process invocation (ContextProcessId from queryExecutionsV1).
         parameters : dict
@@ -601,7 +601,8 @@ class AIDR(ServiceClass):
         -----------------
         id : str or list[str]
             A session ID. Accepts either the AgenticSessionId from queryExecutionsV1 (resolved automatically) or a ThreatGraph
-            vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID.
+            vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID. An unknown
+            session ID returns an empty result.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -680,7 +681,8 @@ class AIDR(ServiceClass):
         -----------------
         id : str or list[str]
             A session ID. Accepts either the AgenticSessionId from queryExecutionsV1 (resolved automatically) or a ThreatGraph
-            vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID.
+            vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID. An unknown
+            session ID returns an empty result.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -718,8 +720,9 @@ class AIDR(ServiceClass):
         Keyword arguments
         -----------------
         id : str
-            A session ID. Accepts either the AgenticSessionId from queryExecutionsV1 (resolved automatically) or a
-            ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID.
+            A session ID. Accepts either the AgenticSessionId from queryExecutionsV1 (resolved automatically) or a ThreatGraph
+            vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID. An unknown
+            session ID returns an empty result.
         depth : int
             Process tree depth (1=direct spawns, 2=grandchildren, 3=max). Default 2.
         parameters : dict
@@ -757,9 +760,10 @@ class AIDR(ServiceClass):
         Keyword arguments
         -----------------
         ids : str or list[str]
-            One or more session IDs (repeatable). Accepts either the AgenticSessionId from queryExecutionsV1 (resolved to a
-            graph vertex automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id} (aid = the session's aid; the
-            sess- prefix is stripped)
+            One or more session IDs: repeat the parameter (ids=a&ids=b), values are not comma-split. Accepts either the
+            AgenticSessionId from queryExecutionsV1 (resolved to a graph vertex automatically) or a ThreatGraph vertex key
+            aisess:{aid}:{session_id} (aid = the session's aid; the sess- prefix is stripped). Unknown IDs are omitted from the
+            result.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -1055,8 +1059,7 @@ class AIDR(ServiceClass):
         time_range : str
             Lookback period (e.g., 7d, 24h). Max 90d.
         agent_id : str
-            Filter by agent ID (see endpoint notes: some use the 64-hex AIAgent.Id, detections use the 32-hex
-            SensorId)
+            Filter by the detection's agent host: the 32-hex SensorId (aid) from queryAgentsV1 — NOT the agent Id
         product : str
             Filter by AI product name (e.g., CLAUDE_CODE, CURSOR)
         parameters : dict
@@ -1093,9 +1096,9 @@ class AIDR(ServiceClass):
         Keyword arguments
         -----------------
         limit : int
-            Maximum number of results to return (1-500, default 50)
+            Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200
         offset : int
-            Pagination offset (0-1000)
+            Pagination offset (0-400). Narrow time_range to page further
         time_range : str
             Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
         session_id : str
@@ -1209,7 +1212,7 @@ class AIDR(ServiceClass):
 
         Swagger URL
         -----------
-        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/aidr-events/queryPromptsV1
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/aidr/queryPromptsV1
 
         Keyword arguments
         -----------------
@@ -1257,9 +1260,9 @@ class AIDR(ServiceClass):
         Keyword arguments
         -----------------
         limit : int
-            Maximum number of results to return (1-500, default 50)
+            Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200
         offset : int
-            Pagination offset (0-1000)
+            Pagination offset (0-400). Narrow time_range to page further
         time_range : str
             Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
         name : str
@@ -1343,9 +1346,9 @@ class AIDR(ServiceClass):
         Keyword arguments
         -----------------
         limit : int
-            Maximum number of results to return (1-500, default 50)
+            Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200
         offset : int
-            Pagination offset (0-1000)
+            Pagination offset (0-400). Narrow time_range to page further
         time_range : str
             Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
         tool_name : str

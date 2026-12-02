@@ -838,10 +838,10 @@ _data_protection_configuration_endpoints = [
     [
       {
         "type": "string",
-        "description": "Filter results by specific attributes , allowed attributes are "
-        "[properties.content_patterns_operator properties.protection_mode name created_by modified_at "
-        "properties.content_patterns properties.evidence_duplication_enabled properties.file_types "
-        "properties.sensitivity_labels properties.web_sources created_at modified_by]",
+        "description": "Filter results by specific attributes , allowed attributes are [properties.file_types "
+        "properties.sensitivity_labels cid name modified_by modified_at properties.content_patterns "
+        "properties.content_patterns_operator properties.protection_mode properties.web_sources created_at created_by "
+        "properties.evidence_duplication_enabled]",
         "name": "filter",
         "in": "query"
       },
@@ -864,7 +864,7 @@ _data_protection_configuration_endpoints = [
       },
       {
         "type": "string",
-        "description": "The property to sort by, allowed fields are :[name created_at modified_at]",
+        "description": "The property to sort by, allowed fields are :[created_at modified_at name]",
         "name": "sort",
         "in": "query"
       }
@@ -1153,27 +1153,27 @@ _data_protection_configuration_endpoints = [
       },
       {
         "type": "string",
-        "description": "Filter results by specific attributes , allowed attributes are "
-        "[properties.enable_context_inspection properties.similarity_threshold "
-        "properties.enable_end_user_notifications_unsupported_browser properties.besplash_custom_message "
-        "properties.be_paste_clipboard_min_size properties.evidence_storage_free_disk_perc "
-        "properties.max_file_size_to_inspect is_enabled is_default created_by properties.be_paste_clipboard_max_size "
-        "properties.screen_capture_duration_post_event properties.enable_ocr properties.block_all_data_access "
-        "properties.enable_clipboard_web_origin properties.evidence_duplication_enabled_default "
-        "properties.be_upload_timeout_duration_seconds properties.be_paste_clipboard_min_size_unit "
-        "properties.evidence_storage_max_size properties.enable_screen_capture properties.enable_print_monitor "
-        "properties.min_confidence_level properties.allow_notifications properties.custom_block_notification "
-        "properties.besplash_enabled properties.be_paste_timeout_response "
-        "properties.be_paste_clipboard_over_size_behaviour_block properties.euj_dialog_timeout "
-        "properties.screen_capture_duration_pre_event properties.inspection_depth "
-        "properties.browsers_without_active_extension properties.network_inspection_exclude_list_v2 precedence "
-        "created_at modified_at properties.similarity_detection properties.block_notifications "
-        "properties.evidence_download_enabled properties.evidence_encrypted_enabled properties.classifications "
-        "properties.enable_content_inspection properties.max_file_size_to_inspect_unit "
-        "properties.network_inspection_files_exceeding_size_limit properties.be_upload_timeout_response "
-        "properties.be_paste_timeout_duration_milliseconds properties.be_paste_clipboard_max_size_unit description "
-        "modified_by host_groups properties.enable_clipboard_inspection properties.custom_allow_notification "
-        "properties.enable_network_inspection properties.be_exclude_domains properties.besplash_message_source name]",
+        "description": "Filter results by specific attributes , allowed attributes are [created_by "
+        "properties.enable_content_inspection properties.min_confidence_level "
+        "properties.enable_end_user_notifications_unsupported_browser properties.evidence_download_enabled "
+        "properties.besplash_custom_message properties.evidence_storage_max_size "
+        "properties.screen_capture_duration_post_event cid description precedence is_default modified_at "
+        "properties.enable_context_inspection properties.max_file_size_to_inspect_unit properties.block_all_data_access "
+        " properties.similarity_detection properties.similarity_threshold properties.besplash_message_source "
+        "properties.be_paste_timeout_duration_milliseconds properties.be_paste_clipboard_max_size_unit "
+        "properties.evidence_storage_free_disk_perc properties.euj_dialog_timeout "
+        "properties.screen_capture_duration_pre_event host_groups properties.inspection_depth "
+        "properties.custom_block_notification properties.besplash_enabled properties.enable_print_monitor name "
+        "is_enabled created_at modified_by properties.browsers_without_active_extension properties.block_notifications "
+        "properties.classifications properties.be_paste_clipboard_min_size properties.custom_allow_notification "
+        "properties.evidence_duplication_enabled_default properties.be_paste_clipboard_max_size "
+        "properties.max_file_size_to_inspect properties.enable_ocr properties.network_inspection_exclude_list_v2 "
+        "properties.enable_clipboard_web_origin properties.allow_notifications properties.evidence_encrypted_enabled "
+        "properties.network_inspection_files_exceeding_size_limit properties.enable_screen_capture "
+        "properties.enable_clipboard_inspection properties.enable_network_inspection properties.be_exclude_domains "
+        "properties.be_upload_timeout_duration_seconds properties.be_upload_timeout_response "
+        "properties.be_paste_timeout_response properties.be_paste_clipboard_min_size_unit "
+        "properties.be_paste_clipboard_over_size_behaviour_block]",
         "name": "filter",
         "in": "query"
       },
@@ -1196,7 +1196,7 @@ _data_protection_configuration_endpoints = [
       },
       {
         "type": "string",
-        "description": "The property to sort by, allowed fields are :[name precedence created_at modified_at]",
+        "description": "The property to sort by, allowed fields are :[created_at modified_at name precedence]",
         "name": "sort",
         "in": "query"
       }

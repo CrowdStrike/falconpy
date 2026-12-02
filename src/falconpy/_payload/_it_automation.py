@@ -1110,3 +1110,90 @@ def update_patch_deployment_config_payload(passed_keywords: dict) -> dict:  # py
             returned_payload["user_notification_options"][key] = passed_keywords.get(key)
 
     return returned_payload
+
+
+def aggregate_host_deployment_errors_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a AggregateHostDeploymentErrorsV1 request.
+
+    {
+        "date_ranges": [
+            "string"
+        ],
+        "exclude": "string",
+        "extended_bounds": {
+            "max": "string",
+            "min": "string"
+        },
+        "field": "string",
+        "filter": "string",
+        "filters_spec": {
+            "filters": "string",
+            "other_bucket": true,
+            "other_bucket_key": "string"
+        },
+        "from": 0,
+        "include": "string",
+        "interval": "string",
+        "max_doc_count": 0,
+        "min_doc_count": 0,
+        "missing": "string",
+        "name": "string",
+        "percents": [
+            "string"
+        ],
+        "q": "string",
+        "ranges": [
+            "string"
+        ],
+        "size": 0,
+        "sort": "string",
+        "sub_aggregates": [
+            "string"
+        ],
+        "time_zone": "string",
+        "type": "string"
+    }
+    """
+    returned_payload = {}
+    keys = [
+        "date_ranges",
+        "exclude",
+        "extended_bounds",
+        "field",
+        "filter",
+        "filters_spec",
+        "from",
+        "include",
+        "interval",
+        "max_doc_count",
+        "min_doc_count",
+        "missing",
+        "name",
+        "percents",
+        "q",
+        "ranges",
+        "size",
+        "sort",
+        "sub_aggregates",
+        "time_zone",
+        "type"
+    ]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    extended_bounds_keys = ["max", "min"]
+    if "extended_bounds" not in returned_payload:
+        returned_payload["extended_bounds"] = {}
+    for key in extended_bounds_keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload["extended_bounds"][key] = passed_keywords.get(key)
+
+    filters_spec_keys = ["filters", "other_bucket", "other_bucket_key"]
+    if "filters_spec" not in returned_payload:
+        returned_payload["filters_spec"] = {}
+    for key in filters_spec_keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload["filters_spec"][key] = passed_keywords.get(key)
+
+    return returned_payload

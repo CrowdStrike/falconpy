@@ -625,7 +625,7 @@ _filevantage_endpoints = [
     "deleteRuleGroups",
     "DELETE",
     "/filevantage/entities/rule-groups/v1",
-    "Deletes 1 or more rule groups ",
+    "Deletes 1 or more rule groups",
     "filevantage",
     [
       {

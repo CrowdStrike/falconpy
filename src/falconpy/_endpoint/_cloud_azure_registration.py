@@ -124,6 +124,26 @@ _cloud_azure_registration_endpoints = [
     ]
   ],
   [
+    "cloud_registration_azure_download_certificate",
+    "GET",
+    "/cloud-security-registration-azure/entities/download-certificate/v1",
+    "Download the public certificate for an Azure service principal.",
+    "cloud_azure_registration",
+    [
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "csv",
+        "description": "Tenant ID(s)",
+        "name": "tenant_id",
+        "in": "query",
+        "required": True
+      }
+    ]
+  ],
+  [
     "cloud_registration_azure_get_suppressions",
     "GET",
     "/cloud-security-registration-azure/entities/issue-suppressions/v1",
@@ -269,6 +289,20 @@ _cloud_azure_registration_endpoints = [
     ]
   ],
   [
+    "cloud_registration_azure_refresh_certificate",
+    "POST",
+    "/cloud-security-registration-azure/entities/refresh-certificate/v1",
+    "Refresh a nonshared tenant certificate, or rotate a shared client key by client ID or permission set.",
+    "cloud_azure_registration",
+    [
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
+      }
+    ]
+  ],
+  [
     "cloud_registration_azure_trigger_health_check",
     "POST",
     "/cloud-security-registration-azure/entities/registrations/healthcheck/v1",
@@ -361,7 +395,8 @@ _cloud_azure_registration_endpoints = [
     "POST",
     "/cloud-security-registration-azure/entities/registrations/validate/v1",
     "Validate an Azure registration by checking service principal, role assignments and deployment stack (if "
-    "the deployment method is Bicep)",
+    "the deployment method is Bicep). For the api-ingestion deployment method only the admin consent and "
+    "authentication are checked.",
     "cloud_azure_registration",
     [
       {

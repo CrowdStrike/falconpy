@@ -87,5 +87,112 @@ _federated_connections_endpoints = [
         "required": True
       }
     ]
+  ],
+  [
+    "CreateFederatedConnection",
+    "POST",
+    "/ngsiem/entities/federated-connections-schemas/v1",
+    "Create a federated connection",
+    "federated_connections",
+    [
+      {
+        "description": "Connection to create",
+        "name": "body",
+        "in": "body",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "UpdateFederatedConnection",
+    "PATCH",
+    "/ngsiem/entities/federated-connections-schemas/v1",
+    "Update a federated connection",
+    "federated_connections",
+    [
+      {
+        "type": "string",
+        "description": "ID of the federated connection to update",
+        "name": "id",
+        "in": "query",
+        "required": True
+      },
+      {
+        "description": "Fields to update. Omitted fields are left unchanged.",
+        "name": "body",
+        "in": "body",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "GetFederatedConnectionsByIDs",
+    "GET",
+    "/ngsiem/entities/federated-connections/v1",
+    "Get details of federated connections by ID",
+    "federated_connections",
+    [
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "multi",
+        "description": "IDs of the federated connections to get. Up to 100 IDs.",
+        "name": "ids",
+        "in": "query",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "DeleteFederatedConnectionByID",
+    "DELETE",
+    "/ngsiem/entities/federated-connections/v1",
+    "Delete a federated connection",
+    "federated_connections",
+    [
+      {
+        "type": "string",
+        "description": "ID of the federated connection to delete",
+        "name": "id",
+        "in": "query",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "QueryFederatedConnectionIDs",
+    "GET",
+    "/ngsiem/queries/federated-connections/v1",
+    "Search for federated connections and return their IDs",
+    "federated_connections",
+    [
+      {
+        "type": "integer",
+        "description": "Zero-based index of the first result to return. Use with limit to page through results.",
+        "name": "offset",
+        "in": "query"
+      },
+      {
+        "type": "integer",
+        "description": "Maximum number of results to return. [1-500]",
+        "name": "limit",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Field to sort results by, optionally followed by a direction of asc or desc. Supported "
+        "fields: name, vendor_name, status, status_last_updated_at, created_at, updated_at. Example: name|desc",
+        "name": "sort",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "FQL expression to filter results by",
+        "name": "filter",
+        "in": "query"
+      }
+    ]
   ]
 ]

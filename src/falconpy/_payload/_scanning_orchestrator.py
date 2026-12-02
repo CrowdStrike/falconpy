@@ -89,3 +89,21 @@ def update_schedules_payload(passed_keywords: dict) -> dict:
             returned_payload[key] = passed_keywords.get(key)
 
     return returned_payload
+
+
+def create_on_demand_scans_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a create_scansMixin0 request.
+
+    {
+        "resources": [
+            "string"
+        ]
+    }
+    """
+    returned_payload = {}
+    keys = ["resources"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    return returned_payload

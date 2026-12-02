@@ -429,5 +429,159 @@ _falcon_container_endpoints = [
         "in": "query"
       }
     ]
+  ],
+  [
+    "HandlePolicyCheck",
+    "GET",
+    "/policy-checks",
+    "Check image assessment policy. (DEPRECATED: Use the equivalent scan report endpoint in the image scan API instead)",
+    "falcon_container",
+    [
+      {
+        "type": "string",
+        "description": "Policy Type",
+        "name": "policy_type",
+        "in": "query",
+        "required": True
+      },
+      {
+        "type": "string",
+        "description": "Registry",
+        "name": "registry",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Repository",
+        "name": "repository",
+        "in": "query",
+        "required": True
+      },
+      {
+        "type": "string",
+        "description": "Tag",
+        "name": "tag",
+        "in": "query",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "HandleGetReportByReference",
+    "GET",
+    "/reports",
+    "Handle get report by reference",
+    "falcon_container",
+    [
+      {
+        "type": "string",
+        "description": "Repository",
+        "name": "repository",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Tag",
+        "name": "tag",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Image ID",
+        "name": "image_id",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Digest",
+        "name": "digest",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Platform architecture to filter multi-arch images (e.g. amd64, arm64)",
+        "name": "architecture",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "HandleGetReportByReferenceV2",
+    "GET",
+    "/reports/v2",
+    "Get scan report by image reference v2. (DEPRECATED: Use the equivalent scan report endpoint in the image "
+    "scan API instead)",
+    "falcon_container",
+    [
+      {
+        "type": "string",
+        "description": "Repository",
+        "name": "repository",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Tag",
+        "name": "tag",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Image ID",
+        "name": "image_id",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Digest",
+        "name": "digest",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Platform architecture to filter multi-arch images (e.g. amd64, arm64)",
+        "name": "architecture",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "HandleGetReportByScanIDV2",
+    "GET",
+    "/reports/v2/{uuid}",
+    "Get scan report by scan ID v2 (DEPRECATED: Use the equivalent scan report endpoint in the image scan API instead)",
+    "falcon_container",
+    [
+      {
+        "type": "string",
+        "description": "Scan ID",
+        "name": "uuid",
+        "in": "path",
+        "required": True
+      },
+      {
+        "type": "string",
+        "default": "json",
+        "description": "Image-assessment scan report format. Allowed formats:   cyclonedx-json  json  sarif",
+        "name": "report_format",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "HandleGetReportByScanID",
+    "GET",
+    "/reports/{uuid}",
+    "Handle get report by scan ID",
+    "falcon_container",
+    [
+      {
+        "type": "string",
+        "description": "Scan ID",
+        "name": "uuid",
+        "in": "path",
+        "required": True
+      }
+    ]
   ]
 ]

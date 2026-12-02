@@ -45,6 +45,9 @@ from ._payload import (
     restore_affected_entity_payload,
     set_check_param_payload,
     set_check_impact_payload,
+    create_discovered_vendor_journal_comment_v3_payload,
+    save_integration_v3_payload,
+    update_discovered_vendor_relevance_payload,
     )
 from ._result import Result
 from ._service_class import ServiceClass
@@ -792,6 +795,30 @@ class SaasSecurity(ServiceClass):
         -----------------
         saas_id : str
             Comma separated SaaS ID's.
+        integration_id : str
+            Comma separated integration ID's. Also matches the parent of a multi-instance integration (as returned by POST
+            create), which the unfiltered list does not show.
+        saas_name : str
+            SaaS names. Comma separated or repeated param, case insensitive, matches any.
+        alias : str
+            Integration aliases. Comma separated or repeated param, case insensitive, matches any.
+        business_owners : str
+            Business owner names or emails. Comma separated or repeated param, case insensitive, matches any.
+        org_domain : str
+            Organization domains. Comma separated or repeated param, case insensitive, matches any. organization_domain is an
+            alias.
+        status : str
+            Integration status: succeeded, partial, failed. Comma separated.
+        enabled : bool
+            Enabled.
+        is_beta : bool
+            SaaS is in beta.
+        last_run : str
+            Last run was or was not within the last 'value' days. Format: 'was value' or 'was not value' or 'value' (implies
+            'was value'). 'was not' includes never run.
+        integration_progress : str
+            Integration progress (0-100). Format: 'less than value', 'greater than value', 'is equal to value' or 'value'
+            (implies 'is equal to value').
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -868,6 +895,11 @@ class SaasSecurity(ServiceClass):
 
         Keyword arguments
         -----------------
+        id : str
+            SaaS ID.
+        include_schema : bool
+            Include creation_schema: credential flags ('require', 'show' or '' = not offered), extra fields, and
+            additional_steps that can only be completed in the Falcon UI.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -1734,9 +1766,401 @@ class SaasSecurity(ServiceClass):
             body=body
             )
 
+    @force_default(defaults=["body"], default_types=["dict"])
+    def create_discovered_vendor_journal_comment_v3(self: object,
+                                                    body: dict = None,
+                                                    **kwargs
+                                                    ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """POST Discovered Vendor Journal Comment.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/saas-security/CreateDiscoveredVendorJournalCommentV3
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "id": [
+                        "string"
+                    ],
+                    "note": "string"
+                }
+        id : list
+            One or more item identifiers to append the comment to (up to 50)
+        note : str
+            Comment content.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = create_discovered_vendor_journal_comment_v3_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="CreateDiscoveredVendorJournalCommentV3",
+            body=body
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_discovered_instances(self: object,
+                                 parameters: dict = None,
+                                 **kwargs
+                                 ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """GET Discovered Vendor Instances.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/saas-security/GetDiscoveredInstances
+
+        Keyword arguments
+        -----------------
+        primary_domain : str
+            Vendor primary domain (exact match), e.g. salesforce.com.
+        limit : int
+            The maximum number of objects to return.
+        offset : int
+            The starting index of the results.
+        name : str
+            Instance name contains 'value' (case insensitive). Only matching instances are returned, and domains without
+            any are omitted.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="GetDiscoveredInstances",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_discovered_vendor_devices(self: object,
+                                      parameters: dict = None,
+                                      **kwargs
+                                      ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """GET Discovered Vendor Devices.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/saas-security/GetDiscoveredVendorDevices
+
+        Keyword arguments
+        -----------------
+        primary_domain : str
+            Vendor primary domain (exact match), e.g. salesforce.com.
+        limit : int
+            The maximum number of objects to return.
+        offset : int
+            The starting index of the results.
+        domain : str
+            One of the vendor's domains (exact match), e.g. force.com. Defaults to all of them.
+        instances : str
+            Comma separated list of instance names (exact match), under domain when given, otherwise under any of the
+            vendor's domains.
+        department : str
+            Department of the device's user (exact match)
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="GetDiscoveredVendorDevices",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_discovered_vendor_journal_v3(self: object,
+                                         parameters: dict = None,
+                                         **kwargs
+                                         ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """GET Discovered Vendor Journal.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/saas-security/GetDiscoveredVendorJournalV3
+
+        Keyword arguments
+        -----------------
+        id : str
+            Discovered vendor primary domain, e.g. salesforce.com.
+        limit : int
+            The maximum number of objects to return.
+        offset : int
+            The starting index of the results.
+        author : str
+            Filter by entry author: a full or partial creator name, a creator email address, or an API client id.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="GetDiscoveredVendorJournalV3",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_discovered_vendors(self: object,
+                               parameters: dict = None,
+                               **kwargs
+                               ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """GET Discovered Vendors.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/saas-security/GetDiscoveredVendors
+
+        Keyword arguments
+        -----------------
+        primary_domain : str
+            Vendor primary domain (exact match), e.g. salesforce.com.
+        limit : int
+            The maximum number of objects to return.
+        offset : int
+            The starting index of the results.
+        vendor_name : str
+            Vendor name contains 'value' (case insensitive)
+        relevance : str
+            Vendor relevance. Filters on the last consolidated relevance, so a relevance modified just now may take
+            effect in the filter only after the next inventory refresh. Available values: high, medium, low, none.
+        category : str
+            Comma separated list of categories (exact match), matching vendors having any of them.
+        include_departments : bool
+            Include the departments of the vendor's users in the response.
+        department : str
+            Department (exact match) of the vendor's users.
+        login_indicator : bool
+            Whether login activity to the vendor was observed.
+        has_oauth_apps : bool
+            Whether the vendor has OAuth apps.
+        has_signin_apps : bool
+            Whether the vendor has sign-in apps.
+        last_seen : str
+            ISO 8601 datetime. Returns vendors last seen at or after it. Last seen is recorded per day.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="GetDiscoveredVendors",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_vendor_details(self: object,
+                           parameters: dict = None,
+                           **kwargs
+                           ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """GET Vendor Details.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/saas-security/GetVendorDetails
+
+        Keyword arguments
+        -----------------
+        primary_domain : str
+            Vendor primary domain (exact match), e.g. slack.com.
+        limit : int
+            The maximum number of objects to return.
+        offset : int
+            The starting index of the results.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="GetVendorDetails",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def save_integration_v3(self: object,
+                            body: dict = None,
+                            **kwargs
+                            ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """POST Update or Create an Integration.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/saas-security/SaveIntegrationV3
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "alias": "string",
+                    "api_token": "string",
+                    "business_owners": [
+                        {
+                            "email": "string",
+                            "name": "string"
+                        }
+                    ],
+                    "enabled": true,
+                    "extra_fields": "string",
+                    "id": "string",
+                    "org_domains": [
+                        "string"
+                    ],
+                    "password": "string",
+                    "saas_id": "string",
+                    "username": "string"
+                }
+        alias : str
+            Create only: integration alias.
+        api_token : str
+            Create only.
+        business_owners : list
+            Replaces the current list. Each owner is {name, email} or a single string (an email when it contains @)
+        enabled : bool
+            Create only. Default true.
+        extra_fields : dict
+            Create only: values keyed by the extra field `name` from the creation schema.
+        id : str
+            Integration ID. Omit to create.
+        org_domains : list
+            Replaces the current list. `organization_domain` is an alias; if both are sent they are merged.
+        password : str
+            Create only.
+        saas_id : str
+            Create only: SaaS ID.
+        username : str
+            Create only.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = save_integration_v3_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="SaveIntegrationV3",
+            body=body
+            )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def update_discovered_vendor_relevance(self: object,
+                                           body: dict = None,
+                                           **kwargs
+                                           ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """PATCH Update Discovered Vendor Relevance.
+
+        HTTP Method: PATCH
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/saas-security/UpdateDiscoveredVendorRelevance
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "primary_domain": "string",
+                    "reason": "string",
+                    "relevance": "string"
+                }
+        primary_domain : str
+            Vendor primary domain, as returned by the GET.
+        reason : str
+            Why the relevance was changed.
+        relevance : str
+            The new relevance.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = update_discovered_vendor_relevance_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="UpdateDiscoveredVendorRelevance",
+            body=body
+            )
+
     ConnectCheckTagV3 = connect_check_tag
     CreateAppJournalCommentV3 = create_app_journal_comment
     CreateCheckJournalCommentV3 = create_check_journal_comment
+    CreateDiscoveredVendorJournalCommentV3 = create_discovered_vendor_journal_comment_v3
     CreateUserJournalCommentV3 = create_user_journal_comment
     DisconnectCheckTagV3 = disconnect_check_tag
     GetAiAgentDetails = get_ai_agent_details
@@ -1745,6 +2169,10 @@ class SaasSecurity(ServiceClass):
     GetCheckJournalV3 = get_check_journal
     GetCheckParamsV3 = get_check_params
     GetCheckTagsV3 = get_check_tags
+    GetDiscoveredInstances = get_discovered_instances
+    GetDiscoveredVendorDevices = get_discovered_vendor_devices
+    GetDiscoveredVendorJournalV3 = get_discovered_vendor_journal_v3
+    GetDiscoveredVendors = get_discovered_vendors
     GetMetricsV3 = get_metrics
     GetAlertsV3 = get_alerts
     GetAppInventoryUsers = get_application_users
@@ -1756,6 +2184,7 @@ class SaasSecurity(ServiceClass):
     GetSecurityChecksV3 = get_security_checks
     GetSecurityCheckComplianceV3 = get_security_check_compliance
     GetUserJournalV3 = get_user_journal
+    GetVendorDetails = get_vendor_details
     IntegrationBuilderEndTransactionV3 = complete_integration_upload
     IntegrationBuilderResetV3 = reset_integration_builder
     IntegrationBuilderGetStatusV3 = get_integration_builder_status
@@ -1770,5 +2199,7 @@ class SaasSecurity(ServiceClass):
     GetUserInventoryV3 = get_user_inventory
     RestoreAffectedEntityV3 = restore_affected_entity
     RestoreSecurityCheckV3 = restore_security_check
+    SaveIntegrationV3 = save_integration_v3
     SetCheckImpactV3 = set_check_impact
     SetCheckParamV3 = set_check_param
+    UpdateDiscoveredVendorRelevance = update_discovered_vendor_relevance

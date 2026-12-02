@@ -35,7 +35,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org>
 """
-# pylint: disable=C0302
+# pylint: disable=C0302,R0904
 from typing import Dict, Union
 from ._util import force_default, process_service_request, handle_single_argument
 from ._payload import (
@@ -46,6 +46,12 @@ from ._payload import (
     create_sensitive_data_profile_payload,
     query_sensitive_data_profiles_payload,
     update_sensitive_data_profile_payload,
+    combined_query_audit_log_entries_payload,
+    combined_query_browser_extensions_payload,
+    query_audit_log_entries_payload,
+    query_browser_extensions_payload,
+    query_rules_by_category_payload,
+    update_browser_rule_payload,
     )
 from ._payload import create_destination_group_payload, deactivate_agents_payload, query_combined_seraphic_agents_payload
 from ._payload import query_destination_groups_payload, query_seraphic_agents_payload, query_seraphic_rules_payload
@@ -382,7 +388,7 @@ class BrowserSecurity(ServiceClass):
         Keyword arguments
         -----------------
         ids : str or list[str]
-            One or more resource IDs.
+            The IDs of the agents to retrieve. Comma-separate several IDs.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -460,7 +466,7 @@ class BrowserSecurity(ServiceClass):
         Keyword arguments
         -----------------
         ids : str or list[str]
-            One or more resource IDs.
+            The IDs of the destination groups to retrieve. Comma-separate several IDs.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -575,7 +581,7 @@ class BrowserSecurity(ServiceClass):
         Keyword arguments
         -----------------
         id : str or list[str]
-            The resource ID.
+            The ID of the destination group to delete.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -614,7 +620,7 @@ class BrowserSecurity(ServiceClass):
         Keyword arguments
         -----------------
         id : str
-            The resource ID.
+            The ID of the destination group.
         body : dict
             Full body payload as a JSON formatted dictionary. Not required if using other keywords.
                 {
@@ -696,9 +702,9 @@ class BrowserSecurity(ServiceClass):
         Keyword arguments
         -----------------
         store : str
-            The extension store.
+            The store the extension is published in.
         id : str
-            The extension ID.
+            The ID of the extension to analyze. This is the store's own extension ID.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -734,7 +740,7 @@ class BrowserSecurity(ServiceClass):
         Keyword arguments
         -----------------
         ids : str or list[str]
-            One or more resource IDs.
+            The IDs of the rules to retrieve. Comma-separate several IDs.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -878,11 +884,11 @@ class BrowserSecurity(ServiceClass):
         Keyword arguments
         -----------------
         ids : list
-            One or more resource IDs.
+            The IDs of the URL/domain integrations to retrieve. Comma-separate several IDs.
         skip : int
-            Number of items to skip. Default 0.
+            The number of list entries to skip before returning results. Default 0.
         limit : int
-            Maximum items to return. Default 50.
+            The maximum number of list entries to return. Default 50.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -963,7 +969,7 @@ class BrowserSecurity(ServiceClass):
         Keyword arguments
         -----------------
         id : str or list[str]
-            The resource ID.
+            The ID of the URL/domain integration.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -1170,7 +1176,7 @@ class BrowserSecurity(ServiceClass):
 
         Swagger URL
         -----------
-        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/seraphic-enterprise-browser/QueryRulesMixin0
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/custom-ioa/query-rulesMixin0
 
         Keyword arguments
         -----------------
@@ -1312,7 +1318,7 @@ class BrowserSecurity(ServiceClass):
         Keyword arguments
         -----------------
         id : str or list[str]
-            The resource ID.
+            The ID of the sensitive data profile to delete.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -1351,7 +1357,7 @@ class BrowserSecurity(ServiceClass):
         Keyword arguments
         -----------------
         ids : str or list[str]
-            One or more resource IDs.
+            The IDs of the sensitive data profiles to retrieve. Comma-separate several IDs.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -1452,7 +1458,7 @@ class BrowserSecurity(ServiceClass):
         Keyword arguments
         -----------------
         id : str
-            The resource ID.
+            The ID of the sensitive data profile to update.
         body : dict
             Full body payload as a JSON formatted dictionary. Not required if using other keywords.
                 {
@@ -1504,20 +1510,625 @@ class BrowserSecurity(ServiceClass):
             params=parameters,
             body=body
             )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def combined_query_audit_log_entries(self: object,
+                                         body: dict = None,
+                                         **kwargs
+                                         ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Query audit logs and return their details in a single call.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/seraphic-enterprise-browser/CombinedQueryAuditLogEntries
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "end": "string",
+                    "filter": {
+                        "created_by": [
+                            "string"
+                        ],
+                        "created_ip": [
+                            "string"
+                        ],
+                        "log_type": [
+                            "string"
+                        ]
+                    },
+                    "limit": 0,
+                    "search": "string",
+                    "skip": 0,
+                    "sort": [
+                        {
+                            "field": "string",
+                            "order": "string"
+                        }
+                    ],
+                    "start": "string"
+                }
+        end : str
+            The end of the period to retrieve audit logs, ISO 8601 in UTC.
+        filter : dict
+            Filter audit logs by field.
+        limit : int
+            The maximum number of items to return in one page. Default 20.
+        search : str
+            A free-text search query. Can include wildcards.
+        skip : int
+            The number of items to skip before returning results. Default 0.
+        sort : list
+            Sort by field and order.
+        start : str
+            The start of the period to retrieve audit logs, ISO 8601 in UTC.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = combined_query_audit_log_entries_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="CombinedQueryAuditLogEntries",
+            body=body
+            )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def combined_query_browser_extensions(self: object,
+                                          body: dict = None,
+                                          **kwargs
+                                          ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Query browser extensions and return their details in a single call.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/seraphic-enterprise-browser/CombinedQueryBrowserExtensions
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "filter": {
+                        "classification_privacy_policy_score": [
+                            "string"
+                        ],
+                        "classification_rating": [
+                            "string"
+                        ],
+                        "classification_reviews_count": [
+                            "string"
+                        ],
+                        "classification_risk_score": [
+                            "string"
+                        ],
+                        "classification_users_count": [
+                            "string"
+                        ],
+                        "classified": true,
+                        "name": [
+                            "string"
+                        ],
+                        "risk_severity": [
+                            "string"
+                        ],
+                        "total_installations": [
+                            "string"
+                        ],
+                        "type": [
+                            "string"
+                        ],
+                        "webstore_name": [
+                            "string"
+                        ]
+                    },
+                    "limit": 0,
+                    "search": "string",
+                    "skip": 0,
+                    "sort": [
+                        {
+                            "field": "string",
+                            "order": "string"
+                        }
+                    ]
+                }
+        filter : dict
+            Filter browser extensions by field. Fields combine with AND; values within a field with OR. Each list takes at most
+            100 values.
+        limit : int
+            The maximum number of items to return in one page. Default 20, at most 1000.
+        search : str
+            A case-insensitive substring to match against the extension ID, name, description, type, homepage, store and update
+            URLs, risk severity and classification values. % and _ match literally.
+        skip : int
+            The number of items to skip before returning results. Default 0.
+        sort : list
+            Sort by field and order. Ties fall back to the newest first, then to ID, so paging is stable.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = combined_query_browser_extensions_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="CombinedQueryBrowserExtensions",
+            body=body
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def delete_sensitive_data_profiles(self: object,
+                                       *args,
+                                       parameters: dict = None,
+                                       **kwargs
+                                       ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Delete sensitive data profiles by ID.
+
+        HTTP Method: DELETE
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/seraphic-enterprise-browser/DeleteSensitiveDataProfiles
+
+        Keyword arguments
+        -----------------
+        ids : str or list[str]
+            The IDs of the sensitive data profiles to delete. Comma-separate several IDs. Each ID is deleted on its own: one
+            that does not resolve, or that rules still use, is reported in the response's errors array rather than failing the
+            call.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        Arguments
+        ---------
+        When not specified, the first argument to this method is assumed to be 'ids'.
+        All others are ignored.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="DeleteSensitiveDataProfiles",
+            keywords=kwargs,
+            params=handle_single_argument(args, parameters, "ids")
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_audit_log_entries(self: object,
+                              *args,
+                              parameters: dict = None,
+                              **kwargs
+                              ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Retrieve audit log entries by ID.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/seraphic-enterprise-browser/GetAuditLogEntries
+
+        Keyword arguments
+        -----------------
+        ids : str or list[str]
+            The IDs of the audit log to retrieve. Comma-separate several IDs.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        Arguments
+        ---------
+        When not specified, the first argument to this method is assumed to be 'ids'.
+        All others are ignored.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="GetAuditLogEntries",
+            keywords=kwargs,
+            params=handle_single_argument(args, parameters, "ids")
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_browser_extensions(self: object,
+                               *args,
+                               parameters: dict = None,
+                               **kwargs
+                               ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Retrieve browser extensions by ID.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/seraphic-enterprise-browser/GetBrowserExtensions
+
+        Keyword arguments
+        -----------------
+        ids : str or list[str]
+            The IDs of the browser extensions to retrieve. Comma-separate several IDs. At most 100 IDs per request; more is a
+            400.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        Arguments
+        ---------
+        When not specified, the first argument to this method is assumed to be 'ids'.
+        All others are ignored.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="GetBrowserExtensions",
+            keywords=kwargs,
+            params=handle_single_argument(args, parameters, "ids")
+            )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def query_audit_log_entries(self: object,
+                                body: dict = None,
+                                **kwargs
+                                ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Query audit log IDs by filter, sort and pagination.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/seraphic-enterprise-browser/QueryAuditLogEntries
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "end": "string",
+                    "filter": {
+                        "created_by": [
+                            "string"
+                        ],
+                        "created_ip": [
+                            "string"
+                        ],
+                        "log_type": [
+                            "string"
+                        ]
+                    },
+                    "limit": 0,
+                    "search": "string",
+                    "skip": 0,
+                    "sort": [
+                        {
+                            "field": "string",
+                            "order": "string"
+                        }
+                    ],
+                    "start": "string"
+                }
+        end : str
+            The end of the period to retrieve audit logs, ISO 8601 in UTC.
+        filter : dict
+            Filter audit logs by field.
+        limit : int
+            The maximum number of items to return in one page. Default 20.
+        search : str
+            A free-text search query. Can include wildcards.
+        skip : int
+            The number of items to skip before returning results. Default 0.
+        sort : list
+            Sort by field and order.
+        start : str
+            The start of the period to retrieve audit logs, ISO 8601 in UTC.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = query_audit_log_entries_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="QueryAuditLogEntries",
+            body=body
+            )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def query_browser_extensions(self: object,
+                                 body: dict = None,
+                                 **kwargs
+                                 ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Query browser extension IDs by filter, sort and pagination.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/seraphic-enterprise-browser/QueryBrowserExtensions
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "filter": {
+                        "classification_privacy_policy_score": [
+                            "string"
+                        ],
+                        "classification_rating": [
+                            "string"
+                        ],
+                        "classification_reviews_count": [
+                            "string"
+                        ],
+                        "classification_risk_score": [
+                            "string"
+                        ],
+                        "classification_users_count": [
+                            "string"
+                        ],
+                        "classified": true,
+                        "name": [
+                            "string"
+                        ],
+                        "risk_severity": [
+                            "string"
+                        ],
+                        "total_installations": [
+                            "string"
+                        ],
+                        "type": [
+                            "string"
+                        ],
+                        "webstore_name": [
+                            "string"
+                        ]
+                    },
+                    "limit": 0,
+                    "search": "string",
+                    "skip": 0,
+                    "sort": [
+                        {
+                            "field": "string",
+                            "order": "string"
+                        }
+                    ]
+                }
+        filter : dict
+            Filter browser extensions by field. Fields combine with AND; values within a field with OR. Each list takes at most
+            100 values.
+        limit : int
+            The maximum number of items to return in one page. Default 20, at most 1000.
+        search : str
+            A case-insensitive substring to match against the extension ID, name, description, type, homepage, store and update
+            URLs, risk severity and classification values. % and _ match literally.
+        skip : int
+            The number of items to skip before returning results. Default 0.
+        sort : list
+            Sort by field and order. Ties fall back to the newest first, then to ID, so paging is stable.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = query_browser_extensions_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="QueryBrowserExtensions",
+            body=body
+            )
+
+    @force_default(defaults=["body", "parameters"], default_types=["dict", "dict"])
+    def query_rules_by_category(self: object,
+                                body: dict = None,
+                                parameters: dict = None,
+                                **kwargs
+                                ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Query rules within a category by filter, sort and pagination.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/seraphic-enterprise-browser/QueryRulesByCategory
+
+        Keyword arguments
+        -----------------
+        category : str
+            The rule category to query. Available values: general, protection, sessions_and_credentials,
+            content_governance, dlp, privacy, it_hygiene, telemetry, proxy, extensions, applications.
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "advanced_filter": "string",
+                    "exclude": [
+                        "string"
+                    ],
+                    "filter": "string",
+                    "limit": 0,
+                    "rule_ids": [
+                        "string"
+                    ],
+                    "search": "string",
+                    "skip": 0,
+                    "sort": [
+                        "string"
+                    ]
+                }
+        advanced_filter : dict
+            Advanced filter terms for the search.
+        exclude : list
+            Rule IDs to leave out of the results.
+        filter : dict
+            Filter terms for the search, within the category given in the query.
+        limit : int
+            The maximum number of items to return in one page. Default 20.
+        rule_ids : list
+            Restrict the search to these rule IDs. Rule IDs are integers.
+        search : str
+            A free-text search query. Can include wildcards.
+        skip : int
+            The number of items to skip before returning results. Default 0.
+        sort : list
+            Sort by field and order.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = query_rules_by_category_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="QueryRulesByCategory",
+            keywords=kwargs,
+            params=parameters,
+            body=body
+            )
+
+    @force_default(defaults=["body", "parameters"], default_types=["dict", "dict"])
+    def update_browser_rule(self: object,
+                            body: dict = None,
+                            parameters: dict = None,
+                            **kwargs
+                            ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Partial-update a rule (extensions, targets, destination groups, status).
+
+        HTTP Method: PATCH
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/seraphic-enterprise-browser/UpdateBrowserRule
+
+        Keyword arguments
+        -----------------
+        id : str
+            The ID of the rule.
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "addExtensionIds": [
+                        "string"
+                    ],
+                    "addExtensionNames": [
+                        "string"
+                    ],
+                    "destinations": "string",
+                    "removeExtensionIds": [
+                        "string"
+                    ],
+                    "removeExtensionNames": [
+                        "string"
+                    ],
+                    "status": "string",
+                    "targets": "string"
+                }
+        addExtensionIds : list
+            Third-party extension IDs to add to the rule.
+        addExtensionNames : list
+            Third-party extension names to add to the rule.
+        destinations : dict
+            Destination groups to add to or remove from the rule.
+        removeExtensionIds : list
+            Third-party extension IDs to remove from the rule.
+        removeExtensionNames : list
+            Third-party extension names to remove from the rule.
+        status : dict
+            Rule activation status to apply, per category.
+        targets : dict
+            Targets to add to or remove from the rule.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = update_browser_rule_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="UpdateBrowserRule",
+            keywords=kwargs,
+            params=parameters,
+            body=body
+            )
     CombinedQueryAgents = query_combined_seraphic_agents
     ClassifyDomains = classify_domains
     ActivateAgents = activate_agents
+    CombinedQueryAuditLogEntries = combined_query_audit_log_entries
+    CombinedQueryBrowserExtensions = combined_query_browser_extensions
     CreateSensitiveDataProfile = create_sensitive_data_profile
     DeactivateAgents = deactivate_agents
     ApplyAgentTasks = apply_agent_tasks
     DeleteSensitiveDataProfile = delete_sensitive_data_profile
+    DeleteSensitiveDataProfiles = delete_sensitive_data_profiles
     GetAgents = get_seraphic_agents
+    GetAuditLogEntries = get_audit_log_entries
     GetAuditLogsMixin0 = get_seraphic_audit_logs
+    GetBrowserExtensions = get_browser_extensions
     GetDestinationGroups = get_destination_groups
     CreateDestinationGroup = create_destination_group
     DeleteDestinationGroup = delete_destination_group
     GetSensitiveDataProfiles = get_sensitive_data_profiles
+    QueryAuditLogEntries = query_audit_log_entries
+    QueryBrowserExtensions = query_browser_extensions
+    QueryRulesByCategory = query_rules_by_category
     QuerySensitiveDataProfiles = query_sensitive_data_profiles
+    UpdateBrowserRule = update_browser_rule
     UpdateDestinationGroup = update_destination_group
     GetExtensionAnalysis = get_extension_analysis
     GetRules = get_seraphic_rules

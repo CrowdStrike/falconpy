@@ -112,6 +112,7 @@ from .agent_invocation import AgentInvocation
 from .agent_templates import AgentTemplates
 from .agent_versions import AgentVersions
 from .charlotte import Charlotte
+from .agentic_studio import AgenticStudio
 from .agents import Agents
 from .aidr import AIDR
 from .alerts import Alerts
@@ -182,6 +183,7 @@ from .filevantage import FileVantage
 from .firewall import Firewall
 from .firewall_management import FirewallManagement
 from .firewall_policies import FirewallPolicies
+from .forensics import Forensics
 from .foundry import Foundry
 from .foundry_logscale import FoundryLogScale
 from .foundry_lookup_files import FoundryLookupFiles
@@ -341,9 +343,8 @@ __all__ = [
     "Foundry", "EvalCases",
     "EvalDatasetEntries", "EvalDatasets",
     "EvalEvaluators", "EvalRuns",
-    "AgenticStudio"
+    "AgenticStudio", "Forensics"
     ]
-AgenticStudio = Charlotte
 Seraphic = BrowserSecurity
 Guardian = AIDR
 """

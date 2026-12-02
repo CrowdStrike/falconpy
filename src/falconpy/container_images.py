@@ -203,20 +203,20 @@ class ContainerImages(ServiceClass):
         filter : str
             Filter images using a query in Falcon Query Language (FQL). String.
             Supported filters:
-              ai_related                  first_seen
-              ai_vulnerability_count      image_digest
-              arch                        image_id
-              base_os                     include_base_image_vuln
-              cid                         index_digest
-              container_id                layer_digest
-              container_running_status    multi_arch
-              cps_rating                  package_name_version
-              crowdstrike_user            registry
-              cve_id                      repository
-              detection_count             source
-              detection_name              tag
-              detection_severity          vulnerability_count
-              vulnerability_severity
+              ai_related                  ai_vulnerability_count
+              architecture                base_os
+              cid                         container_id
+              container_running_status    cps_rating
+              crowdstrike_user            cve_id
+              detection_count             detection_name
+              detection_severity          first_seen
+              image_digest                image_id
+              include_base_image_vuln     index_digest
+              kev_vulnerability_count     layer_digest
+              multi_arch                  package_name_version
+              registry                    repository
+              source                      tag
+              vulnerability_count         vulnerability_severity
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -432,20 +432,20 @@ class ContainerImages(ServiceClass):
         filter : str
             Filter images using a query in Falcon Query Language (FQL).
             Supported filters:
-              ai_related                  first_seen
-              ai_vulnerability_count      image_digest
-              arch                        image_id
-              base_os                     include_base_image_vuln
-              cid                         index_digest
-              container_id                layer_digest
-              container_running_status    multi_arch
-              cps_rating                  package_name_version
-              crowdstrike_user            registry
-              cve_id                      repository
-              detection_count             source
-              detection_name              tag
-              detection_severity          vulnerability_count
-              vulnerability_severity
+              ai_related                  ai_vulnerability_count
+              architecture                base_os
+              cid                         container_id
+              container_running_status    cps_rating
+              crowdstrike_user            cve_id
+              detection_count             detection_name
+              detection_severity          first_seen
+              image_digest                image_id
+              include_base_image_vuln     index_digest
+              kev_vulnerability_count     layer_digest
+              multi_arch                  package_name_version
+              registry                    repository
+              source                      tag
+              vulnerability_count         vulnerability_severity
         expand_vulnerabilities : bool
             Expand vulnerabilities.
         expand_detections : bool
@@ -457,16 +457,18 @@ class ContainerImages(ServiceClass):
         sort : str
             The fields to sort the records on. String.
             Supported columns:
-            ai_vulnerabilities              image_id
-            base_os                         last_seen
-            cid                             layers_with_vulnerabilities
-            detections                      packages
-            firstScanned                    registry
-            first_seen                      repository
-            highest_cps_current_rating      source
-            highest_detection_severity      tag
-            highest_vulnerability_severity  vulnerabilities
-            image_digest
+            ai_vulnerabilities                architecture
+            base_os                           cid
+            detections                        firstScanned
+            first_seen                        highest_cps_current_rating
+            highest_detection_severity        highest_vulnerability_severity
+            image_digest                      image_id
+            index_digest                      kev_vulnerabilities
+            last_seen                         layers_with_vulnerabilities
+            multi_arch                        packages
+            registry                          repository
+            source                            tag
+            vulnerabilities
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
