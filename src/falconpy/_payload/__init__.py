@@ -107,8 +107,10 @@ from ._case_management import (
     case_management_rtr_recent_file_payload,
     case_management_sla_payload,
     case_management_template_payload,
+    create_case_comment_payload,
     entities_merge_post_v1_payload,
     specified_case_payload,
+    update_case_comment_payload,
     update_case_payload,
     )
 from ._host_group import host_group_create_payload, host_group_update_payload
@@ -504,5 +506,6 @@ __all__ = [
     "get_permission_groups_payload", "get_permissions_payload",
     "combined_query_audit_log_entries_payload", "combined_query_browser_extensions_payload",
     "query_audit_log_entries_payload", "query_browser_extensions_payload",
-    "query_rules_by_category_payload", "update_browser_rule_payload"
+    "query_rules_by_category_payload", "update_browser_rule_payload",
+    "create_case_comment_payload", "update_case_comment_payload"
 ]

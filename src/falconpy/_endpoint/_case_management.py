@@ -655,6 +655,12 @@ _case_management_endpoints = [
         "value of zero will return the latest snapshot.",
         "name": "versions",
         "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "For Flight Control customers, improves performance by restricting snapshot lookup to a specific CID.",
+        "name": "cid",
+        "in": "query"
       }
     ]
   ],
@@ -1030,6 +1036,50 @@ _case_management_endpoints = [
     ]
   ],
   [
+    "combined_case_comments_get_v1",
+    "GET",
+    "/cases/combined/case-comments/v1",
+    "Retrieves the comments for a case, newest first.",
+    "case_management",
+    [
+      {
+        "type": "string",
+        "description": "The ID of the case to retrieve comments for",
+        "name": "case_id",
+        "in": "query",
+        "required": True
+      },
+      {
+        "type": "integer",
+        "description": "The maximum number of comments to return",
+        "name": "limit",
+        "in": "query"
+      },
+      {
+        "type": "integer",
+        "description": "The offset to start retrieving comments from",
+        "name": "offset",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "combined_case_entities_get_v1",
+    "GET",
+    "/cases/combined/case-entities/v1",
+    "Retrieves the entities on a case's graph; their IDs can be used as a comment's entity_id.",
+    "case_management",
+    [
+      {
+        "type": "string",
+        "description": "The ID of the case to retrieve entities for",
+        "name": "case_id",
+        "in": "query",
+        "required": True
+      }
+    ]
+  ],
+  [
     "entities_alert_evidence_post_v1",
     "POST",
     "/cases/entities/alert-evidence/v1",
@@ -1094,6 +1144,83 @@ _case_management_endpoints = [
         "description": "The ID of the access tag to remove from the case.",
         "name": "access_tag_id",
         "in": "query"
+      }
+    ]
+  ],
+  [
+    "entities_case_comments_get_v1",
+    "GET",
+    "/cases/entities/case-comments/v1",
+    "Retrieves case comments given their IDs.",
+    "case_management",
+    [
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "multi",
+        "description": "The IDs of the case comments to retrieve",
+        "name": "ids",
+        "in": "query",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "entities_case_comments_post_v1",
+    "POST",
+    "/cases/entities/case-comments/v1",
+    "Creates a comment on the specified case. Returns 409 when the case has reached the maximum number of "
+    "comments; deleted comments do not count toward the limit.",
+    "case_management",
+    [
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
+      },
+      {
+        "type": "string",
+        "description": "Optional key making the create idempotent: retries with the same key return the "
+        "already-created comment; reusing a key with a different payload returns 422",
+        "name": "Idempotency-Key",
+        "in": "header"
+      }
+    ]
+  ],
+  [
+    "entities_case_comments_delete_v1",
+    "DELETE",
+    "/cases/entities/case-comments/v1",
+    "Deletes the specified case comments. Comments may only be deleted by their author; deleting a top-level "
+    "comment also deletes its replies.",
+    "case_management",
+    [
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "multi",
+        "description": "The IDs of the case comments to delete",
+        "name": "ids",
+        "in": "query",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "entities_case_comments_patch_v1",
+    "PATCH",
+    "/cases/entities/case-comments/v1",
+    "Updates fields on the specified case comment. Text and tagged_users may only be changed by the comment's author.",
+    "case_management",
+    [
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
       }
     ]
   ],
@@ -1209,20 +1336,6 @@ _case_management_endpoints = [
     ]
   ],
   [
-    "entities_merge_post_v1",
-    "POST",
-    "/cases/entities/merge/v1",
-    "Merges a source case into a destination case.",
-    "case_management",
-    [
-      {
-        "name": "body",
-        "in": "body",
-        "required": True
-      }
-    ]
-  ],
-  [
     "entities_user_evidence_post_v1",
     "POST",
     "/cases/entities/user-evidence/v1",
@@ -1233,6 +1346,38 @@ _case_management_endpoints = [
         "name": "body",
         "in": "body",
         "required": True
+      }
+    ]
+  ],
+  [
+    "queries_case_comments_get_v1",
+    "GET",
+    "/cases/queries/case-comments/v1",
+    "Retrieves the IDs of case comments matching a given query. The filter must include a case_id term scoping "
+    "the query to one or more cases.",
+    "case_management",
+    [
+      {
+        "type": "string",
+        "description": "FQL filter; must include a case_id term — a single value (case_id:'X') or a list of up "
+        " to 150 values (case_id:['X','Y']). With multiple cases, results are sorted by created_timestamp descending "
+        "across all listed cases, and inaccessible or unknown case ids are ignored. Additional filterable properties: "
+        "entity_id, thread_id, hidden, pinned, markers, created_timestamp, last_updated_timestamp",
+        "name": "filter",
+        "in": "query",
+        "required": True
+      },
+      {
+        "type": "integer",
+        "description": "The maximum number of comment IDs to return",
+        "name": "limit",
+        "in": "query"
+      },
+      {
+        "type": "integer",
+        "description": "The offset to start retrieving comment IDs from",
+        "name": "offset",
+        "in": "query"
       }
     ]
   ],
@@ -1287,6 +1432,20 @@ _case_management_endpoints = [
         "description": "Search all Case metadata for the provided string",
         "name": "q",
         "in": "query"
+      }
+    ]
+  ],
+  [
+    "entities_merge_post_v1",
+    "POST",
+    "/cases/entities/merge/v1",
+    "Merges a source case into a destination case.",
+    "case_management",
+    [
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
       }
     ]
   ]
