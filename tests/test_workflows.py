@@ -51,6 +51,9 @@ class TestWorkflows:
             "WorkflowExecuteSingleNodeV1": falcon.execute_single_activity_node(definition = {"Definition": {}}, definition_id="12345678", execution_cid="12345678", depth=1),
             "QueryChildExecutions": falcon.query_child_executions(filter="status:'running'", limit=10, offset=0),
             "WorkflowDefinitionsDelete": falcon.workflow_definitions_delete(ids="12345678"),
+            "WorkflowLimitsCheck": falcon.check_workflow_limits(trigger_id="string", cid="string", definition_id="string"),
+            "WorkflowLimitsList": falcon.list_workflow_limits(trigger_id="string", cid="string", condition="string",
+                definition_id="string"),
         }
         for key in tests:
             if tests[key]["status_code"] not in AllowedResponses:
