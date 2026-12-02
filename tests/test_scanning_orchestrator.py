@@ -27,6 +27,7 @@ class TestScanningOrchestrator:
             "update_schedules": falcon.update_schedules(resources="string"),
             "get_service_types": falcon.get_service_types(scan_product="string"),
             "search_schedules": falcon.search_schedules(limit=1, offset=1, sort="string", filter="string"),
+            "create_scansMixin0": falcon.create_on_demand_scans(resources="string"),
         }
         for key in tests:
             if tests[key]["status_code"] not in AllowedResponses:
