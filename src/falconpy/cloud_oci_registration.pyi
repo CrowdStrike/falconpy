@@ -80,6 +80,17 @@ class CloudOCIRegistration(ServiceClass):
         body: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
+    def cloud_security_registration_oci_download_script_v2(
+        self,
+        *,
+        group_name: Optional[str] = None,
+        policy_name: Optional[str] = None,
+        tenancy_ocid: Optional[str] = None,
+        user_email: Optional[str] = None,
+        user_name: Optional[str] = None,
+        body: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
     cloud_security_registration_oci_get_account = get_account
     cloud_security_registration_oci_rotate_key = rotate_key
     cloud_security_registration_oci_validate_tenancy = validate_tenancy

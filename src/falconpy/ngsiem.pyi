@@ -694,6 +694,7 @@ class NGSIEM(ServiceClass):
         name: Optional[str] = None,
         query_ownership_type: Optional[str] = None,
         query_string: Optional[str] = None,
+        rollupable: Optional[bool] = None,
         schedule: Optional[dict] = None,
         search_domain: Optional[str] = None,
         static_fields: Optional[list] = None,
@@ -817,6 +818,85 @@ class NGSIEM(ServiceClass):
         body: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
+    def create_enrollment_token(
+        self,
+        *,
+        config_id: Optional[str] = None,
+        expires_at: Optional[str] = None,
+        name: Optional[str] = None,
+        body: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def delete_enrollment_tokens(
+        self,
+        *args: Union[str, List[str]],
+        ids: Optional[Union[str, List[str]]] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def get_enrollment_token_entities(
+        self,
+        *args: Union[str, List[str]],
+        ids: Optional[Union[str, List[str]]] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def get_enrollment_token_ids(
+        self,
+        *,
+        limit: Optional[str] = None,
+        offset: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def get_fleet_configuration_entities(
+        self,
+        *args: Union[str, List[str]],
+        ids: Optional[Union[str, List[str]]] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def get_fleet_configuration_ids(
+        self,
+        *,
+        limit: Optional[str] = None,
+        offset: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def get_parser_dependencies(
+        self,
+        *,
+        ids: Optional[str] = None,
+        name: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def list_enrollment_tokens(
+        self,
+        *,
+        limit: Optional[str] = None,
+        offset: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def list_fleet_configurations(
+        self,
+        *,
+        limit: Optional[str] = None,
+        offset: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def update_enrollment_tokens(
+        self,
+        *,
+        ids: Optional[Union[str, List[str]]] = None,
+        config_id: Optional[str] = None,
+        body: Optional[dict] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
     addDashboardLabels = add_dashboard_labels
     addFileLabels = add_file_labels
     addSavedQueryLabels = add_saved_query_labels
@@ -838,14 +918,23 @@ class NGSIEM(ServiceClass):
     BulkUpdatePersistedAggregations = bulk_update_persisted_aggregations
     BulkUpdateSavedQueriesFromTemplate = bulk_update_saved_queries_from_template
     bulkUpdateSavedQueryLabels = bulk_update_saved_query_labels
+    CreateEnrollmentToken = create_enrollment_token
     CreateParserExtension = create_parser_extension
     CreatePersistedAggregation = create_persisted_aggregation
     CreateScheduledReport = create_scheduled_report
+    DeleteEnrollmentTokens = delete_enrollment_tokens
     DeletePersistedAggregation = delete_persisted_aggregation
     DeleteScheduledReport = delete_scheduled_report
+    GetEnrollmentTokenEntities = get_enrollment_token_entities
+    GetEnrollmentTokenIDs = get_enrollment_token_ids
+    GetFleetConfigurationEntities = get_fleet_configuration_entities
+    GetFleetConfigurationIDs = get_fleet_configuration_ids
+    GetParserDependencies = get_parser_dependencies
     GetParserRollbackOptions = get_parser_rollback_options
     GetPersistedAggregation = get_persisted_aggregation
     GetScheduledReport = get_scheduled_report
+    ListEnrollmentTokens = list_enrollment_tokens
+    ListFleetConfigurations = list_fleet_configurations
     ListPersistedAggregations = list_persisted_aggregations
     ListScheduledReports = query_scheduled_reports
     removeDashboardLabels = remove_dashboard_labels
@@ -853,6 +942,7 @@ class NGSIEM(ServiceClass):
     removeSavedQueryLabels = remove_saved_query_labels
     RollbackParser = rollback_parser
     updateDashboardLabels = update_dashboard_labels
+    UpdateEnrollmentTokens = update_enrollment_tokens
     updateFileLabels = update_file_labels
     UpdateParserExtension = update_parser_extension
     UpdatePersistedAggregation = update_persisted_aggregation

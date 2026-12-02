@@ -103,6 +103,7 @@ class CodeSecurity(ServiceClass):
     def exchange_github_app_code(
         self,
         *,
+        action: Optional[str] = None,
         code: Optional[str] = None,
         installation_id: Optional[str] = None,
         org: Optional[str] = None,
@@ -121,10 +122,46 @@ class CodeSecurity(ServiceClass):
         body: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
+    def create_pull_job(
+        self,
+        *,
+        repository_id: Optional[str] = None,
+        ref: Optional[str] = None,
+        body: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def get_pull_job(
+        self,
+        *,
+        pull_job_id: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def list_scm_repositories_legacy(
+        self,
+        *,
+        filter: Optional[str] = None,
+        sort: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def list_scm_repository_branches(
+        self,
+        *,
+        repository_id: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    CreatePullJob = create_pull_job
+    GetPullJob = get_pull_job
     GetSCMRepositoryAggregates = get_scm_repository_aggregates
     GetBranchConfig = get_branch_config
     CreateBranchConfig = create_branch_config
     DeleteBranchConfig = delete_branch_config
+    ListSCMRepositoriesLegacy = list_scm_repositories_legacy
+    ListSCMRepositoryBranches = list_scm_repository_branches
     UpdateBranchConfig = update_branch_config
     ListSCMConnections = list_scm_connections
     GetSCMConnection = get_scm_connection

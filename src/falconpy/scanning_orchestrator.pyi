@@ -83,3 +83,13 @@ class ScanningOrchestrator(ServiceClass):
         filter: Optional[str] = None,
         parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def create_on_demand_scans(
+        self,
+        *,
+        asset_ids: Optional[Union[str, List[str]]] = None,
+        scan_product: Optional[dict] = None,
+        body: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    create_scansMixin0 = create_on_demand_scans
