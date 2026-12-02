@@ -61,6 +61,39 @@ _code_security_endpoints = [
     ]
   ],
   [
+    "ListSCMRepositories",
+    "GET",
+    "/scm-integration/combined/repositories/v1",
+    "List discovered SCM repositories for a customer",
+    "code_security",
+    [
+      {
+        "type": "string",
+        "description": "FQL filter expression",
+        "name": "filter",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Sort field in field|direction format (e.g. created_date|desc)",
+        "name": "sort",
+        "in": "query"
+      },
+      {
+        "type": "integer",
+        "description": "Maximum records to return (default 100, max 500)",
+        "name": "limit",
+        "in": "query"
+      },
+      {
+        "type": "integer",
+        "description": "Starting offset for pagination",
+        "name": "offset",
+        "in": "query"
+      }
+    ]
+  ],
+  [
     "GetBranchConfig",
     "GET",
     "/scm-integration/entities/branch-configs/v1",
@@ -94,13 +127,13 @@ _code_security_endpoints = [
     "DeleteBranchConfig",
     "DELETE",
     "/scm-integration/entities/branch-configs/v1",
-    "Delete a branch config, or exclude a specific repository from a connection-level config when "
-    "repository_id query param is provided",
+    "Delete a branch config. With multiple ids, only repository-level configs are deleted; unknown or already-"
+    "deleted ids are skipped",
     "code_security",
     [
       {
         "type": "string",
-        "description": "Branch config UUID",
+        "description": "Comma-separated branch config UUIDs (max 100)",
         "name": "ids",
         "in": "query",
         "required": True
@@ -227,7 +260,23 @@ _code_security_endpoints = [
     ]
   ],
   [
-    "ListSCMRepositories",
+    "GetPullJob",
+    "GET",
+    "/scm-integration/entities/pulls/v1/{pull_job_id}",
+    "Get the status/artifact of an on-demand pull job",
+    "code_security",
+    [
+      {
+        "type": "string",
+        "description": "Pull job UUID",
+        "name": "pull_job_id",
+        "in": "path",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "ListSCMRepositoriesLegacy",
     "GET",
     "/scm-integration/entities/repositories/v1",
     "List discovered SCM repositories for a customer",
@@ -241,7 +290,7 @@ _code_security_endpoints = [
       },
       {
         "type": "string",
-        "description": "Sort field and direction in field.direction format (e.g. name.asc, created_date.desc)",
+        "description": "Sort field in field|direction format (e.g. created_date|desc)",
         "name": "sort",
         "in": "query"
       },
@@ -260,10 +309,47 @@ _code_security_endpoints = [
     ]
   ],
   [
+    "ListSCMRepositoryBranches",
+    "GET",
+    "/scm-integration/entities/repositories/v1/{repository_id}/branches",
+    "List branches for a repository",
+    "code_security",
+    [
+      {
+        "type": "string",
+        "description": "Repository UUID",
+        "name": "repository_id",
+        "in": "path",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "CreatePullJob",
+    "POST",
+    "/scm-integration/entities/repositories/v1/{repository_id}/pulls",
+    "Trigger an on-demand pull of a repository at a ref",
+    "code_security",
+    [
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
+      },
+      {
+        "type": "string",
+        "description": "Repository UUID",
+        "name": "repository_id",
+        "in": "path",
+        "required": True
+      }
+    ]
+  ],
+  [
     "ExchangeGitHubAppCode",
     "POST",
     "/scm-integration/github-apps/exchange/v1",
-    "Exchange a GitHub App manifest code or complete registration after installation",
+    "Start GitHub App creation, exchange a manifest code, or complete registration after installation",
     "code_security",
     [
       {
