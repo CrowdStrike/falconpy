@@ -47,7 +47,12 @@ _ngsiem_endpoints = [
     [
       {
         "type": "string",
-        "description": "name of repository",
+        "description": "Name of the view or repository (search domain) that holds the lookup file.\n\nCommon "
+        "views for lookup files, with their name in Advanced Event Search in parentheses:\n  search-all (All)  "
+        "investigate_view (Falcon)  third-party (Third Party)  falcon_for_it_view (IT Automation)  audit_view (Query "
+        "Audit)\n\nThe event_search_all view is deprecated and should not be used, use search-all instead. The views "
+        "available depend on the subscriptions and permissions of the API client. Other repositories may also be "
+        "available based on customer-specific configuration.",
         "name": "repository",
         "in": "path",
         "required": True
@@ -70,7 +75,12 @@ _ngsiem_endpoints = [
     [
       {
         "type": "string",
-        "description": "name of repository",
+        "description": "Name of the view or repository (search domain) that holds the lookup file.\n\nCommon "
+        "views for lookup files, with their name in Advanced Event Search in parentheses:\n  search-all (All)  "
+        "investigate_view (Falcon)  third-party (Third Party)  falcon_for_it_view (IT Automation)  audit_view (Query "
+        "Audit)\n\nThe event_search_all view is deprecated and should not be used, use search-all instead. The views "
+        "available depend on the subscriptions and permissions of the API client. Other repositories may also be "
+        "available based on customer-specific configuration.",
         "name": "repository",
         "in": "path",
         "required": True
@@ -93,7 +103,12 @@ _ngsiem_endpoints = [
     [
       {
         "type": "string",
-        "description": "name of repository",
+        "description": "Name of the view or repository (search domain) that holds the lookup file.\n\nCommon "
+        "views for lookup files, with their name in Advanced Event Search in parentheses:\n  search-all (All)  "
+        "investigate_view (Falcon)  third-party (Third Party)  falcon_for_it_view (IT Automation)  audit_view (Query "
+        "Audit)\n\nThe event_search_all view is deprecated and should not be used, use search-all instead. The views "
+        "available depend on the subscriptions and permissions of the API client. Other repositories may also be "
+        "available based on customer-specific configuration.",
         "name": "repository",
         "in": "path",
         "required": True
@@ -130,7 +145,12 @@ _ngsiem_endpoints = [
     [
       {
         "type": "string",
-        "description": "name of repository",
+        "description": "Name of the view or repository (search domain) that holds the lookup file.\n\nCommon "
+        "views for lookup files, with their name in Advanced Event Search in parentheses:\n  search-all (All)  "
+        "investigate_view (Falcon)  third-party (Third Party)  falcon_for_it_view (IT Automation)  audit_view (Query "
+        "Audit)\n\nThe event_search_all view is deprecated and should not be used, use search-all instead. The views "
+        "available depend on the subscriptions and permissions of the API client. Other repositories may also be "
+        "available based on customer-specific configuration.",
         "name": "repository",
         "in": "path",
         "required": True
@@ -160,7 +180,15 @@ _ngsiem_endpoints = [
     [
       {
         "type": "string",
-        "description": "name of repository",
+        "description": "Name of the view or repository (search domain) to use.\n\nCommon views, with their "
+        "name in Advanced Event Search in parentheses:\n  search-all (All)  investigate_view (Falcon)  third-party "
+        "(Third Party)  falcon_for_it_view (IT Automation)\n\nAdditional views:\n  forensics_view (Forensics)  "
+        "saas_security_view (SaaS Security)  audit_view (Query Audit)  risks_view (Risks)  aidr_view (AIDR Prompts)  "
+        "aidr_metadata_view (AIDR Metadata)  rtr_responses_view (RTR Sensor Responses)  fcs_cloud_logs (FCS Cloud Logs) "
+        "  falcon_idp_view (Identity Protection)  ai_gateway_view (AI Gateway)\n\nThe event_search_all view is "
+        "deprecated and should not be queried, use search-all instead. Not every value of the #repo field shown in "
+        "results can be used here. The views available depend on the subscriptions and permissions of the API client. "
+        "Other repositories may also be available based on customer-specific configuration.",
         "name": "repository",
         "in": "path",
         "required": True
@@ -182,7 +210,15 @@ _ngsiem_endpoints = [
     [
       {
         "type": "string",
-        "description": "name of repository",
+        "description": "Name of the view or repository (search domain) to use.\n\nCommon views, with their "
+        "name in Advanced Event Search in parentheses:\n  search-all (All)  investigate_view (Falcon)  third-party "
+        "(Third Party)  falcon_for_it_view (IT Automation)\n\nAdditional views:\n  forensics_view (Forensics)  "
+        "saas_security_view (SaaS Security)  audit_view (Query Audit)  risks_view (Risks)  aidr_view (AIDR Prompts)  "
+        "aidr_metadata_view (AIDR Metadata)  rtr_responses_view (RTR Sensor Responses)  fcs_cloud_logs (FCS Cloud Logs) "
+        "  falcon_idp_view (Identity Protection)  ai_gateway_view (AI Gateway)\n\nThe event_search_all view is "
+        "deprecated and should not be queried, use search-all instead. Not every value of the #repo field shown in "
+        "results can be used here. The views available depend on the subscriptions and permissions of the API client. "
+        "Other repositories may also be available based on customer-specific configuration.",
         "name": "repository",
         "in": "path",
         "required": True
@@ -205,7 +241,15 @@ _ngsiem_endpoints = [
     [
       {
         "type": "string",
-        "description": "name of repository",
+        "description": "Name of the view or repository (search domain) to use.\n\nCommon views, with their "
+        "name in Advanced Event Search in parentheses:\n  search-all (All)  investigate_view (Falcon)  third-party "
+        "(Third Party)  falcon_for_it_view (IT Automation)\n\nAdditional views:\n  forensics_view (Forensics)  "
+        "saas_security_view (SaaS Security)  audit_view (Query Audit)  risks_view (Risks)  aidr_view (AIDR Prompts)  "
+        "aidr_metadata_view (AIDR Metadata)  rtr_responses_view (RTR Sensor Responses)  fcs_cloud_logs (FCS Cloud Logs) "
+        "  falcon_idp_view (Identity Protection)  ai_gateway_view (AI Gateway)\n\nThe event_search_all view is "
+        "deprecated and should not be queried, use search-all instead. Not every value of the #repo field shown in "
+        "results can be used here. The views available depend on the subscriptions and permissions of the API client. "
+        "Other repositories may also be available based on customer-specific configuration.",
         "name": "repository",
         "in": "path",
         "required": True
@@ -216,6 +260,30 @@ _ngsiem_endpoints = [
         "name": "id",
         "in": "path",
         "required": True
+      }
+    ]
+  ],
+  [
+    "GetParserDependencies",
+    "GET",
+    "/ngsiem-content/combined/parsers-dependencies/v1",
+    "Show which active correlation rules read the fields and tag values of one parser. Use it as a post-change "
+    " check: run it after a parser change to find the rules that the change can break. The caller MUST give exactly "
+    " one of the query parameters ids and name. An unmatched field means \"not observed in the time window\", not "
+    "\"the parser does not emit it\". The analysis can take up to 60 seconds.",
+    "ngsiem",
+    [
+      {
+        "type": "string",
+        "description": "ID of the parser. Provide ids or name, not both",
+        "name": "ids",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Name of the parser, as in the LogScale #type field. Provide ids or name, not both",
+        "name": "name",
+        "in": "query"
       }
     ]
   ],
@@ -345,7 +413,7 @@ _ngsiem_endpoints = [
         "items": {
           "type": "string"
         },
-        "collectionFormat": "csv",
+        "collectionFormat": "multi",
         "description": "Lookup file filename(s) (required, multiple allowed)",
         "name": "filename",
         "in": "query",
@@ -555,7 +623,7 @@ _ngsiem_endpoints = [
         "items": {
           "type": "string"
         },
-        "collectionFormat": "csv",
+        "collectionFormat": "multi",
         "description": "dashboard ID value(s)",
         "name": "ids",
         "in": "query"
@@ -653,7 +721,7 @@ _ngsiem_endpoints = [
         "items": {
           "type": "string"
         },
-        "collectionFormat": "csv",
+        "collectionFormat": "multi",
         "description": "dashboard ID value(s). Supports single or multiple IDs for bulk delete.",
         "name": "ids",
         "in": "query"
@@ -850,7 +918,7 @@ _ngsiem_endpoints = [
         "items": {
           "type": "string"
         },
-        "collectionFormat": "csv",
+        "collectionFormat": "multi",
         "description": "lookup file filename(s). Supports single or multiple filenames for bulk delete.",
         "name": "filename",
         "in": "query"
@@ -1264,7 +1332,7 @@ _ngsiem_endpoints = [
         "items": {
           "type": "string"
         },
-        "collectionFormat": "csv",
+        "collectionFormat": "multi",
         "description": "Persisted aggregation ID(s) to delete. Supports single or multiple IDs.",
         "name": "ids",
         "in": "query",
@@ -1306,7 +1374,7 @@ _ngsiem_endpoints = [
         "items": {
           "type": "string"
         },
-        "collectionFormat": "csv",
+        "collectionFormat": "multi",
         "description": "saved query ID value(s)",
         "name": "ids",
         "in": "query"
@@ -1398,7 +1466,7 @@ _ngsiem_endpoints = [
         "items": {
           "type": "string"
         },
-        "collectionFormat": "csv",
+        "collectionFormat": "multi",
         "description": "saved query ID value(s). Supports single or multiple IDs for bulk delete.",
         "name": "ids",
         "in": "query"
@@ -1471,7 +1539,7 @@ _ngsiem_endpoints = [
         "items": {
           "type": "string"
         },
-        "collectionFormat": "csv",
+        "collectionFormat": "multi",
         "description": "scheduled report ID value(s)",
         "name": "ids",
         "in": "query"
@@ -1510,7 +1578,7 @@ _ngsiem_endpoints = [
         "items": {
           "type": "string"
         },
-        "collectionFormat": "csv",
+        "collectionFormat": "multi",
         "description": "scheduled report ID value(s). Supports single or multiple IDs for bulk delete.",
         "name": "ids",
         "in": "query"
@@ -1812,6 +1880,207 @@ _ngsiem_endpoints = [
         "type": "string",
         "description": "name of view or repo",
         "name": "view_name",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "ListFleetConfigurations",
+    "GET",
+    "/ngsiem-fleet-management/combined/configurations/v1",
+    "List fleet configurations with offset/limit pagination",
+    "ngsiem",
+    [
+      {
+        "type": "string",
+        "default": "50",
+        "pattern": "^\\d{1,4}$",
+        "description": "maximum number of results to return",
+        "name": "limit",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "default": "0",
+        "pattern": "^\\d{1,4}$",
+        "description": "number of results to offset the returned results by",
+        "name": "offset",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "ListEnrollmentTokens",
+    "GET",
+    "/ngsiem-fleet-management/combined/enrollment-tokens/v1",
+    "List enrollment tokens with offset/limit pagination",
+    "ngsiem",
+    [
+      {
+        "type": "string",
+        "default": "50",
+        "pattern": "^\\d{1,4}$",
+        "description": "maximum number of results to return",
+        "name": "limit",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "default": "0",
+        "pattern": "^\\d{1,4}$",
+        "description": "number of results to offset the returned results by",
+        "name": "offset",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "GetFleetConfigurationEntities",
+    "GET",
+    "/ngsiem-fleet-management/entities/configurations/v1",
+    "Get fleet configuration(s) by ID",
+    "ngsiem",
+    [
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "multi",
+        "description": "fleet configuration ID value(s). Supports single or multiple IDs, up to 100 per request.",
+        "name": "ids",
+        "in": "query",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "GetEnrollmentTokenEntities",
+    "GET",
+    "/ngsiem-fleet-management/entities/enrollment-tokens/v1",
+    "Get enrollment token(s) by ID (entities endpoint)",
+    "ngsiem",
+    [
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "multi",
+        "description": "enrollment token ID value(s).",
+        "name": "ids",
+        "in": "query",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "CreateEnrollmentToken",
+    "POST",
+    "/ngsiem-fleet-management/entities/enrollment-tokens/v1",
+    "Create enrollment token",
+    "ngsiem",
+    [
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "DeleteEnrollmentTokens",
+    "DELETE",
+    "/ngsiem-fleet-management/entities/enrollment-tokens/v1",
+    "Delete one or more enrollment tokens by ID",
+    "ngsiem",
+    [
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "multi",
+        "description": "enrollment token ID value(s) to delete. Supports single or multiple IDs for bulk "
+        "delete, up to 100 per request.",
+        "name": "ids",
+        "in": "query",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "UpdateEnrollmentTokens",
+    "PATCH",
+    "/ngsiem-fleet-management/entities/enrollment-tokens/v1",
+    "Update the configuration assignment of one or more enrollment tokens by ID",
+    "ngsiem",
+    [
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "multi",
+        "description": "enrollment token ID value(s) to update. Supports single or multiple IDs, up to 100 per "
+        "request; every ID receives the same configuration assignment.",
+        "name": "ids",
+        "in": "query",
+        "required": True
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "GetFleetConfigurationIDs",
+    "GET",
+    "/ngsiem-fleet-management/queries/configurations/v1",
+    "Get fleet configuration IDs only (queries endpoint for pagination)",
+    "ngsiem",
+    [
+      {
+        "type": "string",
+        "default": "50",
+        "pattern": "^\\d{1,4}$",
+        "description": "maximum number of results to return",
+        "name": "limit",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "default": "0",
+        "pattern": "^\\d{1,4}$",
+        "description": "number of results to offset the returned results by",
+        "name": "offset",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "GetEnrollmentTokenIDs",
+    "GET",
+    "/ngsiem-fleet-management/queries/enrollment-tokens/v1",
+    "Get enrollment token IDs only (queries endpoint for pagination)",
+    "ngsiem",
+    [
+      {
+        "type": "string",
+        "default": "50",
+        "pattern": "^\\d{1,4}$",
+        "description": "maximum number of results to return",
+        "name": "limit",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "default": "0",
+        "pattern": "^\\d{1,4}$",
+        "description": "number of results to offset the returned results by",
+        "name": "offset",
         "in": "query"
       }
     ]
