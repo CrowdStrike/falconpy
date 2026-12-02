@@ -300,9 +300,7 @@ class Skills(ServiceClass):
         limit : int
             Number of IDs to return.
         sort : str
-            Possible order by String.
-            fields:
-                  'name|asc'.         Ex:
+            Possible order by fields: name, created_at, updated_at. Ex: 'updated_at|desc' or 'name|asc'.
         filter : str
             FQL query specifying the filter parameters.
         include_deleted : bool
