@@ -1212,7 +1212,7 @@ class AIDR(ServiceClass):
 
         Swagger URL
         -----------
-        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/aidr-events/queryPromptsV1
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/aidr/queryPromptsV1
 
         Keyword arguments
         -----------------

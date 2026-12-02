@@ -1187,7 +1187,7 @@ class IOC(ServiceClass):
 
         Swagger URL
         -----------
-        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/ioc/indicator.sdmf-query.v1
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/ioc/indicator_sdmf_query_v1
 
         Keyword arguments
         -----------------
