@@ -89,8 +89,7 @@ _discover_endpoints = [
         "first_seen_timestamp, installation_timestamp, last_used_timestamp, last_updated_timestamp\n\t\t\t\tAll filter "
         "fields and operations supports negation (!).",
         "name": "filter",
-        "in": "query",
-        "required": True
+        "in": "query"
       },
       {
         "type": "array",
