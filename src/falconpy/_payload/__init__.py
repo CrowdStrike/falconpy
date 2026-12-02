@@ -232,6 +232,7 @@ from ._ioa_exclusions import (
     ioa_ss_default_exclusion_payload
     )
 from ._it_automation import (
+    aggregate_host_deployment_errors_payload,
     aggregate_patch_deployment_configs_payload,
     aggregate_patch_deployment_executions_payload,
     aggregate_patch_host_deployments_payload,
@@ -539,5 +540,6 @@ __all__ = [
     "create_hec_collections_payload", "create_hec_config_payload",
     "deploy_hec_collector_payload", "shutdown_hec_collectors_payload",
     "update_hec_collections_payload", "upsert_hec_config_payload",
-    "validate_hec_collection_payload", "validate_hec_config_payload"
+    "validate_hec_collection_payload", "validate_hec_config_payload",
+    "aggregate_host_deployment_errors_payload"
 ]
