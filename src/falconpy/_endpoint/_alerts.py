@@ -80,7 +80,7 @@ _alerts_endpoints = [
     "/alerts/combined/alerts/v1",
     "Retrieves all Alerts that match a particular FQL filter.\nThis API is intended for retrieval of large "
     "amounts of Alerts(>10k) using a pagination based on a `after` token.\nIf you need to use `offset` pagination, "
-    "consider using GET /alerts/queries/alerts/* and POST /alerts/entities/alerts/* APIs.\n\n",
+    "consider using GET /alerts/queries/alerts/* and POST /alerts/entities/alerts/* APIs.",
     "alerts",
     [
       {
@@ -142,7 +142,7 @@ _alerts_endpoints = [
     "detection(s)\nappend_comment - appends new comment to existing comments\nassign_to_name - assign 1 or more "
     "detection(s) to a user identified by user name\nshow_in_ui - shows 1 or more detection(s) on UI if set to "
     "true, hides otherwise. an empty/nil value is also valid\nskip_side_effects - internal only command to skip "
-    "side effects during Beta phase\n",
+    "side effects during Beta phase",
     "alerts",
     [
       {
@@ -181,7 +181,7 @@ _alerts_endpoints = [
     "Deprecated: Please use version v3 of this endpoint.\nPerform actions on Alerts identified by composite "
     "ID(s) in request.\nEach action has a name and a description which describes what the action does.\nIf a "
     "request adds and removes tag in a single request, the order of processing would be to remove tags before "
-    "adding new ones in.\n\n",
+    "adding new ones in.",
     "alerts",
     [
       {
@@ -206,7 +206,7 @@ _alerts_endpoints = [
     "/alerts/entities/alerts/v3",
     "Perform actions on Alerts identified by composite ID(s) in request.\nEach action has a name and a "
     "description which describes what the action does.\nIf a request adds and removes tag in a single request, the "
-    "order of processing would be to remove tags before adding new ones in.\n\n",
+    "order of processing would be to remove tags before adding new ones in.",
     "alerts",
     [
       {
@@ -248,9 +248,9 @@ _alerts_endpoints = [
         "in": "query"
       },
       {
+        "type": "integer",
         "maximum": 10000,
         "minimum": 0,
-        "type": "integer",
         "description": "The maximum number of detections to return in this response (default: 100; max: "
         "10000). Use this parameter together with the offset parameter to manage pagination of the results.",
         "name": "limit",
@@ -312,9 +312,9 @@ _alerts_endpoints = [
         "in": "query"
       },
       {
+        "type": "integer",
         "maximum": 10000,
         "minimum": 0,
-        "type": "integer",
         "description": "The maximum number of detections to return in this response (default: 100; max: "
         "10000). Use this parameter together with the offset parameter to manage pagination of the results.",
         "name": "limit",
