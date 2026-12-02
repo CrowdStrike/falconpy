@@ -61,7 +61,7 @@ _knowledge_bases_endpoints = [
       },
       {
         "type": "string",
-        "description": "Possible order by fields: name, created_at. Ex: 'created_at|desc' or 'name|asc'.",
+        "description": "Possible order by fields: name, created_at, updated_at. Ex: 'updated_at|desc' or 'name|asc'.",
         "name": "sort",
         "in": "query"
       },
@@ -179,7 +179,7 @@ _knowledge_bases_endpoints = [
       },
       {
         "type": "string",
-        "description": "Possible order by fields: name, created_at. Ex: 'created_at|desc' or 'name|asc'.",
+        "description": "Possible order by fields: name, created_at, updated_at. Ex: 'updated_at|desc' or 'name|asc'.",
         "name": "sort",
         "in": "query"
       },
