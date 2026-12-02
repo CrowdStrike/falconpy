@@ -80,6 +80,46 @@ class TestBrowserSecurity:
             "UpdateSensitiveDataProfile": falcon.update_sensitive_data_profile(id="string", apply_exact_match="string",
                 custom_regex="string", description="string",
                 name="string", predefined_piis="string"),
+            "CombinedQueryAuditLogEntries": falcon.combined_query_audit_log_entries(end="string", limit="string",
+                search="string", skip="string",
+                sort="string", start="string",
+                created_by="string", created_ip="string",
+                log_type="string"),
+            "CombinedQueryBrowserExtensions": falcon.combined_query_browser_extensions(limit="string", search="string",
+                skip="string", sort="string",
+                classification_privacy_policy_score="string",
+                classification_rating="string",
+                classification_reviews_count="string",
+                classification_risk_score="string",
+                classification_users_count="string",
+                classified="string", name="string",
+                risk_severity="string",
+                total_installations="string",
+                type="string", webstore_name="string"),
+            "DeleteSensitiveDataProfiles": falcon.delete_sensitive_data_profiles(ids="12345678"),
+            "GetAuditLogEntries": falcon.get_audit_log_entries(ids="12345678"),
+            "GetBrowserExtensions": falcon.get_browser_extensions(ids="12345678"),
+            "QueryAuditLogEntries": falcon.query_audit_log_entries(end="string", limit="string", search="string",
+                skip="string", sort="string", start="string",
+                created_by="string", created_ip="string",
+                log_type="string"),
+            "QueryBrowserExtensions": falcon.query_browser_extensions(limit="string", search="string", skip="string",
+                sort="string",
+                classification_privacy_policy_score="string",
+                classification_rating="string",
+                classification_reviews_count="string",
+                classification_risk_score="string",
+                classification_users_count="string",
+                classified="string", name="string",
+                risk_severity="string", total_installations="string",
+                type="string", webstore_name="string"),
+            "QueryRulesByCategory": falcon.query_rules_by_category(category="string", advanced_filter="string",
+                exclude="string", filter="string", limit="string",
+                rule_ids="string", search="string", skip="string",
+                sort="string"),
+            "UpdateBrowserRule": falcon.update_browser_rule(id="string", addExtensionIds="string", addExtensionNames="string",
+                destinations="string", removeExtensionIds="string",
+                removeExtensionNames="string", status="string", targets="string"),
         }
         for key in tests:
             if tests[key]["status_code"] not in AllowedResponses:
@@ -90,4 +130,8 @@ class TestBrowserSecurity:
         """Exercise nested payload builder branches."""
         falcon.query_combined_seraphic_agents(application="string", application_name="string", application_version="string", browser_name="string", browser_version="string", deployment_method="string", email="string", first_seen="string", host_id="string", hostname="string", id="string", last_seen="string", os_name="string", platform="string", policy_updated="string", protection_type="string", status="string", username="string")
         falcon.query_seraphic_agents(application="string", application_name="string", application_version="string", browser_name="string", browser_version="string", deployment_method="string", email="string", first_seen="string", host_id="string", hostname="string", id="string", last_seen="string", os_name="string", platform="string", policy_updated="string", protection_type="string", status="string", username="string")
+        falcon.combined_query_audit_log_entries(created_by="string", created_ip="string", log_type="string")
+        falcon.combined_query_browser_extensions(classification_privacy_policy_score="string", classification_rating="string", classification_reviews_count="string", classification_risk_score="string", classification_users_count="string", classified="string", name="string", risk_severity="string", total_installations="string", type="string", webstore_name="string")
+        falcon.query_audit_log_entries(created_by="string", created_ip="string", log_type="string")
+        falcon.query_browser_extensions(classification_privacy_policy_score="string", classification_rating="string", classification_reviews_count="string", classification_risk_score="string", classification_users_count="string", classified="string", name="string", risk_severity="string", total_installations="string", type="string", webstore_name="string")
         assert True

@@ -161,7 +161,10 @@ _deprecated_op_mapping = {
     "queryCombinedDeviceControlPolicies": "",
     "retrieveUser": "",
     "updateDefaultDeviceControlPolicies": "",
-    "updateDeviceControlPolicies": "patchDeviceControlPoliciesV2"
+    "updateDeviceControlPolicies": "patchDeviceControlPoliciesV2",
+    "GetAuditLogsMixin0": "",
+    "QueryRulesMixin0": "",
+    "UpdateRuleMixin0": "",
 }
 
 _deprecated_cls_mapping = {
