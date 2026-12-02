@@ -580,7 +580,7 @@ _kubernetes_protection_endpoints = [
       {
         "type": "string",
         "description": "Filter Kubernetes IOMs using a query in Falcon Query Language (FQL). Supported filter "
-        "fields:  cid  created_timestamp  detect_timestamp  prevented  severity",
+        "fields:  cid  detect_timestamp  prevented  severity",
         "name": "filter",
         "in": "query"
       }
