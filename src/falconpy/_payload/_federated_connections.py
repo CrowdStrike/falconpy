@@ -70,3 +70,91 @@ def patch_federated_connections_config_payload(passed_keywords: dict) -> dict:
             returned_payload[key] = passed_keywords.get(key)
 
     return returned_payload
+
+
+def create_federated_connection_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a CreateFederatedConnection request.
+
+    {
+        "appID": "string",
+        "connection_description": "string",
+        "connection_name": "string",
+        "custom": "string",
+        "enable_parser_selection": true,
+        "is_host_enrichment_enabled": true,
+        "is_user_enrichment_enabled": true,
+        "selected_ingest_sources": [
+            "string"
+        ],
+        "selected_parser": "string",
+        "selected_plugin_config_id": "string",
+        "selected_timezone": "string",
+        "selected_vendor_name": "string",
+        "selected_vendor_product_name": "string"
+    }
+    """
+    returned_payload = {}
+    keys = [
+        "appID",
+        "connection_description",
+        "connection_name",
+        "custom",
+        "enable_parser_selection",
+        "is_host_enrichment_enabled",
+        "is_user_enrichment_enabled",
+        "selected_ingest_sources",
+        "selected_parser",
+        "selected_plugin_config_id",
+        "selected_timezone",
+        "selected_vendor_name",
+        "selected_vendor_product_name"
+    ]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    return returned_payload
+
+
+def update_federated_connection_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a UpdateFederatedConnection request.
+
+    {
+        "appID": "string",
+        "connection_description": "string",
+        "connection_name": "string",
+        "custom": "string",
+        "enable_parser_selection": true,
+        "is_host_enrichment_enabled": true,
+        "is_user_enrichment_enabled": true,
+        "selected_ingest_sources": [
+            "string"
+        ],
+        "selected_parser": "string",
+        "selected_plugin_config_id": "string",
+        "selected_timezone": "string",
+        "selected_vendor_name": "string",
+        "selected_vendor_product_name": "string"
+    }
+    """
+    returned_payload = {}
+    keys = [
+        "appID",
+        "connection_description",
+        "connection_name",
+        "custom",
+        "enable_parser_selection",
+        "is_host_enrichment_enabled",
+        "is_user_enrichment_enabled",
+        "selected_ingest_sources",
+        "selected_parser",
+        "selected_plugin_config_id",
+        "selected_timezone",
+        "selected_vendor_name",
+        "selected_vendor_product_name"
+    ]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    return returned_payload
