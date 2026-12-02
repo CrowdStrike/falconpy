@@ -11,6 +11,7 @@ class EvalDatasetEntries(ServiceClass):
         *,
         ids: Optional[Union[str, List[str]]] = None,
         project_id: Optional[str] = None,
+        include_deleted: Optional[bool] = None,
         parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
@@ -70,6 +71,7 @@ class EvalDatasetEntries(ServiceClass):
         sort: Optional[str] = None,
         filter: Optional[str] = None,
         project_id: Optional[str] = None,
+        include_deleted: Optional[bool] = None,
         parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 

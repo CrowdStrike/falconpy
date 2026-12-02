@@ -11,6 +11,25 @@ class CaseManagement(ServiceClass):
         *,
         ids: Optional[Union[str, List[str]]] = None,
         filter: Optional[str] = None,
+        date_ranges: Optional[list] = None,
+        exclude: Optional[str] = None,
+        extended_bounds: Optional[dict] = None,
+        field: Optional[str] = None,
+        filters_spec: Optional[dict] = None,
+        include: Optional[str] = None,
+        interval: Optional[str] = None,
+        max_doc_count: Optional[int] = None,
+        min_doc_count: Optional[int] = None,
+        missing: Optional[str] = None,
+        name: Optional[str] = None,
+        percents: Optional[list] = None,
+        q: Optional[str] = None,
+        ranges: Optional[list] = None,
+        size: Optional[int] = None,
+        sort: Optional[str] = None,
+        sub_aggregates: Optional[list] = None,
+        time_zone: Optional[str] = None,
+        type: Optional[str] = None,
         parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
@@ -288,6 +307,7 @@ class CaseManagement(ServiceClass):
         ids: Optional[Union[str, List[str]]] = None,
         template_ids: Optional[Union[str, List[str]]] = None,
         versions: Optional[Union[str, List[str]]] = None,
+        cid: Optional[str] = None,
         parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
@@ -547,10 +567,80 @@ class CaseManagement(ServiceClass):
         body: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
+    def combined_case_comments(
+        self,
+        *,
+        case_id: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def combined_case_entities(
+        self,
+        *,
+        case_id: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def delete_case_comments(
+        self,
+        *args: Union[str, List[str]],
+        ids: Optional[Union[str, List[str]]] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def get_case_comments(
+        self,
+        *args: Union[str, List[str]],
+        ids: Optional[Union[str, List[str]]] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def update_case_comment(
+        self,
+        *,
+        id: Optional[str] = None,
+        markers: Optional[Union[str, List[str]]] = None,
+        pinned: Optional[bool] = None,
+        tagged_users: Optional[Union[str, List[str]]] = None,
+        text: Optional[str] = None,
+        text_type: Optional[str] = None,
+        body: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def create_case_comment(
+        self,
+        *,
+        case_id: Optional[str] = None,
+        entity_id: Optional[str] = None,
+        markers: Optional[Union[str, List[str]]] = None,
+        tagged_users: Optional[Union[str, List[str]]] = None,
+        text: Optional[str] = None,
+        text_type: Optional[str] = None,
+        thread_id: Optional[str] = None,
+        body: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def queries_case_comments(
+        self,
+        *,
+        filter: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    combined_case_comments_get_v1 = combined_case_comments
+    combined_case_entities_get_v1 = combined_case_entities
     combined_file_details_get_v1 = query_file_details
     entities_alert_evidence_post_v2 = add_case_alert_evidence_v2
     entities_case_access_tags_delete_v1 = remove_case_access_tags
     entities_case_access_tags_post_v1 = add_case_access_tags
+    entities_case_comments_delete_v1 = delete_case_comments
+    entities_case_comments_get_v1 = get_case_comments
+    entities_case_comments_patch_v1 = update_case_comment
+    entities_case_comments_post_v1 = create_case_comment
     entities_custom_evidence_post_v1 = add_case_custom_evidence
     entities_file_details_get_v1 = get_file_details
     entities_file_details_patch_v1 = update_file_details
@@ -559,6 +649,7 @@ class CaseManagement(ServiceClass):
     entities_files_upload_post_v1 = upload_file
     entities_files_delete_v1 = delete_file_details
     entities_user_evidence_post_v1 = add_case_user_evidence
+    queries_case_comments_get_v1 = queries_case_comments
     queries_file_details_get_v1 = query_file_detail_ids
     entities_get_rtr_file_metadata_post_v1 = get_rtr_file_metadata
     entities_retrieve_rtr_file_post_v1 = retrieve_rtr_file

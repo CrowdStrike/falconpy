@@ -179,7 +179,27 @@ class FalconContainer(ServiceClass):
         parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
+    def handle_get_report_by_reference(
+        self,
+        *,
+        repository: Optional[str] = None,
+        tag: Optional[str] = None,
+        image_id: Optional[str] = None,
+        digest: Optional[str] = None,
+        architecture: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def handle_get_report_by_scan_id(
+        self,
+        *,
+        uuid: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
     DownloadExportFile = download_export_file
+    HandleGetReportByReference = handle_get_report_by_reference
+    HandleGetReportByScanID = handle_get_report_by_scan_id
     ReadExportJobs = read_export_jobs
     LaunchExportJob = launch_export_job
     GetCredentials = get_credentials

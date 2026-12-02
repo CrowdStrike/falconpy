@@ -179,6 +179,16 @@ class SaasSecurity(ServiceClass):
         self,
         *,
         saas_id: Optional[str] = None,
+        integration_id: Optional[str] = None,
+        saas_name: Optional[str] = None,
+        alias: Optional[str] = None,
+        business_owners: Optional[str] = None,
+        org_domain: Optional[str] = None,
+        status: Optional[str] = None,
+        enabled: Optional[bool] = None,
+        is_beta: Optional[bool] = None,
+        last_run: Optional[str] = None,
+        integration_progress: Optional[str] = None,
         parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
@@ -199,6 +209,8 @@ class SaasSecurity(ServiceClass):
     def get_supported_saas(
         self,
         *,
+        id: Optional[str] = None,
+        include_schema: Optional[bool] = None,
         parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
@@ -373,7 +385,6 @@ class SaasSecurity(ServiceClass):
         check_id: Optional[str] = None,
         from_date: Optional[str] = None,
         to_date: Optional[str] = None,
-        total_count: Optional[bool] = None,
         parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
@@ -388,9 +399,102 @@ class SaasSecurity(ServiceClass):
         parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
+    def create_discovered_vendor_journal_comment_v3(
+        self,
+        *,
+        id: Optional[Union[str, List[str]]] = None,
+        note: Optional[str] = None,
+        body: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def get_discovered_instances(
+        self,
+        *,
+        primary_domain: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+        name: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def get_discovered_vendor_devices(
+        self,
+        *,
+        primary_domain: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+        domain: Optional[str] = None,
+        instances: Optional[str] = None,
+        department: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def get_discovered_vendor_journal_v3(
+        self,
+        *,
+        id: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+        author: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def get_discovered_vendors(
+        self,
+        *,
+        primary_domain: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+        vendor_name: Optional[str] = None,
+        relevance: Optional[str] = None,
+        category: Optional[str] = None,
+        include_departments: Optional[bool] = None,
+        department: Optional[str] = None,
+        login_indicator: Optional[bool] = None,
+        has_oauth_apps: Optional[bool] = None,
+        has_signin_apps: Optional[bool] = None,
+        last_seen: Optional[str] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def get_vendor_details(
+        self,
+        *,
+        primary_domain: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def save_integration_v3(
+        self,
+        *,
+        alias: Optional[str] = None,
+        api_token: Optional[str] = None,
+        business_owners: Optional[list] = None,
+        enabled: Optional[bool] = None,
+        extra_fields: Optional[dict] = None,
+        id: Optional[str] = None,
+        org_domains: Optional[Union[str, List[str]]] = None,
+        password: Optional[str] = None,
+        saas_id: Optional[str] = None,
+        username: Optional[str] = None,
+        body: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def update_discovered_vendor_relevance(
+        self,
+        *,
+        primary_domain: Optional[str] = None,
+        reason: Optional[str] = None,
+        relevance: Optional[str] = None,
+        body: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
     ConnectCheckTagV3 = connect_check_tag
     CreateAppJournalCommentV3 = create_app_journal_comment
     CreateCheckJournalCommentV3 = create_check_journal_comment
+    CreateDiscoveredVendorJournalCommentV3 = create_discovered_vendor_journal_comment_v3
     CreateUserJournalCommentV3 = create_user_journal_comment
     DisconnectCheckTagV3 = disconnect_check_tag
     GetAiAgentDetails = get_ai_agent_details
@@ -399,6 +503,10 @@ class SaasSecurity(ServiceClass):
     GetCheckJournalV3 = get_check_journal
     GetCheckParamsV3 = get_check_params
     GetCheckTagsV3 = get_check_tags
+    GetDiscoveredInstances = get_discovered_instances
+    GetDiscoveredVendorDevices = get_discovered_vendor_devices
+    GetDiscoveredVendorJournalV3 = get_discovered_vendor_journal_v3
+    GetDiscoveredVendors = get_discovered_vendors
     GetMetricsV3 = get_metrics
     GetAlertsV3 = get_alerts
     GetAppInventoryUsers = get_application_users
@@ -410,6 +518,7 @@ class SaasSecurity(ServiceClass):
     GetSecurityChecksV3 = get_security_checks
     GetSecurityCheckComplianceV3 = get_security_check_compliance
     GetUserJournalV3 = get_user_journal
+    GetVendorDetails = get_vendor_details
     IntegrationBuilderEndTransactionV3 = complete_integration_upload
     IntegrationBuilderResetV3 = reset_integration_builder
     IntegrationBuilderGetStatusV3 = get_integration_builder_status
@@ -424,5 +533,7 @@ class SaasSecurity(ServiceClass):
     GetUserInventoryV3 = get_user_inventory
     RestoreAffectedEntityV3 = restore_affected_entity
     RestoreSecurityCheckV3 = restore_security_check
+    SaveIntegrationV3 = save_integration_v3
     SetCheckImpactV3 = set_check_impact
     SetCheckParamV3 = set_check_param
+    UpdateDiscoveredVendorRelevance = update_discovered_vendor_relevance
