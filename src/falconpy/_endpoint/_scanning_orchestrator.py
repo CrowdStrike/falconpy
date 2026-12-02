@@ -107,6 +107,28 @@ _scanning_orchestrator_endpoints = [
     ]
   ],
   [
+    "create_scansMixin0",
+    "POST",
+    "/agentless-scanning/entities/scans/v1",
+    "Create on-demand scans",
+    "scanning_orchestrator",
+    [
+      {
+        "type": "string",
+        "description": "Bearer Token",
+        "name": "Authorization",
+        "in": "header",
+        "required": True
+      },
+      {
+        "description": "Scans to create",
+        "name": "body",
+        "in": "body",
+        "required": True
+      }
+    ]
+  ],
+  [
     "get_schedules",
     "GET",
     "/agentless-scanning/entities/schedules/v1",
