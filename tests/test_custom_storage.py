@@ -57,7 +57,14 @@ class TestCustomStorage:
             "FailBecauseMissingObjectKeyMetadata" : falcon.metadata(collection_name="no_object_key"),
             "FailBecauseMissingObjectKeyDeleteObject" : falcon.delete(collection_name="no_object_key"),
             "FailBecauseMissingObjectKeyPutObject" : falcon.upload(collection_name="no_object_key"),
-            "FailBecauseMissingObjectKeyGetObject" : falcon.get(collection_name="no_object_key")
+            "FailBecauseMissingObjectKeyGetObject" : falcon.get(collection_name="no_object_key"),
+            "BatchGetObjects": falcon.batch_get_objects(object_keys=["string"]),
+            "BatchGetObjectsWithPathParam": falcon.batch_get_objects(collection_name="12345678", object_keys=["string"]),
+            "BatchGetObjectsByVersion": falcon.batch_get_objects_by_version(object_keys=["string"]),
+            "BatchGetObjectsByVersionWithPathParam1": falcon.batch_get_objects_by_version(collection_name="12345678"),
+            "BatchGetObjectsByVersionWithPathParam": falcon.batch_get_objects_by_version(collection_name="12345678",
+                collection_version="12345678",
+                object_keys=["string"]),
         }
         for key in tests:
             if tests[key]["status_code"] not in AllowedResponses:
