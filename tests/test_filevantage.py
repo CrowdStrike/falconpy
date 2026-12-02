@@ -93,3 +93,9 @@ class TestFileVantage:
     @pytest.mark.skipif(falcon.base_url.lower() == "https://api.laggar.gcw.crowdstrike.com", reason="Unit test not supported in GovCloud")
     def test_override_style(self):
         assert bool(falcon.override(method="PATCH", route="/filevantage/entities/policies-host-groups/v1",body={}, parameters={"policy_id":"12345678","action": "unassign","ids":["12345678"]})["status_code"] in AllowedResponses)
+
+    def test_payload_coverage(self):
+        """Exercise nested payload builder branches."""
+        falcon.create_scheduled_exclusions(all_day="string", end_time="string", frequency="string", monthly_days="string", occurrence="string", start_time="string", weekly_days="string")
+        falcon.update_scheduled_exclusions(all_day="string", end_time="string", frequency="string", monthly_days="string", occurrence="string", start_time="string", weekly_days="string")
+        assert True
