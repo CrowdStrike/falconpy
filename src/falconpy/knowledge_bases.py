@@ -417,7 +417,7 @@ class KnowledgeBases(ServiceClass):
         limit : int
             Number of IDs to return. Offset + limit should NOT be above 10K.
         sort : str
-            Possible order by fields: name, created_at. Ex: 'created_at|desc' or 'name|asc'
+            Possible order by fields: name, created_at, updated_at. Ex: 'updated_at|desc' or 'name|asc'.
         filter : str
             FQL query specifying the filter parameters.
         include_deleted : bool
@@ -462,7 +462,7 @@ class KnowledgeBases(ServiceClass):
         limit : int
             Number of ids to return. Offset + limit should NOT be above 10K.
         sort : str
-            Possible order by fields: name, created_at. Ex: 'created_at|desc' or 'name|asc'
+            Possible order by fields: name, created_at, updated_at. Ex: 'updated_at|desc' or 'name|asc'.
         filter : str
             FQL query specifying the filter parameters.
         include_deleted : bool
