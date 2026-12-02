@@ -157,7 +157,26 @@ class CloudAzureRegistration(ServiceClass):
         body: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
+    def download_certificate(
+        self,
+        *,
+        tenant_id: Optional[Union[str, List[str]]] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def refresh_certificate(
+        self,
+        *,
+        client_id: Optional[str] = None,
+        days_valid: Optional[int] = None,
+        permission_set_id: Optional[str] = None,
+        tenant_id: Optional[str] = None,
+        body: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
     cloud_registration_azure_delete_legacy_subscription = delete_legacy_subscription
+    cloud_registration_azure_download_certificate = download_certificate
+    cloud_registration_azure_refresh_certificate = refresh_certificate
     cloud_registration_azure_trigger_health_check = health_check
     cloud_registration_azure_get_registration = get_registration
     cloud_registration_azure_create_registration = create_registration

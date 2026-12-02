@@ -654,8 +654,35 @@ class ITAutomation(ServiceClass):
         body: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
+    def aggregate_host_deployment_errors(
+        self,
+        *,
+        date_ranges: Optional[list] = None,
+        exclude: Optional[str] = None,
+        extended_bounds: Optional[dict] = None,
+        field: Optional[str] = None,
+        filter: Optional[str] = None,
+        filters_spec: Optional[dict] = None,
+        include: Optional[str] = None,
+        interval: Optional[str] = None,
+        max_doc_count: Optional[int] = None,
+        min_doc_count: Optional[int] = None,
+        missing: Optional[str] = None,
+        name: Optional[str] = None,
+        percents: Optional[list] = None,
+        q: Optional[str] = None,
+        ranges: Optional[list] = None,
+        size: Optional[int] = None,
+        sort: Optional[str] = None,
+        sub_aggregates: Optional[list] = None,
+        time_zone: Optional[str] = None,
+        type: Optional[str] = None,
+        body: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
     AggregateDeploymentConfigsV1 = aggregate_patch_deployment_configs
     AggregateDeploymentExecutionsV1 = aggregate_patch_deployment_executions
+    AggregateHostDeploymentErrorsV1 = aggregate_host_deployment_errors
     AggregateHostDeploymentsV1 = aggregate_patch_host_deployments
     CancelDeploymentExecutionsV1 = cancel_patch_deployment_executions
     CombinedOSAssessments = query_combined_os_assessments
