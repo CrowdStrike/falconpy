@@ -495,8 +495,13 @@ class TestFalconContainer:
             "PolicyChecks": falcon.check_prevention_policies(),
             "GetReportByReference": falcon.get_report_by_reference(),
             "GetReportByScanID": falcon.get_report_by_id(),
-            "GetReportByScanIDWithUUID": falcon.get_report_by_id(uuid="0c049620-3c14-4caa-a649-f3ee7831122c")
+            "GetReportByScanIDWithUUID": falcon.get_report_by_id(uuid="0c049620-3c14-4caa-a649-f3ee7831122c"),
 
+            "HandleGetReportByReference": falcon.handle_get_report_by_reference(repository="string", tag="string",
+                image_id="string", digest="string",
+                architecture="string"),
+            "HandleGetReportByScanID": falcon.handle_get_report_by_scan_id(),
+            "HandleGetReportByScanIDWithPathParam": falcon.handle_get_report_by_scan_id(uuid="12345678"),
         }
         for key in tests:
             if tests[key]["status_code"] not in AllowedResponses:
@@ -516,3 +521,9 @@ class TestFalconContainer:
     def test_remaining_code_paths(self):
         """Pytest harness hook"""
         assert self.run_tests() is True
+
+    def test_payload_coverage(self):
+        """Exercise nested payload builder branches."""
+        falcon.create_registry_entities(details="string")
+        falcon.update_registry_entities(details="string", type="string")
+        assert True
