@@ -125,8 +125,8 @@ _aidr_endpoints = [
       },
       {
         "type": "string",
-        "description": "Filter by agent ID (see endpoint notes: some use the 64-hex AIAgent.Id, detections use "
-        "the 32-hex SensorId)",
+        "description": "Filter by the detection's agent host: the 32-hex SensorId (aid) from queryAgentsV1 — "
+        "NOT the agent Id",
         "name": "agent_id",
         "in": "query"
       },
@@ -359,8 +359,8 @@ _aidr_endpoints = [
           "type": "string"
         },
         "collectionFormat": "multi",
-        "description": "One or more AIAgent IDs (repeatable: ids=A&ids=B). This is the 64-hex content hash "
-        "from the Id field of queryAgentsV1 — NOT the 32-hex SensorId.",
+        "description": "One or more agent IDs (repeatable: ids=A&ids=B). Use the Id value from queryAgentsV1, "
+        "an opaque record token — NOT the 32-hex SensorId.",
         "name": "ids",
         "in": "query",
         "required": True
@@ -394,8 +394,9 @@ _aidr_endpoints = [
     [
       {
         "type": "string",
-        "description": "A session ID (AgenticSessionId from queryExecutionsV1 or queryAgentSessionsV1). "
-        "Returns the process invocation(s) for that session; add context_process_id to narrow to a single execution.",
+        "description": "A session ID: AgenticSessionId from queryExecutionsV1, or Cim.AIAgentSession.sessionId "
+        " from queryAgentSessionsV1 (the same value). Pass it exactly as returned, including any sess- prefix. Returns "
+        "the process invocation(s) for that session; add context_process_id to narrow to a single execution.",
         "name": "id",
         "in": "query",
         "required": True
@@ -419,7 +420,7 @@ _aidr_endpoints = [
         "type": "string",
         "description": "A session ID. Accepts either the AgenticSessionId from queryExecutionsV1 (resolved "
         "automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session "
-        "ID, not a process ID.",
+        "ID, not a process ID. An unknown session ID returns an empty result.",
         "name": "id",
         "in": "query",
         "required": True
@@ -457,7 +458,7 @@ _aidr_endpoints = [
         "type": "string",
         "description": "A session ID. Accepts either the AgenticSessionId from queryExecutionsV1 (resolved "
         "automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session "
-        "ID, not a process ID.",
+        "ID, not a process ID. An unknown session ID returns an empty result.",
         "name": "id",
         "in": "query",
         "required": True
@@ -475,7 +476,7 @@ _aidr_endpoints = [
         "type": "string",
         "description": "A session ID. Accepts either the AgenticSessionId from queryExecutionsV1 (resolved "
         "automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session "
-        "ID, not a process ID.",
+        "ID, not a process ID. An unknown session ID returns an empty result.",
         "name": "id",
         "in": "query",
         "required": True
@@ -501,9 +502,10 @@ _aidr_endpoints = [
           "type": "string"
         },
         "collectionFormat": "multi",
-        "description": "One or more session IDs (repeatable). Accepts either the AgenticSessionId from "
-        "queryExecutionsV1 (resolved to a graph vertex automatically) or a ThreatGraph vertex key "
-        "aisess:{aid}:{session_id} (aid = the session's aid; the sess- prefix is stripped).",
+        "description": "One or more session IDs: repeat the parameter (ids=a&ids=b), values are not comma-"
+        "split. Accepts either the AgenticSessionId from queryExecutionsV1 (resolved to a graph vertex automatically) "
+        "or a ThreatGraph vertex key aisess:{aid}:{session_id} (aid = the session's aid; the sess- prefix is stripped). "
+        "Unknown IDs are omitted from the result.",
         "name": "ids",
         "in": "query",
         "required": True
@@ -739,8 +741,8 @@ _aidr_endpoints = [
       },
       {
         "type": "string",
-        "description": "Filter by agent ID (see endpoint notes: some use the 64-hex AIAgent.Id, detections use "
-        "the 32-hex SensorId)",
+        "description": "Filter by the detection's agent host: the 32-hex SensorId (aid) from queryAgentsV1 — "
+        "NOT the agent Id",
         "name": "agent_id",
         "in": "query"
       },
@@ -761,13 +763,13 @@ _aidr_endpoints = [
     [
       {
         "type": "integer",
-        "description": "Maximum number of results to return (1-500, default 50)",
+        "description": "Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200",
         "name": "limit",
         "in": "query"
       },
       {
         "type": "integer",
-        "description": "Pagination offset (0-1000)",
+        "description": "Pagination offset (0-400). Narrow time_range to page further",
         "name": "offset",
         "in": "query"
       },
@@ -846,45 +848,6 @@ _aidr_endpoints = [
     ]
   ],
   [
-    "queryPromptsV1",
-    "GET",
-    "/aidr/queries/prompts/v1",
-    "List AI prompt records",
-    "aidr",
-    [
-      {
-        "type": "integer",
-        "description": "Maximum number of results to return (1-500, default 50)",
-        "name": "limit",
-        "in": "query"
-      },
-      {
-        "type": "integer",
-        "description": "Pagination offset (0-1000)",
-        "name": "offset",
-        "in": "query"
-      },
-      {
-        "type": "string",
-        "description": "Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)",
-        "name": "time_range",
-        "in": "query"
-      },
-      {
-        "type": "string",
-        "description": "Filter by AgenticSessionId",
-        "name": "session_id",
-        "in": "query"
-      },
-      {
-        "type": "string",
-        "description": "Filter by sensor ID (aid) — identifies a host, not a single agent",
-        "name": "aid",
-        "in": "query"
-      }
-    ]
-  ],
-  [
     "querySkillUsageV1",
     "GET",
     "/aidr/queries/skill-usage/v1",
@@ -893,13 +856,13 @@ _aidr_endpoints = [
     [
       {
         "type": "integer",
-        "description": "Maximum number of results to return (1-500, default 50)",
+        "description": "Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200",
         "name": "limit",
         "in": "query"
       },
       {
         "type": "integer",
-        "description": "Pagination offset (0-1000)",
+        "description": "Pagination offset (0-400). Narrow time_range to page further",
         "name": "offset",
         "in": "query"
       },
@@ -971,13 +934,13 @@ _aidr_endpoints = [
     [
       {
         "type": "integer",
-        "description": "Maximum number of results to return (1-500, default 50)",
+        "description": "Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200",
         "name": "limit",
         "in": "query"
       },
       {
         "type": "integer",
-        "description": "Pagination offset (0-1000)",
+        "description": "Pagination offset (0-400). Narrow time_range to page further",
         "name": "offset",
         "in": "query"
       },
@@ -1036,6 +999,45 @@ _aidr_endpoints = [
         "type": "string",
         "description": "Filter by sensor ID (32-hex aid / AIAgent.SensorId)",
         "name": "sensor_id",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "queryPromptsV1",
+    "GET",
+    "/aidr/queries/prompts/v1",
+    "List AI prompt records",
+    "aidr",
+    [
+      {
+        "type": "integer",
+        "description": "Maximum number of results to return (1-500, default 50)",
+        "name": "limit",
+        "in": "query"
+      },
+      {
+        "type": "integer",
+        "description": "Pagination offset (0-1000)",
+        "name": "offset",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)",
+        "name": "time_range",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Filter by AgenticSessionId",
+        "name": "session_id",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Filter by sensor ID (aid) — identifies a host, not a single agent",
+        "name": "aid",
         "in": "query"
       }
     ]
