@@ -37,8 +37,6 @@ For more information, please refer to <https://unlicense.org>
 """
 # pylint: disable=C0302
 
-# pylint: disable=C0302
-
 _cspm_registration_endpoints = [
   [
     "GetCSPMAwsAccount",
@@ -1527,10 +1525,8 @@ _cspm_registration_endpoints = [
     "GetConfigurationDetections",
     "GET",
     "/detects/entities/iom/v1",
-    "DECOMMISSIONED: Get list of active misconfigurations. This endpoint is deprecated, please use "
-
+    "Get list of active misconfigurations. This endpoint is deprecated, please use "
     "GetConfigurationDetectionIDsV2 and GetConfigurationDetectionEntities instead",
-
     "cspm_registration",
     [
       {
@@ -1657,9 +1653,7 @@ _cspm_registration_endpoints = [
       {
         "type": "string",
         "description": "String to get next page of results, is associated with a previous execution of "
-
         "GetConfigurationDetections. Cannot be combined with any filter except limit.",
-
         "name": "next_token",
         "in": "query"
       },
