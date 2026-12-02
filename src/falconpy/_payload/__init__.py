@@ -315,10 +315,13 @@ from ._prevention_policy import prevention_policy_payload
 from ._saas_security import (
     create_app_journal_comment_payload,
     create_check_journal_comment_payload,
+    create_discovered_vendor_journal_comment_v3_payload,
     create_user_journal_comment_payload,
     restore_affected_entity_payload,
+    save_integration_v3_payload,
     set_check_impact_payload,
     set_check_param_payload,
+    update_discovered_vendor_relevance_payload,
     )
 from ._scanning_orchestrator import create_schedules_payload, trigger_scan_by_schedule_payload, update_schedules_payload
 from ._sensor_update_policy import sensor_policy_payload, maintenance_token_payload
@@ -544,5 +547,6 @@ __all__ = [
     "update_hec_collections_payload", "upsert_hec_config_payload",
     "validate_hec_collection_payload", "validate_hec_config_payload",
     "aggregate_host_deployment_errors_payload", "create_enrollment_token_payload",
-    "update_enrollment_tokens_payload"
+    "update_enrollment_tokens_payload", "create_discovered_vendor_journal_comment_v3_payload",
+    "save_integration_v3_payload", "update_discovered_vendor_relevance_payload"
 ]
