@@ -194,6 +194,39 @@ _custom_storage_endpoints = [
     ]
   ],
   [
+    "BatchGetObjects",
+    "GET",
+    "/customobjects/v1/collections/{collection_name}/objects-batch",
+    "Fetch 1–100 objects by key in a single request. Duplicate keys are deduped so fewer items may be returned "
+    " than requested. When the response would exceed max configured limit the result is truncated: the object that "
+    "crosses the budget is always included, and omitted keys are reported in the errors array (worst-case response "
+    "size is the budget plus one maximum object size). Keys are passed as repeated object_keys query parameters; "
+    "very long keys can hit ingress URL-length limits.",
+    "custom_storage",
+    [
+      {
+        "type": "string",
+        "maxLength": 255,
+        "minLength": 1,
+        "description": "The name of the collection",
+        "name": "collection_name",
+        "in": "path",
+        "required": True
+      },
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "csv",
+        "description": "A set of object keys to fetch",
+        "name": "object_keys",
+        "in": "query",
+        "required": True
+      }
+    ]
+  ],
+  [
     "GetObject",
     "GET",
     "/customobjects/v1/collections/{collection_name}/objects/{object_key}",
@@ -521,6 +554,48 @@ _custom_storage_endpoints = [
         "description": "The sort order for the returned results.",
         "name": "sort",
         "in": "query"
+      }
+    ]
+  ],
+  [
+    "BatchGetObjectsByVersion",
+    "GET",
+    "/customobjects/v1/collections/{collection_name}/{collection_version}/objects-batch",
+    "Fetch 1–100 objects by key in a single request. Duplicate keys are deduped so fewer items may be returned "
+    " than requested. When the response would exceed max configured limit the result is truncated: the object that "
+    "crosses the budget is always included, and omitted keys are reported in the errors array (worst-case response "
+    "size is the budget plus one maximum object size). Keys are passed as repeated object_keys query parameters; "
+    "very long keys can hit ingress URL-length limits.",
+    "custom_storage",
+    [
+      {
+        "type": "string",
+        "maxLength": 255,
+        "minLength": 1,
+        "description": "The name of the collection",
+        "name": "collection_name",
+        "in": "path",
+        "required": True
+      },
+      {
+        "type": "string",
+        "maxLength": 20,
+        "minLength": 1,
+        "description": "The version of the collection",
+        "name": "collection_version",
+        "in": "path",
+        "required": True
+      },
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "csv",
+        "description": "A set of object keys to fetch",
+        "name": "object_keys",
+        "in": "query",
+        "required": True
       }
     ]
   ],
