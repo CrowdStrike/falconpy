@@ -212,3 +212,22 @@ def cloud_registration_azure_update_suppressions_payload(passed_keywords: dict) 
             returned_payload[key] = passed_keywords.get(key)
 
     return returned_payload
+
+
+def refresh_certificate_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a cloud_registration_azure_refresh_certificate request.
+
+    {
+        "client_id": "string",
+        "days_valid": 0,
+        "permission_set_id": "string",
+        "tenant_id": "string"
+    }
+    """
+    returned_payload = {}
+    keys = ["client_id", "days_valid", "permission_set_id", "tenant_id"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    return returned_payload

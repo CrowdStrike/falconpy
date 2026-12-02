@@ -139,11 +139,12 @@ from ._recon import (
 from ._malquery import malquery_exact_search_payload, malquery_hunt_payload, malquery_fuzzy_payload
 from ._cloud_aws_registration import cloud_aws_registration_payload
 from ._cloud_azure_registration import (
-    cloud_azure_registration_payload,
     cloud_azure_registration_create_payload,
     cloud_azure_registration_legacy_payload,
+    cloud_azure_registration_payload,
     cloud_registration_azure_create_suppressions_payload,
-    cloud_registration_azure_update_suppressions_payload
+    cloud_registration_azure_update_suppressions_payload,
+    refresh_certificate_payload,
     )
 from ._cloud_google_cloud_registration import (
     cloud_google_registration_create_payload,
@@ -507,5 +508,6 @@ __all__ = [
     "combined_query_audit_log_entries_payload", "combined_query_browser_extensions_payload",
     "query_audit_log_entries_payload", "query_browser_extensions_payload",
     "query_rules_by_category_payload", "update_browser_rule_payload",
-    "create_case_comment_payload", "update_case_comment_payload"
+    "create_case_comment_payload", "update_case_comment_payload",
+    "refresh_certificate_payload"
 ]
