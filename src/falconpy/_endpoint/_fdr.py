@@ -46,6 +46,85 @@ _fdr_endpoints = [
     []
   ],
   [
+    "fdrprovision_entities_feed_credentials_external_get",
+    "GET",
+    "/fdr/entities/feed/credentials/external/v1",
+    "Get access key credentials for FDR feeds",
+    "fdr",
+    [
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "multi",
+        "description": "Feed IDs. Repeat the parameter to pass several feeds: feed_ids=1001&feed_ids=1002",
+        "name": "feed_ids",
+        "in": "query",
+        "required": True
+      },
+      {
+        "type": "boolean",
+        "description": "Set to true to manage credentials of Falcon Forensics (FFC) feeds",
+        "name": "is_ffc",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "fdrprovision_entities_feed_credentials_external_create",
+    "POST",
+    "/fdr/entities/feed/credentials/external/v1",
+    "Create access key credentials for FDR feeds",
+    "fdr",
+    [
+      {
+        "type": "boolean",
+        "description": "Set to true to manage credentials of Falcon Forensics (FFC) feeds",
+        "name": "is_ffc",
+        "in": "query"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "fdrprovision_entities_feed_credentials_external_delete",
+    "DELETE",
+    "/fdr/entities/feed/credentials/external/v1",
+    "Delete access key credentials for FDR feeds",
+    "fdr",
+    [
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "collectionFormat": "multi",
+        "description": "Feed IDs. Repeat the parameter to pass several feeds: feed_ids=1001&feed_ids=1002",
+        "name": "feed_ids",
+        "in": "query",
+        "required": True
+      },
+      {
+        "type": "string",
+        "description": "Access key ID to delete",
+        "name": "id",
+        "in": "query",
+        "required": True
+      },
+      {
+        "type": "boolean",
+        "description": "Set to true to manage credentials of Falcon Forensics (FFC) feeds",
+        "name": "is_ffc",
+        "in": "query"
+      }
+    ]
+  ],
+  [
     "fdrschema_entities_event_get",
     "GET",
     "/fdr/entities/schema-events/v1",
