@@ -73,15 +73,19 @@ class CloudSecurityCompliance(ServiceClass):
         Keyword arguments
         -----------------
         filter : str
-            FQL formatted filter to limit returned results. String.
+            FQL filter. String.
             Allowed values:
-              account_id          account_name
-              business_impact     cloud_label
-              cloud_label_id      cloud_provider
-              environment         groups
-              region              resource_type
-              resource_type_name  tag_key
-              tag_value           tags_string
+              account_id            account_name
+              business_impact       cloud_label
+              cloud_label_id        cloud_provider
+              cluster_id            cluster_name
+              cluster_type          environment
+              groups                namespace
+              node_type             platform
+              region                resource_gcrn
+              resource_type         resource_type_name
+              tag_key               tag_value
+              tags_string
         ids : str or list[str]
             The UUIDs of compliance frameworks to retrieve (maximum 20 IDs allowed)
         parameters : dict
@@ -123,15 +127,19 @@ class CloudSecurityCompliance(ServiceClass):
         Keyword arguments
         -----------------
         filter : str
-            FQL formatted filter to limit returned results. String.
+            FQL filter. String.
             Allowed values:
-              account_id          account_name
-              business_impact     cloud_label
-              cloud_label_id      cloud_provider
-              environment         groups
-              region              resource_type
-              resource_type_name  tag_key
-              tag_value           tags_string
+              account_id            account_name
+              business_impact       cloud_label
+              cloud_label_id        cloud_provider
+              cluster_id            cluster_name
+              cluster_type          environment
+              groups                namespace
+              node_type             platform
+              region                resource_gcrn
+              resource_type         resource_type_name
+              tag_key               tag_value
+              tags_string
         ids : str or list[str]
             The uuids of compliance rules to retrieve (maximum 350 IDs allowed).
         parameters : dict
