@@ -154,3 +154,21 @@ def cloud_oci_create_payload(passed_keywords: dict) -> Dict[str, List[Dict[str, 
     returned["resources"].append(item)
 
     return returned
+
+
+def cloud_security_registration_oci_download_script_v2_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a cloud_security_registration_oci_download_script_v2 request.
+
+    {
+        "resources": [
+            "string"
+        ]
+    }
+    """
+    returned_payload = {}
+    keys = ["resources"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    return returned_payload

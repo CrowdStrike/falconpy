@@ -154,9 +154,10 @@ from ._cloud_google_cloud_registration import (
     post_workspace_terraform_script_payload,
     )
 from ._cloud_oci_registration import (
+    cloud_oci_create_payload,
     cloud_oci_refresh_payload,
     cloud_oci_validate_payload,
-    cloud_oci_create_payload
+    cloud_security_registration_oci_download_script_v2_payload,
     )
 from ._cloud_policies import (
     cloud_policies_rule_assign_payload,
@@ -512,5 +513,5 @@ __all__ = [
     "query_rules_by_category_payload", "update_browser_rule_payload",
     "create_case_comment_payload", "update_case_comment_payload",
     "refresh_certificate_payload", "post_workspace_infra_manager_script_payload",
-    "post_workspace_terraform_script_payload"
+    "post_workspace_terraform_script_payload", "cloud_security_registration_oci_download_script_v2_payload"
 ]

@@ -47,15 +47,15 @@ _cloud_oci_registration_endpoints = [
       {
         "type": "string",
         "description": "FQL (Falcon Query Language) string for filtering results. Allowed filters are "
-        "Set{home_region, key_age, overall_status, created_at, updated_at, registration_name, tenancy_ocid, "
-        "tenancy_name}",
+        "Set{updated_at, registration_name, tenancy_ocid, tenancy_name, home_region, key_age, overall_status, "
+        "created_at}",
         "name": "filter",
         "in": "query"
       },
       {
         "type": "string",
-        "description": "Field and direction for sorting results - allowed sort fields are Set{home_region, "
-        "key_age, overall_status, created_at, updated_at, registration_name, tenancy_ocid, tenancy_name}",
+        "description": "Field and direction for sorting results - allowed sort fields are Set{updated_at, "
+        "registration_name, tenancy_ocid, tenancy_name, home_region, key_age, overall_status, created_at}",
         "name": "sort",
         "in": "query"
       },
@@ -164,6 +164,21 @@ _cloud_oci_registration_endpoints = [
     "POST",
     "/cloud-security-registration-oci/entities/scripts/v1",
     "Retrieve script to create resources in tenancy OCID",
+    "cloud_oci_registration",
+    [
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "cloud_security_registration_oci_download_script_v2",
+    "POST",
+    "/cloud-security-registration-oci/entities/scripts/v2",
+    "Generate OCI deployment script zip with optional parameter overrides for the modify workflow. Returns a "
+    "binary zip file (application/octet-stream) containing a terraform.tfvars with the merged values.",
     "cloud_oci_registration",
     [
       {
