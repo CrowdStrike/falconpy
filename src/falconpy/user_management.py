@@ -731,15 +731,14 @@ class UserManagement(ServiceClass):
         Keyword arguments
         -----------------
         action : str
-            Actionable purpose of the query. Default: grant
+            Determines the intended operation. Available values: grant, revoke. Defaults to grant.
         cid : str
-            Customer ID to get available roles for. An empty `cid` keyword will return
-            role IDs for the current CID.
+            Customer ID to get available roles for. Defaults to the caller's CID.
         parameters : str
             Full parameters payload in JSON format, not required.
         user_uuid : str
-            User UUID to get available roles for. An empty `user_uuid` keyword will return
-            all role IDs available for the customer.
+            User UUID to scope available roles for. When provided, results are filtered by the user's authorization for the
+            given action. When omitted, results are scoped to the CID only.
 
         Arguments
         ---------
