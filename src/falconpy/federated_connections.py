@@ -36,8 +36,13 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <https://unlicense.org>
 """
 from typing import Dict, Union
-from ._util import force_default, process_service_request
-from ._payload import patch_federated_connections_config_payload, post_federated_connections_config_payload
+from ._util import force_default, process_service_request, handle_single_argument
+from ._payload import (
+    patch_federated_connections_config_payload,
+    post_federated_connections_config_payload,
+    create_federated_connection_payload,
+    update_federated_connection_payload,
+    )
 from ._result import Result
 from ._service_class import ServiceClass
 from ._endpoint._federated_connections import _federated_connections_endpoints as Endpoints
@@ -186,6 +191,294 @@ class FederatedConnections(ServiceClass):
             params=parameters,
             body=body
             )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def create_federated_connection(self: object,
+                                    body: dict = None,
+                                    **kwargs
+                                    ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Create a federated connection.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/federated-connections/CreateFederatedConnection
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "appID": "string",
+                    "connection_description": "string",
+                    "connection_name": "string",
+                    "custom": "string",
+                    "enable_parser_selection": true,
+                    "is_host_enrichment_enabled": true,
+                    "is_user_enrichment_enabled": true,
+                    "selected_ingest_sources": [
+                        "string"
+                    ],
+                    "selected_parser": "string",
+                    "selected_plugin_config_id": "string",
+                    "selected_timezone": "string",
+                    "selected_vendor_name": "string",
+                    "selected_vendor_product_name": "string"
+                }
+        appID : str
+            The appID value.
+        connection_description : str
+            The connection_description value.
+        connection_name : str
+            The connection_name value.
+        custom : dict
+            The custom value.
+        enable_parser_selection : bool
+            The enable_parser_selection value.
+        is_host_enrichment_enabled : bool
+            The is_host_enrichment_enabled value.
+        is_user_enrichment_enabled : bool
+            The is_user_enrichment_enabled value.
+        selected_ingest_sources : list
+            The selected_ingest_sources value.
+        selected_parser : str
+            The selected_parser value.
+        selected_plugin_config_id : str
+            The selected_plugin_config_id value.
+        selected_timezone : str
+            The selected_timezone value.
+        selected_vendor_name : str
+            The selected_vendor_name value.
+        selected_vendor_product_name : str
+            The selected_vendor_product_name value.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = create_federated_connection_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="CreateFederatedConnection",
+            body=body
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def delete_federated_connection(self: object,
+                                    *args,
+                                    parameters: dict = None,
+                                    **kwargs
+                                    ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Delete a federated connection.
+
+        HTTP Method: DELETE
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/federated-connections/DeleteFederatedConnectionByID
+
+        Keyword arguments
+        -----------------
+        id : str or list[str]
+            ID of the federated connection to delete.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        Arguments
+        ---------
+        When not specified, the first argument to this method is assumed to be 'id'.
+        All others are ignored.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="DeleteFederatedConnectionByID",
+            keywords=kwargs,
+            params=handle_single_argument(args, parameters, "id")
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_federated_connections(self: object,
+                                  *args,
+                                  parameters: dict = None,
+                                  **kwargs
+                                  ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Get details of federated connections by ID.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/federated-connections/GetFederatedConnectionsByIDs
+
+        Keyword arguments
+        -----------------
+        ids : str or list[str]
+            IDs of the federated connections to get. Up to 100 IDs.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        Arguments
+        ---------
+        When not specified, the first argument to this method is assumed to be 'ids'.
+        All others are ignored.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="GetFederatedConnectionsByIDs",
+            keywords=kwargs,
+            params=handle_single_argument(args, parameters, "ids")
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def query_federated_connections(self: object,
+                                    parameters: dict = None,
+                                    **kwargs
+                                    ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Search for federated connections and return their IDs.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/federated-connections/QueryFederatedConnectionIDs
+
+        Keyword arguments
+        -----------------
+        offset : int
+            Zero-based index of the first result to return. Use with limit to page through results.
+        limit : int
+            Maximum number of results to return. [1-500]
+        sort : str
+            Field to sort results by, optionally followed by a direction of asc or desc. Supported fields: name,
+            vendor_name, status, status_last_updated_at, created_at, updated_at. Example: name|desc.
+        filter : str
+            FQL expression to filter results by.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="QueryFederatedConnectionIDs",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["body", "parameters"], default_types=["dict", "dict"])
+    def update_federated_connection(self: object,
+                                    body: dict = None,
+                                    parameters: dict = None,
+                                    **kwargs
+                                    ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Update a federated connection.
+
+        HTTP Method: PATCH
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/federated-connections/UpdateFederatedConnection
+
+        Keyword arguments
+        -----------------
+        id : str
+            ID of the federated connection to update.
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "appID": "string",
+                    "connection_description": "string",
+                    "connection_name": "string",
+                    "custom": "string",
+                    "enable_parser_selection": true,
+                    "is_host_enrichment_enabled": true,
+                    "is_user_enrichment_enabled": true,
+                    "selected_ingest_sources": [
+                        "string"
+                    ],
+                    "selected_parser": "string",
+                    "selected_plugin_config_id": "string",
+                    "selected_timezone": "string",
+                    "selected_vendor_name": "string",
+                    "selected_vendor_product_name": "string"
+                }
+        appID : str
+            The appID value.
+        connection_description : str
+            The connection_description value.
+        connection_name : str
+            The connection_name value.
+        custom : dict
+            The custom value.
+        enable_parser_selection : bool
+            The enable_parser_selection value.
+        is_host_enrichment_enabled : bool
+            The is_host_enrichment_enabled value.
+        is_user_enrichment_enabled : bool
+            The is_user_enrichment_enabled value.
+        selected_ingest_sources : list
+            The selected_ingest_sources value.
+        selected_parser : str
+            The selected_parser value.
+        selected_plugin_config_id : str
+            The selected_plugin_config_id value.
+        selected_timezone : str
+            The selected_timezone value.
+        selected_vendor_name : str
+            The selected_vendor_name value.
+        selected_vendor_product_name : str
+            The selected_vendor_product_name value.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = update_federated_connection_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="UpdateFederatedConnection",
+            keywords=kwargs,
+            params=parameters,
+            body=body
+            )
+    CreateFederatedConnection = create_federated_connection
+    DeleteFederatedConnectionByID = delete_federated_connection
+    GetFederatedConnectionsByIDs = get_federated_connections
     PostFederatedConnectionsConfig = post_federated_connections_config
     DeleteFederatedConnectionsConfig = delete_federated_connections_config
     PatchFederatedConnectionsConfig = patch_federated_connections_config
+    QueryFederatedConnectionIDs = query_federated_connections
+    UpdateFederatedConnection = update_federated_connection
