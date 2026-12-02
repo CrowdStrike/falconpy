@@ -222,7 +222,7 @@ _recon_endpoints = [
     "GET",
     "/recon/entities/notifications-detailed-translated/v1",
     "Get detailed notifications based on their IDs. These include the translated raw intelligence content that "
-    "generated the match or part of it. ",
+    "generated the match or part of it.",
     "recon",
     [
       {
@@ -243,7 +243,7 @@ _recon_endpoints = [
     "GET",
     "/recon/entities/notifications-detailed/v1",
     "Get detailed notifications based on their IDs. These include the raw intelligence content that generated "
-    "the match or part of it. ",
+    "the match or part of it.",
     "recon",
     [
       {
@@ -600,9 +600,8 @@ _recon_endpoints = [
       },
       {
         "type": "string",
-        "description": "Possible order by fields: "
-        "created_timestamp,last_updated_timestamp,permissions,priority,template_priority,topic. Ex: "
-        "last_updated_timestamp|desc.",
+        "description": "Possible order by fields: ai_summaries_risk_score_threshold,created_timestamp,last_upd "
+        "ated_timestamp,permissions,priority,template_priority,topic. Ex: last_updated_timestamp|desc.",
         "name": "sort",
         "in": "query"
       },
@@ -622,9 +621,8 @@ _recon_endpoints = [
       },
       {
         "type": "string",
-        "description": "Possible order by fields: "
-        "created_timestamp,last_updated_timestamp,permissions,priority,template_priority,topic. Ex: "
-        "last_updated_timestamp|desc.",
+        "description": "Possible order by fields: ai_summaries_risk_score_threshold,created_timestamp,last_upd "
+        "ated_timestamp,permissions,priority,template_priority,topic. Ex: last_updated_timestamp|desc.",
         "name": "secondarySort",
         "in": "query"
       }
