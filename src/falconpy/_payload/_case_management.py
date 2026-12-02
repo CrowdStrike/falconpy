@@ -495,3 +495,54 @@ def add_case_user_evidence_payload(passed_keywords: dict) -> dict:
             returned_payload[key] = passed_keywords.get(key)
 
     return returned_payload
+
+
+def create_case_comment_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a entities_case_comments_post_v1 request.
+
+    {
+        "case_id": "string",
+        "entity_id": "string",
+        "markers": [
+            "string"
+        ],
+        "tagged_users": [
+            "string"
+        ],
+        "text": "string",
+        "text_type": "string",
+        "thread_id": "string"
+    }
+    """
+    returned_payload = {}
+    keys = ["case_id", "entity_id", "markers", "tagged_users", "text", "text_type", "thread_id"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    return returned_payload
+
+
+def update_case_comment_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a entities_case_comments_patch_v1 request.
+
+    {
+        "id": "string",
+        "markers": [
+            "string"
+        ],
+        "pinned": true,
+        "tagged_users": [
+            "string"
+        ],
+        "text": "string",
+        "text_type": "string"
+    }
+    """
+    returned_payload = {}
+    keys = ["id", "markers", "pinned", "tagged_users", "text", "text_type"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    return returned_payload

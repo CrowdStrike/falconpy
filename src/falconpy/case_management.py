@@ -46,6 +46,8 @@ from ._payload import (
     add_case_access_tags_payload,
     add_case_custom_evidence_payload,
     add_case_user_evidence_payload,
+    update_case_comment_payload,
+    create_case_comment_payload,
     )
 from ._endpoint._case_management import _case_management_endpoints as Endpoints
 from ._payload._case_management import (
@@ -1548,6 +1550,8 @@ class CaseManagement(ServiceClass):
         versions : str or list[str]
             Retrieve a specific version of the template from the parallel array `template_ids`.
             A value of zero will return the latest snapshot.
+        cid : str
+            For Flight Control customers, improves performance by restricting snapshot lookup to a specific CID.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -2781,11 +2785,332 @@ class CaseManagement(ServiceClass):
             body=body
             )
 
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def combined_case_comments(self: object,
+                               parameters: dict = None,
+                               **kwargs
+                               ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Retrieve the comments for a case, newest first.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cases/combined.case-comments.get.v1
+
+        Keyword arguments
+        -----------------
+        case_id : str
+            The ID of the case to retrieve comments for.
+        limit : int
+            The maximum number of comments to return.
+        offset : int
+            The offset to start retrieving comments from.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="combined_case_comments_get_v1",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def combined_case_entities(self: object,
+                               parameters: dict = None,
+                               **kwargs
+                               ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Retrieve the entities on a case's graph; their IDs can be used as a comment's entity_id.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cases/combined.case-entities.get.v1
+
+        Keyword arguments
+        -----------------
+        case_id : str
+            The ID of the case to retrieve entities for.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="combined_case_entities_get_v1",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def delete_case_comments(self: object,
+                             *args,
+                             parameters: dict = None,
+                             **kwargs
+                             ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Delete the specified case comments.
+
+        HTTP Method: DELETE
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cases/entities.case-comments.delete.v1
+
+        Keyword arguments
+        -----------------
+        ids : str or list[str]
+            The IDs of the case comments to delete.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        Arguments
+        ---------
+        When not specified, the first argument to this method is assumed to be 'ids'.
+        All others are ignored.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="entities_case_comments_delete_v1",
+            keywords=kwargs,
+            params=handle_single_argument(args, parameters, "ids")
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_case_comments(self: object,
+                          *args,
+                          parameters: dict = None,
+                          **kwargs
+                          ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Retrieve case comments given their IDs.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cases/entities.case-comments.get.v1
+
+        Keyword arguments
+        -----------------
+        ids : str or list[str]
+            The IDs of the case comments to retrieve.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        Arguments
+        ---------
+        When not specified, the first argument to this method is assumed to be 'ids'.
+        All others are ignored.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="entities_case_comments_get_v1",
+            keywords=kwargs,
+            params=handle_single_argument(args, parameters, "ids")
+            )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def update_case_comment(self: object,
+                            body: dict = None,
+                            **kwargs
+                            ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Update fields on the specified case comment.
+
+        HTTP Method: PATCH
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cases/entities.case-comments.patch.v1
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "id": "string",
+                    "markers": [
+                        "string"
+                    ],
+                    "pinned": true,
+                    "tagged_users": [
+                        "string"
+                    ],
+                    "text": "string",
+                    "text_type": "string"
+                }
+        id : str
+            ID of the comment to update.
+        markers : list
+            Replace the comment's marker labels.
+        pinned : bool
+            Pin or unpin the comment.
+        tagged_users : list
+            Users tagged in the comment; used for notifications only, never persisted. May only be set by the comment's author.
+        text : str
+            New comment text; may only be set by the comment's author.
+        text_type : str
+            Format of the new comment text; defaults to text.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = update_case_comment_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="entities_case_comments_patch_v1",
+            body=body
+            )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def create_case_comment(self: object,
+                            body: dict = None,
+                            **kwargs
+                            ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Create a comment on the specified case.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cases/entities.case-comments.post.v1
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "case_id": "string",
+                    "entity_id": "string",
+                    "markers": [
+                        "string"
+                    ],
+                    "tagged_users": [
+                        "string"
+                    ],
+                    "text": "string",
+                    "text_type": "string",
+                    "thread_id": "string"
+                }
+        case_id : str
+            ID of the case to create the comment on.
+        entity_id : str
+            ID of the case entity to attach the comment to.
+        markers : list
+            Marker labels to apply to the comment.
+        tagged_users : list
+            Users tagged in the comment text; used for notifications only, never persisted.
+        text : str
+            Comment text.
+        text_type : str
+            Format of the comment text (prosemirror_doc, text, markdown); defaults to text.
+        thread_id : str
+            ID of an existing top-level comment to reply to.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = create_case_comment_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="entities_case_comments_post_v1",
+            body=body
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def queries_case_comments(self: object,
+                              parameters: dict = None,
+                              **kwargs
+                              ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Retrieve the IDs of case comments matching a given query.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cases/queries.case-comments.get.v1
+
+        Keyword arguments
+        -----------------
+        filter : str
+            FQL filter; must include a case_id term — a single value (case_id:'X') or a list of up to 150 values
+            (case_id:['X','Y']). With multiple cases, results are sorted by created_timestamp descending across all
+            listed cases, and inaccessible or unknown case ids are ignored. Additional filterable properties: entity_id,
+            thread_id, hidden, pinned, markers, created_timestamp, last_updated_timestamp.
+        limit : int
+            The maximum number of comment IDs to return.
+        offset : int
+            The offset to start retrieving comment IDs from.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="queries_case_comments_get_v1",
+            keywords=kwargs,
+            params=parameters
+            )
+
     aggregates_file_details_post_v1 = aggregates_file_details_post_v1
+    combined_case_comments_get_v1 = combined_case_comments
+    combined_case_entities_get_v1 = combined_case_entities
     combined_file_details_get_v1 = query_file_details
     entities_alert_evidence_post_v2 = add_case_alert_evidence_v2
     entities_case_access_tags_delete_v1 = remove_case_access_tags
     entities_case_access_tags_post_v1 = add_case_access_tags
+    entities_case_comments_delete_v1 = delete_case_comments
+    entities_case_comments_get_v1 = get_case_comments
+    entities_case_comments_patch_v1 = update_case_comment
+    entities_case_comments_post_v1 = create_case_comment
     entities_custom_evidence_post_v1 = add_case_custom_evidence
     entities_file_details_get_v1 = get_file_details
     entities_file_details_patch_v1 = update_file_details
@@ -2794,6 +3119,7 @@ class CaseManagement(ServiceClass):
     entities_files_upload_post_v1 = upload_file
     entities_files_delete_v1 = delete_file_details
     entities_user_evidence_post_v1 = add_case_user_evidence
+    queries_case_comments_get_v1 = queries_case_comments
     queries_file_details_get_v1 = query_file_detail_ids
     entities_get_rtr_file_metadata_post_v1 = get_rtr_file_metadata
     entities_retrieve_rtr_file_post_v1 = retrieve_rtr_file
