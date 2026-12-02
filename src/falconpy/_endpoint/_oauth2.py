@@ -38,6 +38,85 @@ For more information, please refer to <https://unlicense.org>
 
 _oauth2_endpoints = [
   [
+    "oauth2AuthorizationServerMetadata",
+    "GET",
+    "/.well-known/oauth-authorization-server",
+    "Oauth2 authorization server metadata",
+    "oauth2",
+    []
+  ],
+  [
+    "oauth2Auth",
+    "GET",
+    "/oauth2/auth",
+    "Begins the OAuth2 authorization code grant",
+    "oauth2",
+    [
+      {
+        "type": "string",
+        "description": "The API client ID to authenticate your API requests. For information on generating API "
+        " clients, see [API documentation inside "
+        "Falcon](https://falcon.crowdstrike.com/support/documentation/1/crowdstrike-api-introduction-for-developers).",
+        "name": "client_id",
+        "in": "formData",
+        "required": True
+      },
+      {
+        "type": "string",
+        "description": "The API client secret to authenticate your API requests. For information on generating "
+        " API clients, see [API documentation inside "
+        "Falcon](https://falcon.crowdstrike.com/support/documentation/1/crowdstrike-api-introduction-for-developers).",
+        "name": "client_secret",
+        "in": "formData"
+      },
+      {
+        "type": "string",
+        "description": "Must be set to \"code\".",
+        "name": "response_type",
+        "in": "formData",
+        "required": True
+      },
+      {
+        "type": "string",
+        "description": "The scope of the access request.",
+        "name": "scope",
+        "in": "formData"
+      },
+      {
+        "type": "string",
+        "description": "An opaque value used by the client to maintain state between the request and callback.",
+        "name": "state",
+        "in": "formData"
+      },
+      {
+        "type": "string",
+        "description": "The URI to redirect to upon successful authorization.",
+        "name": "redirect_uri",
+        "in": "formData",
+        "required": True
+      },
+      {
+        "type": "string",
+        "description": "Code challenge for PKCE.",
+        "name": "code_challenge",
+        "in": "formData",
+        "required": True
+      },
+      {
+        "type": "string",
+        "description": "PKCE code challenge method; rejected if provided and not \"S256\".",
+        "name": "code_challenge_method",
+        "in": "formData"
+      },
+      {
+        "type": "string",
+        "description": "Target resource (RFC 8707). Required and must be an allowlisted resource server URL.",
+        "name": "resource",
+        "in": "formData"
+      }
+    ]
+  ],
+  [
     "oauth2RevokeToken",
     "POST",
     "/oauth2/revoke",
@@ -89,6 +168,40 @@ _oauth2_endpoints = [
         "type": "string",
         "description": "For MSSP Master CIDs, optionally lock the token to act on behalf of this member CID",
         "name": "member_cid",
+        "in": "formData"
+      },
+      {
+        "type": "string",
+        "description": "The OAuth2 grant type. Supported values: client_credentials (the default when "
+        "omitted), authorization_code, refresh_token.",
+        "name": "grant_type",
+        "in": "formData"
+      },
+      {
+        "type": "string",
+        "description": "The authorization code returned by the oauth2Auth endpoint. Mandatory for "
+        "grant_type=authorization_code.",
+        "name": "code",
+        "in": "formData"
+      },
+      {
+        "type": "string",
+        "description": "The PKCE code verifier. Mandatory for grant_type=authorization_code.",
+        "name": "code_verifier",
+        "in": "formData"
+      },
+      {
+        "type": "string",
+        "description": "The redirect URI used in the original authorization request. Mandatory for "
+        "grant_type=authorization_code.",
+        "name": "redirect_uri",
+        "in": "formData"
+      },
+      {
+        "type": "string",
+        "description": "A URI indicating the target service/resource where the requested token will be used "
+        "(RFC 8707). Optional; when supplied it must be an absolute URI.",
+        "name": "resource",
         "in": "formData"
       }
     ]
