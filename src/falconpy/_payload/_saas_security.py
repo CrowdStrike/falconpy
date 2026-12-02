@@ -145,3 +145,80 @@ def set_check_impact_payload(passed_keywords: dict) -> dict:
             returned_payload[key] = passed_keywords.get(key)
 
     return returned_payload
+
+
+def create_discovered_vendor_journal_comment_v3_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a CreateDiscoveredVendorJournalCommentV3 request.
+
+    {
+        "id": [
+            "string"
+        ],
+        "note": "string"
+    }
+    """
+    returned_payload = {}
+    keys = ["id", "note"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    return returned_payload
+
+
+def save_integration_v3_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a SaveIntegrationV3 request.
+
+    {
+        "alias": "string",
+        "api_token": "string",
+        "business_owners": [
+            "string"
+        ],
+        "enabled": true,
+        "extra_fields": "string",
+        "id": "string",
+        "org_domains": [
+            "string"
+        ],
+        "password": "string",
+        "saas_id": "string",
+        "username": "string"
+    }
+    """
+    returned_payload = {}
+    keys = [
+        "alias",
+        "api_token",
+        "business_owners",
+        "enabled",
+        "extra_fields",
+        "id",
+        "org_domains",
+        "password",
+        "saas_id",
+        "username"
+    ]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    return returned_payload
+
+
+def update_discovered_vendor_relevance_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a UpdateDiscoveredVendorRelevance request.
+
+    {
+        "primary_domain": "string",
+        "reason": "string",
+        "relevance": "string"
+    }
+    """
+    returned_payload = {}
+    keys = ["primary_domain", "reason", "relevance"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    return returned_payload

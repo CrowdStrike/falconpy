@@ -737,12 +737,6 @@ _saas_security_endpoints = [
         "description": "To Date (in YYYY-MM-DD format)",
         "name": "to_date",
         "in": "query"
-      },
-      {
-        "type": "boolean",
-        "description": "Fetch Total Count?",
-        "name": "total_count",
-        "in": "query"
       }
     ]
   ],
@@ -1067,6 +1061,239 @@ _saas_security_endpoints = [
     ]
   ],
   [
+    "GetDiscoveredInstances",
+    "GET",
+    "/saas-security/entities/discovered-instances/v3",
+    "GET Discovered Vendor Instances",
+    "saas_security",
+    [
+      {
+        "type": "string",
+        "description": "Vendor primary domain (exact match), e.g. salesforce.com",
+        "name": "primary_domain",
+        "in": "query",
+        "required": True
+      },
+      {
+        "type": "integer",
+        "description": "The maximum number of objects to return",
+        "name": "limit",
+        "in": "query"
+      },
+      {
+        "type": "integer",
+        "description": "The starting index of the results",
+        "name": "offset",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Instance name contains 'value' (case insensitive). Only matching instances are "
+        "returned, and domains without any are omitted",
+        "name": "name",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "GetDiscoveredVendorDevices",
+    "GET",
+    "/saas-security/entities/discovered-vendor-devices/v3",
+    "GET Discovered Vendor Devices",
+    "saas_security",
+    [
+      {
+        "type": "string",
+        "description": "Vendor primary domain (exact match), e.g. salesforce.com",
+        "name": "primary_domain",
+        "in": "query",
+        "required": True
+      },
+      {
+        "type": "integer",
+        "description": "The maximum number of objects to return",
+        "name": "limit",
+        "in": "query"
+      },
+      {
+        "type": "integer",
+        "description": "The starting index of the results",
+        "name": "offset",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "One of the vendor's domains (exact match), e.g. force.com. Defaults to all of them",
+        "name": "domain",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Comma separated list of instance names (exact match), under domain when given, "
+        "otherwise under any of the vendor's domains",
+        "name": "instances",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Department of the device's user (exact match)",
+        "name": "department",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "GetDiscoveredVendorJournalV3",
+    "GET",
+    "/saas-security/entities/discovered-vendor-journal/v3",
+    "GET Discovered Vendor Journal",
+    "saas_security",
+    [
+      {
+        "type": "string",
+        "description": "Discovered vendor primary domain, e.g. salesforce.com",
+        "name": "id",
+        "in": "query",
+        "required": True
+      },
+      {
+        "type": "integer",
+        "description": "The maximum number of objects to return",
+        "name": "limit",
+        "in": "query"
+      },
+      {
+        "type": "integer",
+        "description": "The starting index of the results",
+        "name": "offset",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Filter by entry author: a full or partial creator name, a creator email address, or an API client id",
+        "name": "author",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "CreateDiscoveredVendorJournalCommentV3",
+    "POST",
+    "/saas-security/entities/discovered-vendor-journal/v3",
+    "POST Discovered Vendor Journal Comment",
+    "saas_security",
+    [
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
+      }
+    ]
+  ],
+  [
+    "GetDiscoveredVendors",
+    "GET",
+    "/saas-security/entities/discovered-vendors/v3",
+    "GET Discovered Vendors",
+    "saas_security",
+    [
+      {
+        "type": "string",
+        "description": "Vendor primary domain (exact match), e.g. salesforce.com",
+        "name": "primary_domain",
+        "in": "query"
+      },
+      {
+        "type": "integer",
+        "description": "The maximum number of objects to return",
+        "name": "limit",
+        "in": "query"
+      },
+      {
+        "type": "integer",
+        "description": "The starting index of the results",
+        "name": "offset",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Vendor name contains 'value' (case insensitive)",
+        "name": "vendor_name",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "none"
+        ],
+        "description": "Vendor relevance. Filters on the last consolidated relevance, so a relevance modified "
+        "just now may take effect in the filter only after the next inventory refresh",
+        "name": "relevance",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Comma separated list of categories (exact match), matching vendors having any of them",
+        "name": "category",
+        "in": "query"
+      },
+      {
+        "type": "boolean",
+        "description": "Include the departments of the vendor's users in the response",
+        "name": "include_departments",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Department (exact match) of the vendor's users",
+        "name": "department",
+        "in": "query"
+      },
+      {
+        "type": "boolean",
+        "description": "Whether login activity to the vendor was observed",
+        "name": "login_indicator",
+        "in": "query"
+      },
+      {
+        "type": "boolean",
+        "description": "Whether the vendor has OAuth apps",
+        "name": "has_oauth_apps",
+        "in": "query"
+      },
+      {
+        "type": "boolean",
+        "description": "Whether the vendor has sign-in apps",
+        "name": "has_signin_apps",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 datetime. Returns vendors last seen at or after it. Last seen is recorded per day",
+        "name": "last_seen",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "UpdateDiscoveredVendorRelevance",
+    "PATCH",
+    "/saas-security/entities/discovered-vendors/v3",
+    "PATCH Update Discovered Vendor Relevance",
+    "saas_security",
+    [
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
+      }
+    ]
+  ],
+  [
     "GetIntegrationsV3",
     "GET",
     "/saas-security/entities/integrations/v3",
@@ -1078,6 +1305,84 @@ _saas_security_endpoints = [
         "description": "Comma separated SaaS ID's",
         "name": "saas_id",
         "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Comma separated integration ID's. Also matches the parent of a multi-instance "
+        "integration (as returned by POST create), which the unfiltered list does not show",
+        "name": "integration_id",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "SaaS names. Comma separated or repeated param, case insensitive, matches any",
+        "name": "saas_name",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Integration aliases. Comma separated or repeated param, case insensitive, matches any",
+        "name": "alias",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Business owner names or emails. Comma separated or repeated param, case insensitive, matches any",
+        "name": "business_owners",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Organization domains. Comma separated or repeated param, case insensitive, matches "
+        "any. organization_domain is an alias",
+        "name": "org_domain",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Integration status: succeeded, partial, failed. Comma separated",
+        "name": "status",
+        "in": "query"
+      },
+      {
+        "type": "boolean",
+        "description": "Enabled",
+        "name": "enabled",
+        "in": "query"
+      },
+      {
+        "type": "boolean",
+        "description": "SaaS is in beta",
+        "name": "is_beta",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Last run was or was not within the last 'value' days. Format: 'was value' or 'was not "
+        "value' or 'value' (implies 'was value'). 'was not' includes never run",
+        "name": "last_run",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "Integration progress (0-100). Format: 'less than value', 'greater than value', 'is "
+        "equal to value' or 'value' (implies 'is equal to value')",
+        "name": "integration_progress",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "SaveIntegrationV3",
+    "POST",
+    "/saas-security/entities/integrations/v3",
+    "POST Update or Create an Integration",
+    "saas_security",
+    [
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
       }
     ]
   ],
@@ -1146,7 +1451,21 @@ _saas_security_endpoints = [
     "/saas-security/entities/supported-saas/v3",
     "GET Supported SaaS",
     "saas_security",
-    []
+    [
+      {
+        "type": "string",
+        "description": "SaaS ID",
+        "name": "id",
+        "in": "query"
+      },
+      {
+        "type": "boolean",
+        "description": "Include creation_schema: credential flags ('require', 'show' or '' = not offered), "
+        "extra fields, and additional_steps that can only be completed in the Falcon UI",
+        "name": "include_schema",
+        "in": "query"
+      }
+    ]
   ],
   [
     "GetSystemLogsV3",
@@ -1280,6 +1599,34 @@ _saas_security_endpoints = [
         "type": "boolean",
         "description": "Privileged Only",
         "name": "privileged_only",
+        "in": "query"
+      }
+    ]
+  ],
+  [
+    "GetVendorDetails",
+    "GET",
+    "/saas-security/entities/vendor-details/v3",
+    "GET Vendor Details",
+    "saas_security",
+    [
+      {
+        "type": "string",
+        "description": "Vendor primary domain (exact match), e.g. slack.com",
+        "name": "primary_domain",
+        "in": "query",
+        "required": True
+      },
+      {
+        "type": "integer",
+        "description": "The maximum number of objects to return",
+        "name": "limit",
+        "in": "query"
+      },
+      {
+        "type": "integer",
+        "description": "The starting index of the results",
+        "name": "offset",
         "in": "query"
       }
     ]
