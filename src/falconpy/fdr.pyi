@@ -44,6 +44,35 @@ class FDR(ServiceClass):
         parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
+    def create_key_credentials(
+        self,
+        *,
+        is_ffc: Optional[bool] = None,
+        feed_ids: Optional[Union[str, List[str]]] = None,
+        body: Optional[dict] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def delete_key_credentials(
+        self,
+        *,
+        feed_ids: Optional[Union[str, List[str]]] = None,
+        id: Optional[str] = None,
+        is_ffc: Optional[bool] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def get_key_credentials(
+        self,
+        *,
+        feed_ids: Optional[Union[str, List[str]]] = None,
+        is_ffc: Optional[bool] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    fdrprovision_entities_feed_credentials_external_create = create_key_credentials
+    fdrprovision_entities_feed_credentials_external_delete = delete_key_credentials
+    fdrprovision_entities_feed_credentials_external_get = get_key_credentials
     fdrschema_combined_event_get = get_event_combined
     fdrschema_entities_event_get = get_event_entities
     fdrschema_queries_event_get = query_event_entities

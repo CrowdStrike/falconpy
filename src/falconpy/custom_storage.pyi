@@ -167,6 +167,25 @@ class CustomStorage(ServiceClass):
         object_key: Optional[str] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
+    def batch_get_objects(
+        self,
+        *,
+        collection_name: Optional[str] = None,
+        object_keys: Optional[Union[str, List[str]]] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    def batch_get_objects_by_version(
+        self,
+        *,
+        collection_name: Optional[str] = None,
+        collection_version: Optional[str] = None,
+        object_keys: Optional[Union[str, List[str]]] = None,
+        parameters: Optional[dict] = None,
+    ) -> Union[Dict[str, Union[int, dict]], Result]: ...
+
+    BatchGetObjects = batch_get_objects
+    BatchGetObjectsByVersion = batch_get_objects_by_version
     ListCollections = list_collections
     DescribeCollections = describe_collections
     DescribeCollection = describe_collection

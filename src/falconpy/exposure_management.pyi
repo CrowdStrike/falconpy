@@ -35,6 +35,8 @@ class ExposureManagement(ServiceClass):
     def query_combined_ecosystem_subsidiaries(
         self,
         *,
+        cid: Optional[str] = None,
+        id: Optional[str] = None,
         offset: Optional[int] = None,
         limit: Optional[int] = None,
         filter: Optional[str] = None,
