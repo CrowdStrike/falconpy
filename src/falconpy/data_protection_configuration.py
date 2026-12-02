@@ -2024,13 +2024,13 @@ class DataProtectionConfiguration(ServiceClass):
         filter : str
             Filter results by specific attributes. String.
             Allowed attributes are:
-              created_by                             modified_by
-              modified_at                            properties.content_patterns
-              properties.content_patterns_operator   properties.file_types
-              properties.evidence_duplication_enabled
-              properties.protection_mode             properties.sensitivity_labels
-              properties.web_sources                 name
-              created_at
+              cid                                        created_at
+              created_by                                 modified_at
+              modified_by                                name
+              properties.content_patterns                properties.content_patterns_operator
+              properties.evidence_duplication_enabled    properties.file_types
+              properties.protection_mode                 properties.sensitivity_labels
+              properties.web_sources
         offset : int
             The offset to start retrieving records from.
         limit : int
@@ -2038,8 +2038,8 @@ class DataProtectionConfiguration(ServiceClass):
         sort : str
             The property to sort by. String.
             Allowed fields are:
-                name        created_at
-                modified_at
+                created_at          modified_at
+                name
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -2413,31 +2413,34 @@ class DataProtectionConfiguration(ServiceClass):
         filter : str
             Filter results by specific attributes. String.
             Allowed attributes are:
-              properties.max_file_size_to_inspect                       description
-              is_default                                                properties.be_upload_timeout_duration_seconds
-              created_by                                                modified_at
-              properties.enable_content_inspection                      properties.similarity_threshold
-              properties.block_notifications                            properties.custom_allow_notification
-              properties.evidence_duplication_enabled_default           properties.be_paste_timeout_response
-              properties.inspection_depth                               properties.classifications
-              properties.be_paste_clipboard_max_size                    properties.min_confidence_level
-              properties.evidence_storage_free_disk_perc                properties.besplash_enabled
-              properties.browsers_without_active_extension              modified_by
-              created_at                                                properties.enable_network_inspection
-              properties.enable_context_inspection                      properties.besplash_custom_message
-              properties.besplash_message_source                        properties.be_paste_clipboard_max_size_unit
-              properties.be_paste_clipboard_min_size_unit               properties.max_file_size_to_inspect_unit
-              properties.network_inspection_files_exceeding_size_limit  properties.evidence_encrypted_enabled
-              properties.similarity_detection                           properties.enable_clipboard_inspection
-              properties.allow_notifications                            properties.evidence_download_enabled
-              properties.be_exclude_domains                             properties.be_upload_timeout_response
-              properties.unsupported_browsers_action                    precedence is_enabled
-              properties.custom_block_notification                      properties.evidence_storage_max_size
-              properties.be_paste_clipboard_min_size                    name
-              properties.block_all_data_access
-              properties.be_paste_clipboard_over_size_behaviour_block
-              properties.enable_end_user_notifications_unsupported_browser
-              properties.be_paste_timeout_duration_milliseconds
+              cid                                                  created_at
+              created_by                                           description
+              host_groups                                          is_default
+              is_enabled                                           modified_at
+              modified_by                                          name
+              precedence                                           properties.allow_notifications
+              properties.be_exclude_domains                        properties.be_paste_clipboard_max_size
+              properties.be_paste_clipboard_max_size_unit          properties.be_paste_clipboard_min_size
+              properties.be_paste_clipboard_min_size_unit          properties.be_paste_clipboard_over_size_behaviour_block
+              properties.be_paste_timeout_duration_milliseconds    properties.be_paste_timeout_response
+              properties.be_upload_timeout_duration_seconds        properties.be_upload_timeout_response
+              properties.besplash_custom_message                   properties.besplash_enabled
+              properties.besplash_message_source                   properties.block_all_data_access
+              properties.block_notifications                       properties.browsers_without_active_extension
+              properties.classifications                           properties.custom_allow_notification
+              properties.custom_block_notification                 properties.enable_clipboard_inspection
+              properties.enable_clipboard_web_origin               properties.enable_content_inspection
+              properties.enable_context_inspection                 properties.enable_end_user_notifications_unsupported_browser
+              properties.enable_network_inspection                 properties.enable_ocr
+              properties.enable_print_monitor                      properties.enable_screen_capture
+              properties.euj_dialog_timeout                        properties.evidence_download_enabled
+              properties.evidence_duplication_enabled_default      properties.evidence_encrypted_enabled
+              properties.evidence_storage_free_disk_perc           properties.evidence_storage_max_size
+              properties.inspection_depth                          properties.max_file_size_to_inspect
+              properties.max_file_size_to_inspect_unit             properties.min_confidence_level
+              properties.network_inspection_exclude_list_v2        properties.network_inspection_files_exceeding_size_limit
+              properties.screen_capture_duration_post_event        properties.screen_capture_duration_pre_event
+              properties.similarity_detection                      properties.similarity_threshold
         offset : int
             The offset to start retrieving records from.
         limit : int
@@ -2445,8 +2448,8 @@ class DataProtectionConfiguration(ServiceClass):
         sort : str
             The property to sort by. String.
             Allowed fields are:
-                name        precedence
-                created_at  modified_at
+                created_at          modified_at
+                name                precedence
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
