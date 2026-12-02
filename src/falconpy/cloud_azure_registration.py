@@ -44,6 +44,7 @@ from ._payload import (
     cloud_azure_registration_legacy_payload,
     cloud_registration_azure_create_suppressions_payload,
     cloud_registration_azure_update_suppressions_payload,
+    refresh_certificate_payload,
     )
 from ._result import Result
 from ._service_class import ServiceClass
@@ -992,11 +993,97 @@ class CloudAzureRegistration(ServiceClass):
     cloud_registration_azure_delete_suppressions = cloud_registration_azure_delete_suppressions
     cloud_registration_azure_get_issue_suppression_values_by_field = \
         cloud_registration_azure_get_issue_suppression_values_by_field
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def download_certificate(self: object,
+                             parameters: dict = None,
+                             **kwargs
+                             ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Download the public certificate for an Azure service principal.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cloud-azure-registration/cloud-registration-azure-download-certificate
+
+        Keyword arguments
+        -----------------
+        tenant_id : list
+            Tenant ID(s)
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="cloud_registration_azure_download_certificate",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def refresh_certificate(self: object,
+                            body: dict = None,
+                            **kwargs
+                            ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Refresh a nonshared tenant certificate, or rotate a shared client key by client ID or permission set.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/cloud-azure-registration/cloud-registration-azure-refresh-certificate
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "client_id": "string",
+                    "days_valid": 0,
+                    "permission_set_id": "string",
+                    "tenant_id": "string"
+                }
+        client_id : str
+            The client_id value.
+        days_valid : int
+            The days_valid value.
+        permission_set_id : str
+            The permission_set_id value.
+        tenant_id : str
+            The tenant_id value.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = refresh_certificate_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="cloud_registration_azure_refresh_certificate",
+            body=body
+            )
+    cloud_registration_azure_download_certificate = download_certificate
     cloud_registration_azure_get_issue_values_by_field = cloud_registration_azure_get_issue_values_by_field
     cloud_registration_azure_get_issues = cloud_registration_azure_get_issues
     cloud_registration_azure_get_script = cloud_registration_azure_get_script
     cloud_registration_azure_get_script_versions = cloud_registration_azure_get_script_versions
     cloud_registration_azure_get_suppressions = cloud_registration_azure_get_suppressions
+    cloud_registration_azure_refresh_certificate = refresh_certificate
     cloud_registration_azure_trigger_health_check = health_check
     cloud_registration_azure_get_registration = get_registration
     cloud_registration_azure_create_registration = create_registration
