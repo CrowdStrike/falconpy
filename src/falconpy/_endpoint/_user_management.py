@@ -67,8 +67,8 @@ _user_management_endpoints = [
       {
         "type": "string",
         "enum": [
-          "external",
-          "internal"
+          "internal",
+          "external"
         ],
         "description": "Filter results by user type (internal or external). Omit to return all users.",
         "name": "user_type",
@@ -620,21 +620,21 @@ _user_management_endpoints = [
     [
       {
         "type": "string",
-        "description": "Customer ID to get available roles for. Empty CID would result in Role IDs for current CID in view.",
+        "description": "Customer ID to get available roles for. Defaults to the caller's CID.",
         "name": "cid",
         "in": "query"
       },
       {
         "type": "string",
-        "description": "User UUID to get available roles for. Empty User UUID would returns all roles IDs "
-        "available for customer.",
+        "description": "User UUID to scope available roles for. When provided, results are filtered by the "
+        "user's authorization for the given action. When omitted, results are scoped to the CID only.",
         "name": "user_uuid",
         "in": "query"
       },
       {
         "type": "string",
         "default": "grant",
-        "description": "Actionable purpose of the query",
+        "description": "Determines the intended operation. Available values: grant, revoke. Defaults to grant.",
         "name": "action",
         "in": "query"
       }
