@@ -37,6 +37,7 @@ For more information, please refer to <https://unlicense.org>
 """
 from typing import Union, Dict
 from ._util import force_default, process_service_request, handle_single_argument
+from ._payload import create_key_credentials_payload
 from ._result import Result
 from ._service_class import ServiceClass
 from ._endpoint._fdr import _fdr_endpoints as Endpoints
@@ -244,9 +245,137 @@ class FDR(ServiceClass):
             params=parameters
             )
 
+    @force_default(defaults=["body", "parameters"], default_types=["dict", "dict"])
+    def create_key_credentials(self: object,
+                               body: dict = None,
+                               parameters: dict = None,
+                               **kwargs
+                               ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Create access key credentials for FDR feeds.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/fdr-feed-credentials-external/fdrprovision.entities.feed-credentials.external.create
+
+        Keyword arguments
+        -----------------
+        is_ffc : bool
+            Set to true to manage credentials of Falcon Forensics (FFC) feeds.
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "feed_ids": [
+                        "string"
+                    ]
+                }
+        feed_ids : list
+            The feed_ids value.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = create_key_credentials_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="fdrprovision_entities_feed_credentials_external_create",
+            keywords=kwargs,
+            params=parameters,
+            body=body
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def delete_key_credentials(self: object,
+                               parameters: dict = None,
+                               **kwargs
+                               ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Delete access key credentials for FDR feeds.
+
+        HTTP Method: DELETE
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/fdr-feed-credentials-external/fdrprovision.entities.feed-credentials.external.delete
+
+        Keyword arguments
+        -----------------
+        feed_ids : list
+            Feed IDs. Repeat the parameter to pass several feeds: feed_ids=1001&feed_ids=1002.
+        id : str
+            Access key ID to delete.
+        is_ffc : bool
+            Set to true to manage credentials of Falcon Forensics (FFC) feeds.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="fdrprovision_entities_feed_credentials_external_delete",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_key_credentials(self: object,
+                            parameters: dict = None,
+                            **kwargs
+                            ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Get access key credentials for FDR feeds.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/fdr-feed-credentials-external/fdrprovision.entities.feed-credentials.external.get
+
+        Keyword arguments
+        -----------------
+        feed_ids : list
+            Feed IDs. Repeat the parameter to pass several feeds: feed_ids=1001&feed_ids=1002.
+        is_ffc : bool
+            Set to true to manage credentials of Falcon Forensics (FFC) feeds.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="fdrprovision_entities_feed_credentials_external_get",
+            keywords=kwargs,
+            params=parameters
+            )
+
     # This method name aligns to the operation ID in the API but
     # does not conform to snake_case / PEP8 and is defined here for
     # backwards compatibility / ease of use purposes
+    fdrprovision_entities_feed_credentials_external_create = create_key_credentials
+    fdrprovision_entities_feed_credentials_external_delete = delete_key_credentials
+    fdrprovision_entities_feed_credentials_external_get = get_key_credentials
     fdrschema_combined_event_get = get_event_combined
     fdrschema_entities_event_get = get_event_entities
     fdrschema_queries_event_get = query_event_entities

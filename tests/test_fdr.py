@@ -26,7 +26,13 @@ class TestFDR:
             "get_event_entities": falcon.get_event_entities("12345678"),  # Weird 500 from here
             "get_fields_entities": falcon.get_field_entities(),
             "query_event_entities": falcon.query_event_entities(),
-            "query_field_entities": falcon.query_field_entities()
+            "query_field_entities": falcon.query_field_entities(),
+            "fdrprovision_entities_feed_credentials_external_create": falcon.create_key_credentials(is_ffc=True,
+                feed_ids="string"),
+            "fdrprovision_entities_feed_credentials_external_delete": falcon.delete_key_credentials(feed_ids=["string"],
+                id="string", is_ffc=True),
+            "fdrprovision_entities_feed_credentials_external_get": falcon.get_key_credentials(feed_ids=["string"],
+                is_ffc=True),
         }
         for key in tests:
             if tests[key]["status_code"] not in AllowedResponses:
