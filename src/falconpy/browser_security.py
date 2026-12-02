@@ -1176,7 +1176,7 @@ class BrowserSecurity(ServiceClass):
 
         Swagger URL
         -----------
-        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/seraphic-enterprise-browser/QueryRulesMixin0
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/custom-ioa/query-rulesMixin0
 
         Keyword arguments
         -----------------
