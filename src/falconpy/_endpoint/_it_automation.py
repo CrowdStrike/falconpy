@@ -1185,6 +1185,22 @@ _it_automation_endpoints = [
     ]
   ],
   [
+    "AggregateHostDeploymentErrorsV1",
+    "POST",
+    "/patch-mgmt/aggregates/host-deployment-errors/v1",
+    "Retrieve host deployment error aggregations. Filter by deployment_execution_id (required). Supports "
+    "groupBy error_category (Patch|Script|Host|Internal) or error_stage "
+    "(PreStaging|PrePatchScript|Installation|PostPatchScript|Reboot|None).",
+    "it_automation",
+    [
+      {
+        "name": "body",
+        "in": "body",
+        "required": True
+      }
+    ]
+  ],
+  [
     "AggregateHostDeploymentsV1",
     "POST",
     "/patch-mgmt/aggregates/host-deployments/v1",

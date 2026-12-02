@@ -302,6 +302,20 @@ class TestITAutomation:
                 recurrence_time_of_month="string",
                 schedule_activate_date="string",
                 schedule_terminate_date="string"),
+            "AggregateHostDeploymentErrorsV1": falcon.aggregate_host_deployment_errors(date_ranges="string", exclude="string",
+                field="string", filter="string",
+                include="string", interval="string",
+                max_doc_count="string",
+                min_doc_count="string",
+                missing="string", name="string",
+                percents="string", q="string",
+                ranges="string", size="string",
+                sort="string", sub_aggregates="string",
+                time_zone="string", type="string",
+                max="string", min="string",
+                filters="string",
+                other_bucket="string",
+                other_bucket_key="string"),
         }
         for key in tests:
             if tests[key]["status_code"] not in AllowedResponses:
@@ -317,4 +331,5 @@ class TestITAutomation:
         falcon.aggregate_patch_host_deployments(max="string", min="string", filters="string", other_bucket="string", other_bucket_key="string")
         falcon.create_patch_deployment_config(content="string", enabled="string", run_before_reboot="string", script_type="string", continue_on_failure="string", allow_end_user_to_defer="string", occurrence="string", reboot="string", reboot_user_notification_deferral_deadline_hours="string", reboot_user_notification_deferral_deadline_reference="string", user_notification="string", user_notification_message="string", user_notification_title="string", deployment_duration_minutes="string", deployment_start_time="string", recurrence_day_of_week="string", recurrence_frequency="string", recurrence_time_of_month="string", schedule_activate_date="string", schedule_terminate_date="string")
         falcon.update_patch_deployment_config(content="string", enabled="string", run_before_reboot="string", script_type="string", continue_on_failure="string", allow_end_user_to_defer="string", occurrence="string", reboot="string", reboot_user_notification_deferral_deadline_hours="string", reboot_user_notification_deferral_deadline_reference="string", user_notification="string", user_notification_message="string", user_notification_title="string", deployment_duration_minutes="string", deployment_start_time="string", recurrence_day_of_week="string", recurrence_frequency="string", recurrence_time_of_month="string", schedule_activate_date="string", schedule_terminate_date="string")
+        falcon.aggregate_host_deployment_errors(max="string", min="string", filters="string", other_bucket="string", other_bucket_key="string")
         assert True
