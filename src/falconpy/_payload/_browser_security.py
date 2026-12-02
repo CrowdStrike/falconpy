@@ -595,3 +595,298 @@ def update_sensitive_data_profile_payload(passed_keywords: dict) -> dict:
             returned_payload[key] = passed_keywords.get(key)
 
     return returned_payload
+
+
+def combined_query_audit_log_entries_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a CombinedQueryAuditLogEntries request.
+
+    {
+        "end": "string",
+        "filter": {
+            "created_by": [
+                "string"
+            ],
+            "created_ip": [
+                "string"
+            ],
+            "log_type": [
+                "string"
+            ]
+        },
+        "limit": 0,
+        "search": "string",
+        "skip": 0,
+        "sort": [
+            "string"
+        ],
+        "start": "string"
+    }
+    """
+    returned_payload = {}
+    keys = ["end", "filter", "limit", "search", "skip", "sort", "start"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    filter_keys = ["created_by", "created_ip", "log_type"]
+    if "filter" not in returned_payload:
+        returned_payload["filter"] = {}
+    for key in filter_keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload["filter"][key] = passed_keywords.get(key)
+
+    return returned_payload
+
+
+def combined_query_browser_extensions_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a CombinedQueryBrowserExtensions request.
+
+    {
+        "filter": {
+            "classification_privacy_policy_score": [
+                "string"
+            ],
+            "classification_rating": [
+                "string"
+            ],
+            "classification_reviews_count": [
+                "string"
+            ],
+            "classification_risk_score": [
+                "string"
+            ],
+            "classification_users_count": [
+                "string"
+            ],
+            "classified": true,
+            "name": [
+                "string"
+            ],
+            "risk_severity": [
+                "string"
+            ],
+            "total_installations": [
+                "string"
+            ],
+            "type": [
+                "string"
+            ],
+            "webstore_name": [
+                "string"
+            ]
+        },
+        "limit": 0,
+        "search": "string",
+        "skip": 0,
+        "sort": [
+            "string"
+        ]
+    }
+    """
+    returned_payload = {}
+    keys = ["filter", "limit", "search", "skip", "sort"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    filter_keys = [
+        "classification_privacy_policy_score",
+        "classification_rating",
+        "classification_reviews_count",
+        "classification_risk_score",
+        "classification_users_count",
+        "classified",
+        "name",
+        "risk_severity",
+        "total_installations",
+        "type",
+        "webstore_name"
+    ]
+    if "filter" not in returned_payload:
+        returned_payload["filter"] = {}
+    for key in filter_keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload["filter"][key] = passed_keywords.get(key)
+
+    return returned_payload
+
+
+def query_audit_log_entries_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a QueryAuditLogEntries request.
+
+    {
+        "end": "string",
+        "filter": {
+            "created_by": [
+                "string"
+            ],
+            "created_ip": [
+                "string"
+            ],
+            "log_type": [
+                "string"
+            ]
+        },
+        "limit": 0,
+        "search": "string",
+        "skip": 0,
+        "sort": [
+            "string"
+        ],
+        "start": "string"
+    }
+    """
+    returned_payload = {}
+    keys = ["end", "filter", "limit", "search", "skip", "sort", "start"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    filter_keys = ["created_by", "created_ip", "log_type"]
+    if "filter" not in returned_payload:
+        returned_payload["filter"] = {}
+    for key in filter_keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload["filter"][key] = passed_keywords.get(key)
+
+    return returned_payload
+
+
+def query_browser_extensions_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a QueryBrowserExtensions request.
+
+    {
+        "filter": {
+            "classification_privacy_policy_score": [
+                "string"
+            ],
+            "classification_rating": [
+                "string"
+            ],
+            "classification_reviews_count": [
+                "string"
+            ],
+            "classification_risk_score": [
+                "string"
+            ],
+            "classification_users_count": [
+                "string"
+            ],
+            "classified": true,
+            "name": [
+                "string"
+            ],
+            "risk_severity": [
+                "string"
+            ],
+            "total_installations": [
+                "string"
+            ],
+            "type": [
+                "string"
+            ],
+            "webstore_name": [
+                "string"
+            ]
+        },
+        "limit": 0,
+        "search": "string",
+        "skip": 0,
+        "sort": [
+            "string"
+        ]
+    }
+    """
+    returned_payload = {}
+    keys = ["filter", "limit", "search", "skip", "sort"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    filter_keys = [
+        "classification_privacy_policy_score",
+        "classification_rating",
+        "classification_reviews_count",
+        "classification_risk_score",
+        "classification_users_count",
+        "classified",
+        "name",
+        "risk_severity",
+        "total_installations",
+        "type",
+        "webstore_name"
+    ]
+    if "filter" not in returned_payload:
+        returned_payload["filter"] = {}
+    for key in filter_keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload["filter"][key] = passed_keywords.get(key)
+
+    return returned_payload
+
+
+def query_rules_by_category_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a QueryRulesByCategory request.
+
+    {
+        "advanced_filter": "string",
+        "exclude": [
+            "string"
+        ],
+        "filter": "string",
+        "limit": 0,
+        "rule_ids": [
+            "string"
+        ],
+        "search": "string",
+        "skip": 0,
+        "sort": [
+            "string"
+        ]
+    }
+    """
+    returned_payload = {}
+    keys = ["advanced_filter", "exclude", "filter", "limit", "rule_ids", "search", "skip", "sort"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    return returned_payload
+
+
+def update_browser_rule_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a UpdateBrowserRule request.
+
+    {
+        "addExtensionIds": [
+            "string"
+        ],
+        "addExtensionNames": [
+            "string"
+        ],
+        "destinations": "string",
+        "removeExtensionIds": [
+            "string"
+        ],
+        "removeExtensionNames": [
+            "string"
+        ],
+        "status": "string",
+        "targets": "string"
+    }
+    """
+    returned_payload = {}
+    keys = [
+        "addExtensionIds",
+        "addExtensionNames",
+        "destinations",
+        "removeExtensionIds",
+        "removeExtensionNames",
+        "status",
+        "targets"
+    ]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    return returned_payload
