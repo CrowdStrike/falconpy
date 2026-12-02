@@ -182,6 +182,7 @@ from .filevantage import FileVantage
 from .firewall import Firewall
 from .firewall_management import FirewallManagement
 from .firewall_policies import FirewallPolicies
+from .forensics import Forensics
 from .foundry import Foundry
 from .foundry_logscale import FoundryLogScale
 from .foundry_lookup_files import FoundryLookupFiles
@@ -341,7 +342,7 @@ __all__ = [
     "Foundry", "EvalCases",
     "EvalDatasetEntries", "EvalDatasets",
     "EvalEvaluators", "EvalRuns",
-    "AgenticStudio"
+    "AgenticStudio", "Forensics"
     ]
 AgenticStudio = Charlotte
 Seraphic = BrowserSecurity
