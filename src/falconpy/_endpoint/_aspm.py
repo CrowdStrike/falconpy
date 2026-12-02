@@ -288,7 +288,7 @@ _aspm_endpoints = [
     "getServiceArtifacts",
     "GET",
     "/aspm-api-gateway/api/v1/artifacts",
-    "",
+    "Get service artifacts",
     "aspm",
     [
       {
@@ -593,7 +593,7 @@ _aspm_endpoints = [
     "DeleteGroup",
     "DELETE",
     "/aspm-api-gateway/api/v1/group/{}",
-    "",
+    "Delete group",
     "aspm",
     [
       {
@@ -670,7 +670,7 @@ _aspm_endpoints = [
     "GetGroupsV2",
     "GET",
     "/aspm-api-gateway/api/v1/groups/list/v2",
-    "",
+    "Get groups V2",
     "aspm",
     [
       {
@@ -1144,7 +1144,7 @@ _aspm_endpoints = [
     "ServiceNowGetDeployments",
     "GET",
     "/aspm-api-gateway/api/v1/servicenow/deployments",
-    "",
+    "Service now get deployments",
     "aspm",
     [
       {
@@ -1178,7 +1178,7 @@ _aspm_endpoints = [
     "ServiceNowGetServices",
     "GET",
     "/aspm-api-gateway/api/v1/servicenow/services",
-    "",
+    "Service now get services",
     "aspm",
     [
       {
