@@ -60,6 +60,18 @@ _exposure_management_endpoints = [
     "exposure_management",
     [
       {
+        "type": "string",
+        "description": "Customer ID.",
+        "name": "cid",
+        "in": "query"
+      },
+      {
+        "type": "string",
+        "description": "ID.",
+        "name": "id",
+        "in": "query"
+      },
+      {
         "type": "integer",
         "default": 0,
         "description": "Starting index of result set from which to return subsidiaries",

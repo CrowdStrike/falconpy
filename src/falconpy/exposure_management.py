@@ -183,6 +183,10 @@ class ExposureManagement(ServiceClass):
             will be updated. By including this parameter in the request, the client can ensure
             that the response will be invalidated if a new version is written.
             This is a required field.
+        cid : str
+            Customer ID.
+        id : str
+            ID.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
