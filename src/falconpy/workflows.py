@@ -297,6 +297,10 @@ class Workflows(ServiceClass):
             mock's output_data field is a JSON-encoded string rather than native YAML.
         version : int
             version of the definition to export (e.g. 0 for draft); omit for active/published.
+        include_sharing_options : bool
+            when enabled, includes the workflow's sharing options (invoker_bindings and exposed_as_activity) in the exported
+            YAML, so that importing it shares the new workflow the same way. Only on-demand workflows have sharing options;
+            exposed_as_activity is omitted if it was never set.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
         sanitize : bool
@@ -1228,6 +1232,93 @@ class Workflows(ServiceClass):
             params=handle_single_argument(args, parameters, "ids")
             )
 
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def check_workflow_limits(self: object,
+                              parameters: dict = None,
+                              **kwargs
+                              ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Check workflow limit status for a trigger: current counts.
+
+        Check workflow limit status for a trigger: current counts, configured limits and available capacity for the caller's
+        CID or one of its flight control child CIDs.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/workflows/WorkflowLimitsCheck
+
+        Keyword arguments
+        -----------------
+        trigger_id : str
+            Trigger ID.
+        cid : str
+            CID to report on; defaults to the caller's CID. A flight control parent may pass one of its child CIDs.
+        definition_id : str
+            Definition ID to exclude from the counts, e.g. the workflow being edited.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="WorkflowLimitsCheck",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def list_workflow_limits(self: object,
+                             parameters: dict = None,
+                             **kwargs
+                             ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """List the workflows that count toward a trigger's workflow limit for the caller's CID or one of its flight control.
+
+        List the workflows that count toward a trigger's workflow limit for the caller's CID or one of its flight control
+        child CIDs.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/workflows/WorkflowLimitsList
+
+        Keyword arguments
+        -----------------
+        trigger_id : str
+            Trigger ID.
+        cid : str
+            CID to report on; defaults to the caller's CID. A flight control parent may pass one of its child CIDs.
+        condition : str
+            Only list workflows matching this condition (tier) of the trigger, for example sub_hourly or hourly for
+            scheduled workflows.
+        definition_id : str
+            Definition ID to exclude from the counts, e.g. the workflow being edited.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="WorkflowLimitsList",
+            keywords=kwargs,
+            params=parameters
+            )
+
     # These method names align to the operation IDs in the API but
     # do not conform to snake_case / PEP8 and are defined here for
     # backwards compatibility / ease of use purposes
@@ -1237,6 +1328,8 @@ class Workflows(ServiceClass):
     WorkflowDefinitionsDelete = workflow_definitions_delete
     delete_definitions = workflow_definitions_delete
     WorkflowExecutionsCombined = search_executions
+    WorkflowLimitsCheck = check_workflow_limits
+    WorkflowLimitsList = list_workflow_limits
     WorkflowSystemDefinitionsDeProvision = deprovision
     WorkflowSystemDefinitionsPromote = promote
     WorkflowSystemDefinitionsProvision = provision
