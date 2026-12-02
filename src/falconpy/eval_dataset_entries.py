@@ -75,6 +75,8 @@ class EvalDatasetEntries(ServiceClass):
             IDs of entities to retrieve.
         project_id : str
             Scope the operation to a project.
+        include_deleted : bool
+            Include deleted dataset entries in the result. Defaults to false.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -389,6 +391,8 @@ class EvalDatasetEntries(ServiceClass):
             FQL query specifying the filter parameters.
         project_id : str
             Scope the operation to a project.
+        include_deleted : bool
+            Include deleted dataset entries in the result. Defaults to false.
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
