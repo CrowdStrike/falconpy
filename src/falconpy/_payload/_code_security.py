@@ -48,7 +48,7 @@ def exchange_github_app_code_payload(passed_keywords: dict) -> dict:
     }
     """
     returned_payload = {}
-    keys = ["code", "installation_id", "org", "state"]
+    keys = ["action", "code", "installation_id", "org", "state"]
     for key in keys:
         if passed_keywords.get(key, None) is not None:
             returned_payload[key] = passed_keywords.get(key)
@@ -69,6 +69,22 @@ def register_scm_app_payload(passed_keywords: dict) -> dict:
     """
     returned_payload = {}
     keys = ["app_id", "installation_id", "org", "private_key", "webhook_secret"]
+    for key in keys:
+        if passed_keywords.get(key, None) is not None:
+            returned_payload[key] = passed_keywords.get(key)
+
+    return returned_payload
+
+
+def create_pull_job_payload(passed_keywords: dict) -> dict:
+    """Create a properly formatted payload for a CreatePullJob request.
+
+    {
+        "ref": "string"
+    }
+    """
+    returned_payload = {}
+    keys = ["ref"]
     for key in keys:
         if passed_keywords.get(key, None) is not None:
             returned_payload[key] = passed_keywords.get(key)
