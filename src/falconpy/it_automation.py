@@ -55,6 +55,7 @@ from ._payload import (
     aggregate_patch_host_deployments_payload,
     create_patch_deployment_config_payload,
     update_patch_deployment_config_payload,
+    aggregate_host_deployment_errors_payload,
     )
 from ._result import Result
 from ._service_class import ServiceClass
@@ -3693,8 +3694,130 @@ class ITAutomation(ServiceClass):
             body=body
             )
 
+    @force_default(defaults=["body"], default_types=["dict"])
+    def aggregate_host_deployment_errors(self: object,
+                                         body: dict = None,
+                                         **kwargs
+                                         ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Retrieve host deployment error aggregations.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/host-deployment-errors/AggregateHostDeploymentErrorsV1
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "date_ranges": [
+                        {
+                            "from": "string",
+                            "to": "string"
+                        }
+                    ],
+                    "exclude": "string",
+                    "extended_bounds": {
+                        "max": "string",
+                        "min": "string"
+                    },
+                    "field": "string",
+                    "filter": "string",
+                    "filters_spec": {
+                        "filters": "string",
+                        "other_bucket": true,
+                        "other_bucket_key": "string"
+                    },
+                    "from": 0,
+                    "include": "string",
+                    "interval": "string",
+                    "max_doc_count": 0,
+                    "min_doc_count": 0,
+                    "missing": "string",
+                    "name": "string",
+                    "percents": [
+                        "string"
+                    ],
+                    "q": "string",
+                    "ranges": [
+                        {
+                            "From": 0.0,
+                            "To": 0.0
+                        }
+                    ],
+                    "size": 0,
+                    "sort": "string",
+                    "sub_aggregates": [
+                        "string"
+                    ],
+                    "time_zone": "string",
+                    "type": "string"
+                }
+        date_ranges : list
+            The date_ranges value.
+        exclude : str
+            The exclude value.
+        extended_bounds : dict
+            The extended_bounds value.
+        field : str
+            The field value.
+        filter : str
+            The filter value.
+        filters_spec : dict
+            The filters_spec value.
+        from : int
+            The from value.
+        include : str
+            The include value.
+        interval : str
+            The interval value.
+        max_doc_count : int
+            The max_doc_count value.
+        min_doc_count : int
+            The min_doc_count value.
+        missing : str
+            The missing value.
+        name : str
+            The name value.
+        percents : list
+            The percents value.
+        q : str
+            The q value.
+        ranges : list
+            The ranges value.
+        size : int
+            The size value.
+        sort : str
+            The sort value.
+        sub_aggregates : list
+            The sub_aggregates value.
+        time_zone : str
+            The time_zone value.
+        type : str
+            The type value.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = aggregate_host_deployment_errors_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="AggregateHostDeploymentErrorsV1",
+            body=body
+            )
+
     AggregateDeploymentConfigsV1 = aggregate_patch_deployment_configs
     AggregateDeploymentExecutionsV1 = aggregate_patch_deployment_executions
+    AggregateHostDeploymentErrorsV1 = aggregate_host_deployment_errors
     AggregateHostDeploymentsV1 = aggregate_patch_host_deployments
     CancelDeploymentExecutionsV1 = cancel_patch_deployment_executions
     CombinedOSAssessments = query_combined_os_assessments
