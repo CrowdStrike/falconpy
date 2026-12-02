@@ -48,10 +48,11 @@ _cloud_security_detections_endpoints = [
         "type": "string",
         "description": "FQL string to filter results in Falcon Query Language (FQL). Supported fields:   "
         "account_id  account_name  applicable_profile  attack_type  benchmark_name  benchmark_version  business_impact "
-        "  cid  cloud_group  cloud_label  cloud_label_id  cloud_provider  cloud_scope  created_at  environment  "
-        "extension_status  first_detected  framework  last_detected  policy_id  policy_name  region  requirement  "
-        "resource_gcrn  resource_id  resource_parent  resource_status  resource_type  resource_type_name  rule_group  "
-        "rule_id  rule_name  rule_origin  section  service  service_category  severity  status  suppressed_by  "
+        "  cid  cloud_group  cloud_label  cloud_label_id  cloud_provider  cloud_scope  cluster_id  cluster_name  "
+        "cluster_type  created_at  environment  extension_status  first_detected  framework  infrastructure_provider  "
+        "last_detected  namespace  node_type  organization_id  platform  policy_id  policy_name  region  requirement  "
+        "resource_gcrn  resource_id  resource_name  resource_parent  resource_status  resource_type  resource_type_name "
+        "  rule_id  rule_name  rule_origin  section  service  service_category  severity  status  suppressed_by  "
         "tactic_id  tactic_name  tag_key  tag_value  tags  tags_string  technique_id  technique_name  tenant_id  zone",
         "name": "filter",
         "in": "query"
@@ -128,10 +129,11 @@ _cloud_security_detections_endpoints = [
         "type": "string",
         "description": "FQL string to filter results in Falcon Query Language (FQL). Supported fields:   "
         "account_id  account_name  applicable_profile  attack_type  benchmark_name  benchmark_version  business_impact "
-        "  cid  cloud_group  cloud_label  cloud_label_id  cloud_provider  cloud_scope  created_at  environment  "
-        "extension_status  first_detected  framework  last_detected  policy_id  policy_name  policy_uuid  region  "
-        "requirement  requirement_name  resource_gcrn  resource_id  resource_parent  resource_status  resource_type  "
-        "resource_type_name  rule_group  rule_id  rule_name  rule_origin  rule_remediation  section  service  "
+        "  cid  cloud_group  cloud_label  cloud_label_id  cloud_provider  cloud_scope  cluster_id  cluster_name  "
+        "cluster_type  created_at  environment  extension_status  first_detected  framework  infrastructure_provider  "
+        "last_detected  namespace  node_type  organization_id  platform  policy_id  policy_name  policy_uuid  region  "
+        "requirement  requirement_name  resource_gcrn  resource_id  resource_name  resource_parent  resource_status  "
+        "resource_type  resource_type_name  rule_id  rule_name  rule_origin  rule_remediation  section  service  "
         "service_category  severity  status  suppressed_by  suppression_reason  tactic_id  tactic_name  tag_key  "
         "tag_value  tags  tags_string  technique_id  technique_name  tenant_id",
         "name": "filter",
@@ -141,12 +143,13 @@ _cloud_security_detections_endpoints = [
         "type": "string",
         "description": "The field to sort on. Use |asc or |desc suffix to specify sort direction.Supported "
         "fields:   account_id  account_name  applicable_profile  attack_type  benchmark_name  benchmark_version  "
-        "business_impact  cid  cloud_group  cloud_label  cloud_label_id  cloud_provider  cloud_scope  created_at  "
-        "environment  extension_status  first_detected  framework  last_detected  policy_id  policy_name  policy_uuid  "
-        "region  requirement  requirement_name  resource_gcrn  resource_id  resource_parent  resource_status  "
-        "resource_type  resource_type_name  rule_group  rule_id  rule_name  rule_origin  rule_remediation  section  "
-        "service  service_category  severity  status  suppressed_by  suppression_reason  tactic_id  tactic_name  "
-        "tag_key  tag_value  tags  tags_string  technique_id  technique_name  tenant_id",
+        "business_impact  cid  cloud_group  cloud_label  cloud_label_id  cloud_provider  cloud_scope  cluster_id  "
+        "cluster_name  cluster_type  created_at  environment  extension_status  first_detected  framework  "
+        "infrastructure_provider  last_detected  namespace  node_type  organization_id  platform  policy_id  "
+        "policy_name  policy_uuid  region  requirement  requirement_name  resource_gcrn  resource_id  resource_name  "
+        "resource_parent  resource_status  resource_type  resource_type_name  rule_id  rule_name  rule_origin  "
+        "rule_remediation  section  service  service_category  severity  status  suppressed_by  suppression_reason  "
+        "tactic_id  tactic_name  tag_key  tag_value  tags  tags_string  technique_id  technique_name  tenant_id",
         "name": "sort",
         "in": "query"
       },
