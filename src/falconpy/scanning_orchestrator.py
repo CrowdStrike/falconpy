@@ -37,7 +37,12 @@ For more information, please refer to <https://unlicense.org>
 """
 from typing import Dict, Union
 from ._util import force_default, process_service_request, handle_single_argument
-from ._payload import create_schedules_payload, trigger_scan_by_schedule_payload, update_schedules_payload
+from ._payload import (
+    create_schedules_payload,
+    trigger_scan_by_schedule_payload,
+    update_schedules_payload,
+    create_on_demand_scans_payload,
+    )
 from ._result import Result
 from ._service_class import ServiceClass
 from ._endpoint._scanning_orchestrator import _scanning_orchestrator_endpoints as Endpoints
@@ -475,3 +480,52 @@ class ScanningOrchestrator(ServiceClass):
             keywords=kwargs,
             params=parameters
             )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def create_on_demand_scans(self: object,
+                               body: dict = None,
+                               **kwargs
+                               ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Create on-demand scans.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/scanning-orchestrator/create-scansMixin0
+
+        Keyword arguments
+        -----------------
+        body : dict
+            Full body payload as a JSON formatted dictionary. Not required if using other keywords.
+                {
+                    "resources": [
+                        {
+                            "asset_ids": [
+                                "string"
+                            ],
+                            "scan_product": "string"
+                        }
+                    ]
+                }
+        resources : list
+            The resources value.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        if not body:
+            body = create_on_demand_scans_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="create_scansMixin0",
+            body=body
+            )
+
+    create_scansMixin0 = create_on_demand_scans
