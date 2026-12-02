@@ -60,6 +60,13 @@ _eval_dataset_entries_endpoints = [
         "description": "Scope the operation to a project.",
         "name": "project_id",
         "in": "query"
+      },
+      {
+        "type": "boolean",
+        "default": False,
+        "description": "Include deleted dataset entries in the result. Defaults to false.",
+        "name": "include_deleted",
+        "in": "query"
       }
     ]
   ],
@@ -153,6 +160,13 @@ _eval_dataset_entries_endpoints = [
         "type": "string",
         "description": "Scope the operation to a project.",
         "name": "project_id",
+        "in": "query"
+      },
+      {
+        "type": "boolean",
+        "default": False,
+        "description": "Include deleted dataset entries in the result. Defaults to false.",
+        "name": "include_deleted",
         "in": "query"
       }
     ]
