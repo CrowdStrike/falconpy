@@ -926,9 +926,103 @@ class CustomStorage(ServiceClass):
                                              )
         return returned
 
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def batch_get_objects(self: object,
+                          parameters: dict = None,
+                          **kwargs
+                          ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Fetch 1–100 objects by key in a single request.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/custom-storage/BatchGetObjects
+
+        Keyword arguments
+        -----------------
+        collection_name : str
+            The name of the collection.
+        object_keys : list
+            A set of object keys to fetch.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        target_collection_name = kwargs.get("collection_name", None)
+        if not target_collection_name:
+            return generate_error_result(
+                message="The collection_name keyword is required for this operation.",
+                code=400
+            )
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="BatchGetObjects",
+            keywords=kwargs,
+            params=parameters,
+            path_id=target_collection_name
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def batch_get_objects_by_version(self: object,
+                                     parameters: dict = None,
+                                     **kwargs
+                                     ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Fetch 1–100 objects by key in a single request.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/custom-storage/BatchGetObjectsByVersion
+
+        Keyword arguments
+        -----------------
+        collection_name : str
+            The name of the collection.
+        collection_version : str
+            The version of the collection.
+        object_keys : list
+            A set of object keys to fetch.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        target_collection_name = kwargs.get("collection_name", None)
+        target_collection_version = kwargs.get("collection_version", None)
+        if not target_collection_name:
+            return generate_error_result(
+                message="The collection_name keyword is required for this operation.",
+                code=400
+            )
+        if not target_collection_version:
+            return generate_error_result(
+                message="The collection_version keyword is required for this operation.",
+                code=400
+            )
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="BatchGetObjectsByVersion",
+            keywords=kwargs,
+            params=parameters,
+            path_id=target_collection_name
+            )
+
     # These method names align to the operation IDs in the API but
     # do not conform to snake_case / PEP8 and are defined here for
     # backwards compatibility / ease of use purposes.
+    BatchGetObjects = batch_get_objects
+    BatchGetObjectsByVersion = batch_get_objects_by_version
     ListCollections = list_collections
     DescribeCollections = describe_collections
     DescribeCollection = describe_collection
