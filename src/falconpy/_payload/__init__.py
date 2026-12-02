@@ -290,6 +290,7 @@ from ._ngsiem import (
     bulk_update_persisted_aggregations_payload,
     bulk_update_saved_queries_from_template_payload,
     bulk_update_saved_query_labels_payload,
+    create_enrollment_token_payload,
     create_parser_extension_payload,
     create_persisted_aggregation_payload,
     create_scheduled_report_payload,
@@ -303,6 +304,7 @@ from ._ngsiem import (
     ngsiem_search_payload,
     rollback_parser_payload,
     update_dashboard_labels_payload,
+    update_enrollment_tokens_payload,
     update_file_labels_payload,
     update_parser_extension_payload,
     update_persisted_aggregation_payload,
@@ -541,5 +543,6 @@ __all__ = [
     "deploy_hec_collector_payload", "shutdown_hec_collectors_payload",
     "update_hec_collections_payload", "upsert_hec_config_payload",
     "validate_hec_collection_payload", "validate_hec_config_payload",
-    "aggregate_host_deployment_errors_payload"
+    "aggregate_host_deployment_errors_payload", "create_enrollment_token_payload",
+    "update_enrollment_tokens_payload"
 ]
