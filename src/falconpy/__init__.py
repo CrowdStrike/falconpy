@@ -112,6 +112,7 @@ from .agent_invocation import AgentInvocation
 from .agent_templates import AgentTemplates
 from .agent_versions import AgentVersions
 from .charlotte import Charlotte
+from .agentic_studio import AgenticStudio
 from .agents import Agents
 from .aidr import AIDR
 from .alerts import Alerts
@@ -344,7 +345,6 @@ __all__ = [
     "EvalEvaluators", "EvalRuns",
     "AgenticStudio", "Forensics"
     ]
-AgenticStudio = Charlotte
 Seraphic = BrowserSecurity
 Guardian = AIDR
 """
