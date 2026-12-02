@@ -1183,44 +1183,43 @@ class CloudPolicies(ServiceClass):
         Keyword arguments
         -----------------
         filter : str
-            The filter expression that should be used to limit the results. String.
+            FQL filter. String.
             Allowed filter fields:
-              rule_auto_remediable                rule_mitre_tactic
-              rule_category                       rule_mitre_technique
-              rule_cloneable                      rule_name
-              rule_compliance_benchmark            rule_origin
-              rule_compliance_benchmark_uuid       rule_parent_uuid
-              rule_compliance_framework            rule_provider
-              rule_control_requirement             rule_resource_type
-              rule_control_section                 rule_resource_type_name
-              rule_created_at                      rule_risk_factor
-              rule_description                     rule_service
-              rule_domain                          rule_severity
-              rule_short_code                      rule_status
-              rule_subdomain                       rule_updated_at
-              rule_updated_by
+              rule_annotation_status            rule_auto_remediable
+              rule_category                     rule_cloneable
+              rule_compliance_benchmark         rule_compliance_benchmark_uuid
+              rule_compliance_framework         rule_control_requirement
+              rule_control_section              rule_created_at
+              rule_description                  rule_domain
+              rule_mitre_tactic                 rule_mitre_technique
+              rule_name                         rule_origin
+              rule_parent_uuid                  rule_provider
+              rule_resource_type                rule_resource_type_name
+              rule_risk_factor                  rule_service
+              rule_severity                     rule_short_code
+              rule_status                       rule_subdomain
+              rule_updated_at                   rule_updated_by
         limit : int
             The maximum number of resources to return. The maximum allowed is 500.
         offset : int
             The number of results to skip before starting to return results.
         sort : str
-            The sort expression that should be used to sort the results. String.
-            Use the '|asc' or '|desc' suffix to specify sort direction.
+            Field to sort on. Use the |asc or |desc suffix to specify sort direction. String.
             Sortable fields:
-                rule_auto_remediable                rule_mitre_tactic
-                rule_category                       rule_mitre_technique
-                rule_cloneable                      rule_name
-                rule_compliance_benchmark            rule_origin
-                rule_compliance_benchmark_uuid       rule_parent_uuid
-                rule_compliance_framework            rule_provider
-                rule_control_requirement             rule_resource_type
-                rule_control_section                 rule_resource_type_name
-                rule_created_at                      rule_risk_factor
-                rule_description                     rule_service
-                rule_domain                          rule_severity
-                rule_short_code                      rule_status
-                rule_subdomain                       rule_updated_at
-                rule_updated_by
+                rule_annotation_status            rule_auto_remediable
+                rule_category                     rule_cloneable
+                rule_compliance_benchmark         rule_compliance_benchmark_uuid
+                rule_compliance_framework         rule_control_requirement
+                rule_control_section              rule_created_at
+                rule_description                  rule_domain
+                rule_mitre_tactic                 rule_mitre_technique
+                rule_name                         rule_origin
+                rule_parent_uuid                  rule_provider
+                rule_resource_type                rule_resource_type_name
+                rule_risk_factor                  rule_service
+                rule_severity                     rule_short_code
+                rule_status                       rule_subdomain
+                rule_updated_at                   rule_updated_by
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
