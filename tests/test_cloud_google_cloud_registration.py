@@ -75,6 +75,14 @@ class TestCloudGoogleCloudRegistration:
             "cloud_registration_gcp_get_entities": falcon.get_entities(ids=["string"]),
             "cloud_registration_gcp_post_terraform_script": falcon.cloud_registration_gcp_post_terraform_script(resources="string"),
             "cloud_registration_gcp_post_infra_manager_script": falcon.generate_gcp_infra_manager_script(resources="string"),
+            "cloud_registration_gcp_check_workspace_availability": falcon.check_workspace_availability(customer_id="string",
+                organization_id="string",
+                exclude_gcp_registration_id="string"),
+            "cloud_registration_gcp_delete_workspace_registration": falcon.delete_workspace_registration(gcp_registration_id="string"),
+            "cloud_registration_gcp_get_user_scripts_download": falcon.get_user_scripts_download(parent_type="string",
+                ids=["string"]),
+            "cloud_registration_gcp_post_workspace_infra_manager_script": falcon.post_workspace_infra_manager_script(resources="string"),
+            "cloud_registration_gcp_post_workspace_terraform_script": falcon.post_workspace_terraform_script(resources="string"),
         }
         for key in tests:
             if tests[key]["status_code"] not in AllowedResponses:
