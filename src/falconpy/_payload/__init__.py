@@ -323,7 +323,12 @@ from ._saas_security import (
     set_check_param_payload,
     update_discovered_vendor_relevance_payload,
     )
-from ._scanning_orchestrator import create_schedules_payload, trigger_scan_by_schedule_payload, update_schedules_payload
+from ._scanning_orchestrator import (
+    create_on_demand_scans_payload,
+    create_schedules_payload,
+    trigger_scan_by_schedule_payload,
+    update_schedules_payload,
+    )
 from ._sensor_update_policy import sensor_policy_payload, maintenance_token_payload
 from ._response_policy import response_policy_payload
 from ._real_time_response import command_payload, data_payload
@@ -548,5 +553,6 @@ __all__ = [
     "validate_hec_collection_payload", "validate_hec_config_payload",
     "aggregate_host_deployment_errors_payload", "create_enrollment_token_payload",
     "update_enrollment_tokens_payload", "create_discovered_vendor_journal_comment_v3_payload",
-    "save_integration_v3_payload", "update_discovered_vendor_relevance_payload"
+    "save_integration_v3_payload", "update_discovered_vendor_relevance_payload",
+    "create_on_demand_scans_payload"
 ]
