@@ -330,7 +330,7 @@ _mssp_endpoints = [
     "POST",
     "/mssp/entities/mssp-roles/v1",
     "Create a link between user group and CID group, with zero or more additional roles. The call does not "
-    "replace any existing link between them. User group ID and CID group ID have to be specified in request. ",
+    "replace any existing link between them. User group ID and CID group ID have to be specified in request.",
     "mssp",
     [
       {
