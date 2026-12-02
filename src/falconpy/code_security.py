@@ -37,7 +37,7 @@ For more information, please refer to <https://unlicense.org>
 """
 from typing import Dict, Union
 from ._util import force_default, process_service_request, handle_single_argument, generate_error_result
-from ._payload import exchange_github_app_code_payload, register_scm_app_payload
+from ._payload import exchange_github_app_code_payload, register_scm_app_payload, create_pull_job_payload
 from ._result import Result
 from ._service_class import ServiceClass
 from ._endpoint._code_security import _code_security_endpoints as Endpoints
@@ -181,7 +181,7 @@ class CodeSecurity(ServiceClass):
         Keyword arguments
         -----------------
         ids : str or list[str]
-            Branch config UUID.
+            Comma-separated branch config UUIDs (max 100)
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
@@ -516,7 +516,7 @@ class CodeSecurity(ServiceClass):
         filter : str
             FQL filter expression.
         sort : str
-            Sort field and direction in field.direction format (e.g. name.asc, created_date.desc)
+            Sort field in field|direction format (e.g. created_date|desc)
         limit : int
             Maximum records to return (default 100, max 500)
         offset : int
@@ -550,6 +550,8 @@ class CodeSecurity(ServiceClass):
 
         Swagger URL
         -----------
+        action : str
+            The action value.
         https://assets.falcon.crowdstrike.com/support/api/swagger.html#/code-security-scm-integration/ExchangeGitHubAppCode
 
         Keyword arguments
@@ -639,10 +641,179 @@ class CodeSecurity(ServiceClass):
             operation_id="RegisterSCMApp",
             body=body
             )
+
+    @force_default(defaults=["body"], default_types=["dict"])
+    def create_pull_job(self: object,
+                        body: dict = None,
+                        **kwargs
+                        ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Trigger an on-demand pull of a repository at a ref.
+
+        HTTP Method: POST
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/code-security-scm-integration/CreatePullJob
+
+        Keyword arguments
+        -----------------
+        body : dict
+            The body value.
+        repository_id : str
+            Repository UUID.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        target_repository_id = kwargs.get("repository_id", None)
+        if not target_repository_id:
+            return generate_error_result(
+                message="The repository_id keyword is required for this operation.",
+                code=400
+            )
+        if not body:
+            body = create_pull_job_payload(passed_keywords=kwargs)
+
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="CreatePullJob",
+            body=body,
+            path_id=target_repository_id
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def get_pull_job(self: object,
+                     parameters: dict = None,
+                     **kwargs
+                     ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """Get the status/artifact of an on-demand pull job.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/code-security-scm-inventory/GetPullJob
+
+        Keyword arguments
+        -----------------
+        pull_job_id : str
+            Pull job UUID.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        target_pull_job_id = kwargs.get("pull_job_id", None)
+        if not target_pull_job_id:
+            return generate_error_result(
+                message="The pull_job_id keyword is required for this operation.",
+                code=400
+            )
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="GetPullJob",
+            keywords=kwargs,
+            params=parameters,
+            path_id=target_pull_job_id
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def list_scm_repositories_legacy(self: object,
+                                     parameters: dict = None,
+                                     **kwargs
+                                     ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """List discovered SCM repositories for a customer.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/code-security-scm-inventory/ListSCMRepositoriesLegacy
+
+        Keyword arguments
+        -----------------
+        filter : str
+            FQL filter expression.
+        sort : str
+            Sort field in field|direction format (e.g. created_date|desc)
+        limit : int
+            Maximum records to return (default 100, max 500)
+        offset : int
+            Starting offset for pagination.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="ListSCMRepositoriesLegacy",
+            keywords=kwargs,
+            params=parameters
+            )
+
+    @force_default(defaults=["parameters"], default_types=["dict"])
+    def list_scm_repository_branches(self: object,
+                                     parameters: dict = None,
+                                     **kwargs
+                                     ) -> Union[Dict[str, Union[int, dict]], Result]:
+        """List branches for a repository.
+
+        HTTP Method: GET
+
+        Swagger URL
+        -----------
+        https://assets.falcon.crowdstrike.com/support/api/swagger.html#/code-security-scm-inventory/ListSCMRepositoryBranches
+
+        Keyword arguments
+        -----------------
+        repository_id : str
+            Repository UUID.
+
+        This method only supports keywords for providing arguments.
+
+        Returns
+        -------
+        dict
+            Dictionary object containing API response.
+        """
+        target_repository_id = kwargs.get("repository_id", None)
+        if not target_repository_id:
+            return generate_error_result(
+                message="The repository_id keyword is required for this operation.",
+                code=400
+            )
+        return process_service_request(
+            calling_object=self,
+            endpoints=Endpoints,
+            operation_id="ListSCMRepositoryBranches",
+            keywords=kwargs,
+            params=parameters,
+            path_id=target_repository_id
+            )
+    CreatePullJob = create_pull_job
+    GetPullJob = get_pull_job
     GetSCMRepositoryAggregates = get_scm_repository_aggregates
     GetBranchConfig = get_branch_config
     CreateBranchConfig = create_branch_config
     DeleteBranchConfig = delete_branch_config
+    ListSCMRepositoriesLegacy = list_scm_repositories_legacy
+    ListSCMRepositoryBranches = list_scm_repository_branches
     UpdateBranchConfig = update_branch_config
     ListSCMConnections = list_scm_connections
     GetSCMConnection = get_scm_connection

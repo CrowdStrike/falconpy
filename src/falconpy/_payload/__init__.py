@@ -57,7 +57,11 @@ from ._browser_security import (
     )
 from ._cloud_security_assets import cloud_security_assets_entities_post_payload
 from ._cloud_security_detections import cspm_evaluations_iom_entities_post_payload
-from ._code_security import exchange_github_app_code_payload, register_scm_app_payload
+from ._code_security import (
+    create_pull_job_payload,
+    exchange_github_app_code_payload,
+    register_scm_app_payload,
+    )
 from ._eval_dataset_entries import create_eval_dataset_entry_payload, update_eval_dataset_entry_payload
 from ._eval_datasets import create_eval_dataset_payload, update_eval_dataset_payload
 from ._eval_evaluators import create_eval_evaluator_payload, update_eval_evaluator_payload
@@ -513,5 +517,6 @@ __all__ = [
     "query_rules_by_category_payload", "update_browser_rule_payload",
     "create_case_comment_payload", "update_case_comment_payload",
     "refresh_certificate_payload", "post_workspace_infra_manager_script_payload",
-    "post_workspace_terraform_script_payload", "cloud_security_registration_oci_download_script_v2_payload"
+    "post_workspace_terraform_script_payload", "cloud_security_registration_oci_download_script_v2_payload",
+    "create_pull_job_payload"
 ]
