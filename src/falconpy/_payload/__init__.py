@@ -74,6 +74,16 @@ from ._federated_connections import (
     post_federated_connections_config_payload,
     update_federated_connection_payload,
     )
+from ._forensics import (
+    create_hec_collections_payload,
+    create_hec_config_payload,
+    deploy_hec_collector_payload,
+    shutdown_hec_collectors_payload,
+    update_hec_collections_payload,
+    upsert_hec_config_payload,
+    validate_hec_collection_payload,
+    validate_hec_config_payload,
+    )
 from ._generic import (
     generic_payload_list,
     aggregate_payload,
@@ -525,5 +535,9 @@ __all__ = [
     "refresh_certificate_payload", "post_workspace_infra_manager_script_payload",
     "post_workspace_terraform_script_payload", "cloud_security_registration_oci_download_script_v2_payload",
     "create_pull_job_payload", "create_key_credentials_payload",
-    "create_federated_connection_payload", "update_federated_connection_payload"
+    "create_federated_connection_payload", "update_federated_connection_payload",
+    "create_hec_collections_payload", "create_hec_config_payload",
+    "deploy_hec_collector_payload", "shutdown_hec_collectors_payload",
+    "update_hec_collections_payload", "upsert_hec_config_payload",
+    "validate_hec_collection_payload", "validate_hec_config_payload"
 ]
