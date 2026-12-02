@@ -67,6 +67,7 @@ from ._eval_datasets import create_eval_dataset_payload, update_eval_dataset_pay
 from ._eval_evaluators import create_eval_evaluator_payload, update_eval_evaluator_payload
 from ._eval_runs import create_eval_run_payload, perform_eval_run_action_payload
 from ._falcon_id import update_third_party_passkey_registry_payload
+from ._fdr import create_key_credentials_payload
 from ._federated_connections import patch_federated_connections_config_payload, post_federated_connections_config_payload
 from ._generic import (
     generic_payload_list,
@@ -518,5 +519,5 @@ __all__ = [
     "create_case_comment_payload", "update_case_comment_payload",
     "refresh_certificate_payload", "post_workspace_infra_manager_script_payload",
     "post_workspace_terraform_script_payload", "cloud_security_registration_oci_download_script_v2_payload",
-    "create_pull_job_payload"
+    "create_pull_job_payload", "create_key_credentials_payload"
 ]
