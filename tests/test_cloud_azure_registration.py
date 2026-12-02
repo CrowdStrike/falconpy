@@ -114,6 +114,11 @@ class TestCloudAzureRegistration:
                 sort="string",
                 limit=1, offset=1),
             "cloud_registration_azure_update_suppressions": falcon.cloud_registration_azure_update_suppressions(resources="string"),
+            "cloud_registration_azure_download_certificate": falcon.download_certificate(tenant_id=["string"]),
+            "cloud_registration_azure_refresh_certificate": falcon.refresh_certificate(client_id="string",
+                days_valid="string",
+                permission_set_id="string",
+                tenant_id="string"),
         }
         for key in tests:
             if tests[key]["status_code"] not in AllowedResponses:
@@ -121,3 +126,9 @@ class TestCloudAzureRegistration:
                 # print(key)
                 # print(tests[key])
         assert error_checks
+
+    def test_payload_coverage(self):
+        """Exercise nested payload builder branches."""
+        falcon.cloud_registration_azure_create_registration(account_type="string", additional_features="string", additional_properties="string", api_client_key_id="string", api_client_key_type="string", cs_infra_region="string", cs_infra_subscription_id="string", cs_infra_subscription_name="string", deployment_method="string", deployment_stack_host_id="string", deployment_stack_host_region="string", deployment_stack_name="string", dspm_custom_vnet_configuration="string", dspm_host_subscription_id="string", dspm_network_configuration_type="string", dspm_regions="string", environment="string", event_hub_settings="string", management_group_ids="string", microsoft_graph_permission_ids="string", microsoft_graph_permission_ids_readonly="string", primary_domain="string", products="string", registration_description="string", registration_name="string", resource_name_prefix="string", resource_name_suffix="string", status="string", subscription_ids="string", tags="string", template_version="string", tenant_id="string", tenant_name="string", vulnerability_scanning_custom_vnet_configuration="string", vulnerability_scanning_host_subscription_id="string", vulnerability_scanning_network_configuration_type="string", vulnerability_scanning_regions="string")
+        falcon.cloud_registration_azure_update_registration(account_type="string", additional_features="string", additional_properties="string", api_client_key_id="string", api_client_key_type="string", cs_infra_region="string", cs_infra_subscription_id="string", cs_infra_subscription_name="string", deployment_method="string", deployment_stack_host_id="string", deployment_stack_host_region="string", deployment_stack_name="string", dspm_custom_vnet_configuration="string", dspm_host_subscription_id="string", dspm_network_configuration_type="string", dspm_regions="string", environment="string", event_hub_settings="string", management_group_ids="string", microsoft_graph_permission_ids="string", microsoft_graph_permission_ids_readonly="string", primary_domain="string", products="string", registration_description="string", registration_id="string", registration_name="string", resource_name_prefix="string", resource_name_suffix="string", status="string", subscription_ids="string", tags="string", template_version="string", tenant_id="string", tenant_name="string", vulnerability_scanning_custom_vnet_configuration="string", vulnerability_scanning_host_subscription_id="string", vulnerability_scanning_network_configuration_type="string", vulnerability_scanning_regions="string")
+        assert True
