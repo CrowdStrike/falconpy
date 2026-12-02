@@ -1346,8 +1346,8 @@ class KubernetesProtection(ServiceClass):
         Keyword arguments
         -----------------
         filter : str
-            Filter images using a query in Falcon Query Language (FQL). String.
-            Supported filters: cid, created_timestamp, detect_timestamp, prevented, severity
+            Filter Kubernetes IOMs using a query in Falcon Query Language (FQL). Supported filter fields: cid detect_timestamp
+            prevented severity
         parameters : dict
             Full parameters payload. Not required if using other keywords.
 
