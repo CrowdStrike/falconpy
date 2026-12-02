@@ -394,7 +394,7 @@ _foundry_logscale_endpoints = [
     "CreateFileV1",
     "POST",
     "/loggingapi/entities/lookup-files/v1",
-    "DECOMMISSIONED: Creates a lookup file",
+    "Creates a lookup file within a foundry app",
     "foundry_logscale",
     [
       {
@@ -432,7 +432,7 @@ _foundry_logscale_endpoints = [
       {
         "type": "string",
         "maxLength": 255,
-        "minLength": 5,
+        "minLength": 1,
         "description": "Name of repository or view to save the file",
         "name": "repo",
         "in": "formData"
@@ -443,7 +443,7 @@ _foundry_logscale_endpoints = [
     "UpdateFileV1",
     "PATCH",
     "/loggingapi/entities/lookup-files/v1",
-    "DECOMMISSIONED: Updates a lookup file",
+    "Updates a lookup file within a Foundry app",
     "foundry_logscale",
     [
       {
