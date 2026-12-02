@@ -36,6 +36,7 @@ class TestCloudOCIRegistration:
             "cloud_security_registration_oci_update_account": falcon.update_account(tenancy_ocid="12345678", user_name="larry"),
             "cloud_security_registration_oci_delete_account": falcon.delete_account(tenancy_ocid="12345678"),
             "cloud_security_registration_oci_download_script": falcon.download_script(tenancy_ocid="12345678"),
+            "cloud_security_registration_oci_download_script_v2": falcon.cloud_security_registration_oci_download_script_v2(resources="string"),
         }
         for key in tests:
             if tests[key]["status_code"] not in AllowedResponses:
