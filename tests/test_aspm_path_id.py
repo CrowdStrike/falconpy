@@ -75,3 +75,32 @@ class TestIntegrationTaskPathID:
         self.falcon.update_integration_task(id=42)
         self.falcon.delete_integration_task(id=42)
         assert self.sent == [f"{TASK_ROUTE}/42/run", f"{TASK_ROUTE}/42", f"{TASK_ROUTE}/42"]
+
+
+class TestIntegrationTaskV2Body:
+    """run_integration_task_v2 must send the body it builds, like its siblings."""
+
+    def setup_method(self):
+        """Record the JSON body of each request instead of sending it."""
+        self.falcon = ASPM(access_token="testing")
+        self.bodies = []
+        self.original = requests.request
+
+        def recorder(method, url, **kwargs):
+            self.bodies.append(kwargs.get("json"))
+            return FakeResponse()
+
+        requests.request = recorder
+
+    def teardown_method(self):
+        """Restore the real requests.request."""
+        requests.request = self.original
+
+    def test_keyword_body_is_sent(self):
+        self.falcon.run_integration_task_v2(id=42, task_id=42, category="sast")
+        assert self.bodies[-1]["task_id"] == 42
+        assert self.bodies[-1]["category"] == "sast"
+
+    def test_full_body_is_sent(self):
+        self.falcon.run_integration_task_v2(id=42, body={"task_id": 7})
+        assert self.bodies[-1] == {"task_id": 7}
