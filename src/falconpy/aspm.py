@@ -2223,6 +2223,7 @@ class ASPM(ServiceClass):
             operation_id="RunIntegrationTaskV2",
             keywords=kwargs,
             params=parameters,
+            body=body,
             path_id=target_id
             )
 
