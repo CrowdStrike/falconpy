@@ -284,6 +284,51 @@
     > Unit testing expanded to complete code coverage.
     - `tests/test_workflows.py`
 
+## Issues resolved
++ Fixed: NGSIEM template uploads fail with `missing or empty yaml_template file content`. The _update_dashboard_from_template_, _create_saved_query_, _update_saved_query_from_template_ and _test_parser_from_template_ operations sent the `yaml_template` part without a filename, so it arrived as a plain form field instead of a file. The two update operations also now send `ids`, and _test_parser_from_template_ now sends `schema_validation_enabled`. Closes #1518.
+    - `ngsiem.py`
+    - `tests/test_ngsiem.py`
+
++ Fixed: Ten Service Class methods drop or reject documented query string keywords. _init_session_ (__Real Time Response__), _query_device_login_history_v2_ (__Hosts__), _update_data_connection_ (__NGSIEM__), _update_network_locations_metadata_ and _update_network_locations_precedence_ (__Firewall Management__), _submit_ (__Falcon Intelligence Sandbox__), _create_or_update_agent_ (__Agents__) and _update_agent_invocation_ (__Agent Invocation__) now pass their keywords to the query string. _upsert_network_locations_ (__Firewall Management__) and _upload_version_ (__Custom Storage__) no longer return a `Keyword arguments are required` error. Methods that did not accept a `parameters` argument now do. Closes #1529.
+    - `agent_invocation.py`
+    - `agent_invocation.pyi`
+    - `agents.py`
+    - `agents.pyi`
+    - `custom_storage.py`
+    - `custom_storage.pyi`
+    - `falconx_sandbox.py`
+    - `firewall_management.py`
+    - `firewall_management.pyi`
+    - `hosts.py`
+    - `ngsiem.py`
+    - `real_time_response.py`
+    - `real_time_response.pyi`
+    - `tests/test_query_string_keywords.py`
+    - Thanks go out to @ajaykr0905 for identifying, reporting and contributing the fix for this issue! 🙇
+
++ Fixed: Boolean keywords passed as `False` are dropped from network location, IDP policy rule and sensor update policy payloads. An explicit `False` for `enabled` (_create_network_locations_, _update_network_locations_ and _upsert_network_locations_), `enabled` and `simulation_mode` (_create_policy_rule_) and `show_early_adopter_builds` (sensor update policy create and update operations) is now sent. Keywords that are not provided are still left out. Closes #1530.
+    - `_payload/_firewall.py`
+    - `_payload/_identity_protection.py`
+    - `_payload/_sensor_update_policy.py`
+    - `tests/test_payload_boolean_false.py`
+    - Thanks go out to @ajaykr0905 for identifying, reporting and contributing the fix for this issue! 🙇
+
++ Fixed: A path parameter value of `.` or `..` is not encoded and shortens the request route. These values are now refused before a request is made, and the Service Classes, the Uber Class and the legacy Uber Class return a `400` error result. Closes #1533.
+    - `_util/_functions.py`
+    - `api_complete/_legacy.py`
+    - `tests/test_path_encoding.py`
+    - Thanks go out to @giri-kondisetty for identifying, reporting and contributing the fix for this issue! 🙇
+
++ Fixed: _run_integration_task_v2_ built a body payload from the provided keywords but did not send it.
+    - `aspm.py`
+    - `tests/test_aspm_path_id.py`
+
++ Fixed: The `id` keyword documented for _run_integration_task_admin_ and _run_integration_task_v2_ was accepted and then dropped, so both operations transmitted the literal `{}` path placeholder instead of the integration task ID. Every other operation in the family (_run_integration_task_, _update_integration_task_ and _delete_integration_task_) places the ID in the route, and the API declares `ID` as a required path parameter for all five. Both operations now validate the ID the same way their siblings do and pass it to the path, so a call that omits the ID returns a `400` result instead of issuing a request to a route the API does not serve.
+    - `aspm.py`
+    > Unit testing expanded to cover the integration task ID path parameter.
+    - `tests/test_aspm_path_id.py`
+    - Thanks go out to @qianeric-backup for identifying and contributing this fix! 🙇
+
 # Version 1.6.7
 ## Added features and functionality
 + Updated: Renamed the __AgenticStudio__ parent service collection to __Charlotte__, since every one of its sub-services requires a Charlotte AI scope, and added __Eval Cases__, __Eval Dataset Entries__, __Eval Datasets__, __Eval Evaluators__ and __Eval Runs__ to it. `AgenticStudio` remains available as a backward compatible alias, including from `falconpy.agentic_studio`.
@@ -497,11 +542,6 @@
     - `tests/test_user_management.py`
 
 ## Issues resolved
-+ Fixed: The `id` keyword documented for _run_integration_task_admin_ and _run_integration_task_v2_ was accepted and then dropped, so both operations transmitted the literal `{}` path placeholder instead of the integration task ID. Every other operation in the family (_run_integration_task_, _update_integration_task_ and _delete_integration_task_) places the ID in the route, and the API declares `ID` as a required path parameter for all five. Both operations now validate the ID the same way their siblings do and pass it to the path, so a call that omits the ID returns a `400` result instead of issuing a request to a route the API does not serve.
-    - `aspm.py`
-    > Unit testing expanded to cover the integration task ID path parameter.
-    - `tests/test_aspm_path_id.py`
-
 + Fixed: A CA_BUNDLE path (file or directory of trusted certificates) provided to the `ssl_verify` keyword was silently discarded and replaced with `True` when passed to the constructor of the Uber Class (`APIHarnessV2`), the __OAuth2__ class, or any Service Class. Requests were then verified against the default trust store, breaking connectivity behind TLS-inspecting proxies and private CAs. This was a regression introduced in v1.3.0; the legacy Uber Class and v1.2.x Service Classes accepted a path. The constructor and the `ssl_verify` property setter now share the same handling: booleans and CA_BUNDLE paths (`str` or `os.PathLike`) are passed to requests, while empty strings and unsupported types fall back to `True` so verification is never disabled unintentionally. Closes #1521.
     - `_api_request/_request.py`
     - `_api_request/_request_connection.py`
