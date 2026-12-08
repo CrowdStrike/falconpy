@@ -58,6 +58,7 @@ from .._util import (
     encode_path_segment,
     )
 from .._enum import BaseURL, ContainerBaseURL, TokenFailReason
+from .._error import PayloadValidationError
 from .._constant import PREFER_IDS_IN_BODY, MOCK_OPERATIONS
 from .._endpoint import api_endpoints
 from .._log import LogFacility
@@ -371,12 +372,18 @@ class APIHarness:
             kwargs, url_base, container = self._handle_container_operations(kwargs, url_base)
             # Retrieve the endpoint URL from the command list and append to our base URL
             target = f"{url_base}{uber_command[0][2]}"
-            # Container image ID
-            target = self._handle_container_image_id(target, kwargs)
-            # Partition
-            target = self._handle_partition(target, kwargs)
-            # Distinct field
-            target = self._handle_distinct_field(target, kwargs)
+            try:
+                # Container image ID
+                target = self._handle_container_image_id(target, kwargs)
+                # Partition
+                target = self._handle_partition(target, kwargs)
+                # Distinct field
+                target = self._handle_distinct_field(target, kwargs)
+            except PayloadValidationError as invalid_path:
+                # Refused path values are returned as an error result. [Issue #1533]
+                if self.log:
+                    self.log.error(invalid_path.message)
+                return invalid_path.result
             # Handle any IDs that are in the wrong payload
             kwargs = self._handle_body_payload_ids(kwargs)
             # Check for authentication

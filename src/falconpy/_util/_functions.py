@@ -764,7 +764,13 @@ def process_service_request(calling_object: ServiceClass,  # pylint: disable=R09
                 base_url = f"https://{ContainerBaseURL[base].value}"
                 container = True
     # Handle any provided PATH variables, should happen before query string argument abstraction.
-    target_url = handle_path_variables(passed=kwargs, route_url=f"{base_url}{target_endpoint[2]}")
+    try:
+        target_url = handle_path_variables(passed=kwargs, route_url=f"{base_url}{target_endpoint[2]}")
+    except PayloadValidationError as invalid_path:
+        # Refused path values are returned like payload validation failures. [Issue #1533]
+        if calling_object.log:
+            calling_object.log.error(invalid_path.message)
+        return invalid_path.result
     # Retrieve our keyword arguments
     passed_keywords = kwargs.get("keywords", {})  # Changed from None in v1.3.3
     passed_params = kwargs.get("params", None)
@@ -816,11 +822,12 @@ def encode_path_segment(value: Any) -> str:
     A value that is itself a dot segment ("." or "..") contains nothing to
     escape, and escaping the dots does not help because the HTTP client decodes
     them again before it normalizes the path. Such a value is never a valid
-    identifier, so it is refused.
+    identifier, so it is refused with a PayloadValidationError, which callers
+    return as a standard 400 error result.
     """
     encoded = quote(str(value), safe="")
     if encoded in (".", ".."):
-        raise ValueError(f"'{encoded}' is not a valid value for a path parameter.")
+        raise PayloadValidationError(f"'{encoded}' is not a valid value for a path parameter.")
 
     return encoded
 
