@@ -117,6 +117,9 @@ This has been a critical element in the development of the FalconPy project.
 + `@MRX-72`
 + Yashvardhan Khaitan, `@yashvardhan-khaitan`
 + `@ManuelFCastillo`
++ Ajay Kumar Pondugala, `@ajaykr0905`
++ Giri Kondisetty, `@giri-kondisetty`
++ QianEric, `@qianeric-backup`
 
 
 ## Sponsors
