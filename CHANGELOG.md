@@ -1,5 +1,11 @@
 # Version 1.6.8
 ## Added features and functionality
++ Updated: Renamed the __Charlotte__ parent service collection to __AgentWorks__, the product its operations belong to: AgentWorks builds and evaluates the agents that run in Charlotte AI, Fusion workflows and elsewhere. `Charlotte` and `AgenticStudio` remain available as backward compatible aliases, including from `falconpy.charlotte` and `falconpy.agentic_studio`.
+    - `__init__.py`
+    - `agent_works.py`
+    - `agentic_studio.py`
+    - `charlotte.py`
+
 + Updated: Updated the `agent_id` parameter description in the _aggregateDetectionsV1_ and _queryDetectionsV1_ operations, updated the `ids` parameter description in the _entitiesAgentsV1_ and _entitiesSessionActivityV1_ operations, updated the `id` parameter description in the _entitiesExecutionsV1_, _entitiesFileEventsV1_, _entitiesNetworkEventsV1_, and _entitiesProcessTreeV1_ operations, updated the `limit` parameter description in the _queryExecutionsV1_, _querySkillUsageV1_, and _queryToolUsageV1_ operations, and updated the `offset` parameter description in the _queryExecutionsV1_, _querySkillUsageV1_, and _queryToolUsageV1_ operations within the __AIDR__ service collection.
     - `_endpoint/_aidr.py`
     - `aidr.py`
