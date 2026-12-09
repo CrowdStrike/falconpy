@@ -2001,6 +2001,7 @@ AgentTemplates
 AgentInvocation
 AgentStudio
 AgenticStudio
+AgentWorks
 Charlotte
 Khaitan
 Yashvardhan
