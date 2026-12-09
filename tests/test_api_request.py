@@ -5,6 +5,7 @@ import os
 import sys
 import logging
 import pytest
+import requests
 
 # Authentication via the test_authorization.py
 from tests import test_authorization as Authorization
@@ -296,6 +297,48 @@ class TestPerformRequestLogCoverage:
         assert result["body"]["errors"][0]["message"] == (
             "No content was received for this request."
         )
+
+    @staticmethod
+    def _json_labelled_response(content: bytes, charset: str = None):
+        """Build a response whose header claims JSON, with the given raw bytes and declared charset."""
+        response = requests.Response()
+        response.status_code = 502
+        response.headers["Content-Type"] = f"application/json; charset={charset}" if charset else "application/json"
+        # The HTTP adapter sets this from the Content-Type header; a hand-built Response does not.
+        response.encoding = charset
+        response._content = content
+        return response
+
+    def test_malformed_json_with_non_ascii_is_surfaced(self, monkeypatch):
+        """Malformed JSON with non-ASCII bytes takes the non-JSON path, not an ascii codec error [Issue 1298]."""
+        import falconpy._util._functions as _funcs
+
+        raw = '{"resources": [{"name": "Ángel"'
+        response = self._json_labelled_response(raw.encode("utf-8"))
+        monkeypatch.setattr(_funcs.requests, "request", lambda *a, **kw: response)
+        result = perform_request(method="GET", endpoint="https://api.crowdstrike.com/x", headers={}, verify=True)
+        assert result["status_code"] == 502
+        assert result["body"]["errors"][0]["message"] == raw
+
+    def test_json_fallback_decodes_utf8(self, monkeypatch):
+        """Valid UTF-8 JSON that resp.json() cannot read is still parsed by the fallback [Issue 1298]."""
+        import falconpy._util._functions as _funcs
+
+        response = self._json_labelled_response('{"resources": [{"name": "Ángel"}]}'.encode("utf-8"),
+                                                charset="utf-32")
+        monkeypatch.setattr(_funcs.requests, "request", lambda *a, **kw: response)
+        result = perform_request(method="GET", endpoint="https://api.crowdstrike.com/x", headers={}, verify=True)
+        assert result["body"]["resources"] == [{"name": "Ángel"}]
+
+    def test_non_utf8_json_bytes_do_not_raise_a_codec_error(self, monkeypatch):
+        """Bytes that are not UTF-8 must not surface as a codec error [Issue 1298]."""
+        import falconpy._util._functions as _funcs
+
+        response = self._json_labelled_response('{"resources": [{"name": "Ángel"'.encode("latin-1"))
+        monkeypatch.setattr(_funcs.requests, "request", lambda *a, **kw: response)
+        result = perform_request(method="GET", endpoint="https://api.crowdstrike.com/x", headers={}, verify=True)
+        assert result["status_code"] == 502
+        assert "codec" not in result["body"]["errors"][0]["message"]
 
     def test_non_json_content_warning_retains_body(self):
         """The warning must retain the raw body and remain a NoContentWarning."""
