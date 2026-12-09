@@ -294,7 +294,8 @@ def calc_content_return(resp: requests.Response,
         except JSONDecodeError:
             if api_method != "HEAD":
                 # It says JSON in the headers but it came back to us as a binary string.
-                json_resp = loads(resp.content.decode("ascii"))
+                # JSON is UTF-8 (RFC 8259); malformed content falls through to the non-JSON handler. [Issue #1298]
+                json_resp = loads(resp.content.decode("utf-8", errors="replace"))
         finally:
             # Default behavior is to return results as a standardized dictionary.
             returned = Result(status_code=resp.status_code,
