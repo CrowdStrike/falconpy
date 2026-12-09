@@ -87,7 +87,7 @@ Some CrowdStrike Falcon API service collections are closely related. A _Parent S
 <!-- specter: parent service classes -->
 | Parent Service Class | Included Service Classes |
 | :-- | :-- |
-| `Charlotte` | `Agents`, `AgentInvocation`, `AgentTemplates`, `AgentVersions`, `KnowledgeBases`, `KnowledgeBaseFiles`, `KnowledgeBaseAuditEvents`, `Models`, `Skills`, `Spans`, `Tools`, `Stream`, `EvalCases`, `EvalDatasetEntries`, `EvalDatasets`, `EvalEvaluators`, `EvalRuns` |
+| `AgentWorks` | `Agents`, `AgentInvocation`, `AgentTemplates`, `AgentVersions`, `KnowledgeBases`, `KnowledgeBaseFiles`, `KnowledgeBaseAuditEvents`, `Models`, `Skills`, `Spans`, `Tools`, `Stream`, `EvalCases`, `EvalDatasetEntries`, `EvalDatasets`, `EvalEvaluators`, `EvalRuns` |
 | `ContainerSecurity` | `ContainerAlerts`, `ContainerDetections`, `ContainerImageCompliance`, `ContainerImages`, `ContainerVulnerabilities`, `DriftIndicators`, `ImageAssessmentPolicies` |
 | `Firewall` | `FirewallPolicies`, `FirewallManagement` |
 | `Foundry` | `FoundryLookupFiles`, `FoundryLogScale`, `CustomStorage`, `FaaSExecution` |
@@ -97,14 +97,14 @@ Some CrowdStrike Falcon API service collections are closely related. A _Parent S
 <!-- /specter: parent service classes -->
 
 ```python
-from falconpy import Charlotte
+from falconpy import AgentWorks
 
 # This example authenticates using Environment Authentication
-charlotte = Charlotte()
+agentworks = AgentWorks()
 
 # Operations from the Agents and Eval Datasets service collections are available from the same class
-agents = charlotte.query_studio_agents(limit=10)
-datasets = charlotte.query_eval_datasets(limit=10)
+agents = agentworks.query_studio_agents(limit=10)
+datasets = agentworks.query_eval_datasets(limit=10)
 ```
 
 
