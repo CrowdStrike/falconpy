@@ -111,6 +111,7 @@ from .admission_control_policies import AdmissionControlPolicies
 from .agent_invocation import AgentInvocation
 from .agent_templates import AgentTemplates
 from .agent_versions import AgentVersions
+from .agent_works import AgentWorks
 from .charlotte import Charlotte
 from .agentic_studio import AgenticStudio
 from .agents import Agents
@@ -335,7 +336,7 @@ __all__ = [
     "CodeSecurity", "NetworkContainment",
     "NetworkScanDetections", "Skills",
     "Guardian", "Seraphic",
-    "Charlotte",
+    "AgentWorks", "Charlotte",
     "ContainerSecurity",
     "Spotlight",
     "Serverless",

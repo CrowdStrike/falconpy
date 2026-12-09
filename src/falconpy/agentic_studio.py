@@ -35,5 +35,5 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 For more information, please refer to <https://unlicense.org>
 """
-# The AgenticStudio parent service collection is now Charlotte; this module keeps the 1.6.6 import path working.
-from .charlotte import AgenticStudio, Agentic_Studio, Charlotte  # noqa: F401  pylint: disable=W0611
+# The AgenticStudio parent service collection is now AgentWorks; this module keeps the 1.6.6 import path working.
+from .agent_works import AgenticStudio, Agentic_Studio, AgentWorks  # noqa: F401  pylint: disable=W0611
