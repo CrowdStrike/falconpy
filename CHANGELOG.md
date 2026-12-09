@@ -285,6 +285,11 @@
     - `tests/test_workflows.py`
 
 ## Issues resolved
++ Fixed: A JSON response that could not be parsed and contained non-ASCII characters returned a `500` error reading `'ascii' codec can't decode byte`. The fallback decoder now uses UTF-8, so these responses are parsed when valid and otherwise returned through the standard non-JSON response handling. Closes #1298.
+    - `_util/_functions.py`
+    - `tests/test_api_request.py`
+    - Thanks go out to @jayy-77 for identifying this issue! 🙇
+
 + Fixed: NGSIEM template uploads fail with `missing or empty yaml_template file content`. The _update_dashboard_from_template_, _create_saved_query_, _update_saved_query_from_template_ and _test_parser_from_template_ operations sent the `yaml_template` part without a filename, so it arrived as a plain form field instead of a file. The two update operations also now send `ids`, and _test_parser_from_template_ now sends `schema_validation_enabled`. Closes #1518.
     - `ngsiem.py`
     - `tests/test_ngsiem.py`
