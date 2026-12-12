@@ -14,6 +14,7 @@ r"""Threaded user grant lookup sample.
 
 Asynchronously retrieve all user grants for every user defined within the tenant and output
 the results to a comma-delimited text file. When not specified, this file is named user_grants.csv.
+The last_login_at column is blank when the user lookup provides no timestamp.
 
 Creation date: 11.13.2023 - jshcodes@CrowdStrike
 """
@@ -102,7 +103,8 @@ def get_extended_user_data(sdk: UserManagement,
                     "uid": detail["uid"],
                     "first_name": detail["first_name"],
                     "last_name": detail["last_name"],
-                    "user_created_at": detail["created_at"]
+                    "user_created_at": detail["created_at"],
+                    "last_login_at": detail.get("last_login_at")
                 }
             }
             # Add our cleaned dictionary to our master user information dictionary
@@ -113,6 +115,7 @@ def get_extended_user_data(sdk: UserManagement,
         grant["first_name"] = user_info[grant["uuid"]]["first_name"]
         grant["last_name"] = user_info[grant["uuid"]]["last_name"]
         grant["user_created_at"] = user_info[grant["uuid"]]["user_created_at"]
+        grant["last_login_at"] = user_info[grant["uuid"]]["last_login_at"]
 
     return grants
 
