@@ -134,8 +134,10 @@ def aggregate_payload(submitted_keywords: dict) -> dict:  # pylint: disable=R091
             returned_payload[key] = submitted_keywords.get(key, None)
 
     for key in int_keys:
-        if submitted_keywords.get(key, -1) >= 0:
-            returned_payload[key] = submitted_keywords.get(key, -1)
+        # A keyword passed as None is handled the same as one that was not passed
+        value = submitted_keywords.get(key, None)
+        if value is not None and value >= 0:
+            returned_payload[key] = value
 
     return returned_payload
 
