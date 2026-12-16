@@ -117,6 +117,7 @@ class FalconContainer(ServiceClass):
         state: Optional[str] = None,
         user_defined_alias: Optional[str] = None,
         body: Optional[dict] = None,
+        parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
     def scan_inventory(

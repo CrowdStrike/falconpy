@@ -57,6 +57,7 @@ class KnowledgeBases(ServiceClass):
         updated_at: Optional[str] = None,
         updated_by: Optional[dict] = None,
         body: Optional[dict] = None,
+        parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
     def queries_knowledge_bases_v1(

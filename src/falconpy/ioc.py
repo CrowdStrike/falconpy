@@ -148,6 +148,10 @@ class IOC(ServiceClass):
         sub_aggregates : list[str]
         time_zone : str
         type : str
+        from_parent : bool
+            Whether to include indicators from the parent CID.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
 
         This method only supports keywords for providing arguments.
 
@@ -164,6 +168,7 @@ class IOC(ServiceClass):
             calling_object=self,
             endpoints=Endpoints,
             operation_id="indicator_aggregate_v1",
+            keywords=kwargs,
             body=body,
             params=parameters
             )
