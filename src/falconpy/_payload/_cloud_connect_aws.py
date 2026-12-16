@@ -69,9 +69,9 @@ def aws_registration_payload(passed_keywords: dict) -> Dict[str, List[Dict[str, 
         item["iam_role_arn"] = passed_keywords.get("iam_role_arn", None)
     if passed_keywords.get("id", None):
         item["id"] = passed_keywords.get("id", None)
-    if passed_keywords.get("rate_limit_reqs", -1) >= 0:
+    if passed_keywords.get("rate_limit_reqs", None) is not None and passed_keywords.get("rate_limit_reqs") >= 0:
         item["rate_limit_reqs"] = passed_keywords.get("rate_limit_reqs", None)
-    if passed_keywords.get("rate_limit_time", -1) >= 0:
+    if passed_keywords.get("rate_limit_time", None) is not None and passed_keywords.get("rate_limit_time") >= 0:
         item["rate_limit_time"] = passed_keywords.get("rate_limit_time", None)
     if passed_keywords.get("static_external_id", None):
         item["static_external_id"] = passed_keywords.get("static_external_id", None)

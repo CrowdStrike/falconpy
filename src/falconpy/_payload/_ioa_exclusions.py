@@ -195,9 +195,9 @@ def ioa_custom_payload(passed_keywords: dict) -> dict:
 
     if passed_keywords.get("enabled", None) is not None:
         returned_payload["enabled"] = passed_keywords.get("enabled", None)
-    if passed_keywords.get("rulegroup_version", -1) >= 0:
+    if passed_keywords.get("rulegroup_version", None) is not None and passed_keywords.get("rulegroup_version") >= 0:
         returned_payload["rulegroup_version"] = passed_keywords.get("rulegroup_version", None)
-    if passed_keywords.get("disposition_id", -1) >= 0:
+    if passed_keywords.get("disposition_id", None) is not None and passed_keywords.get("disposition_id") >= 0:
         returned_payload["disposition_id"] = passed_keywords.get("disposition_id", None)
     if passed_keywords.get("field_values", None):
         field_values = passed_keywords.get("field_values")
