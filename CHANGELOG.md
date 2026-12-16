@@ -342,6 +342,11 @@
     - `tests/test_path_encoding.py`
     - Thanks go out to @giri-kondisetty for identifying, reporting and contributing the fix for this issue! 🙇
 
++ Fixed: Aggregate operations reject `None` for the `from`, `size`, `min_doc_count` and `max_doc_count` keywords, returning a `Keyword arguments are required to use this method.` error without sending the request. A keyword passed as `None` is now left out of the payload, and `0` is still sent. Closes #1541.
+    - `_payload/_generic.py`
+    - `tests/test_aggregate_payload.py`
+    - Thanks go out to @sainakakkar2006 for identifying, reporting and contributing the fix for this issue! 🙇
+
 + Fixed: _run_integration_task_v2_ built a body payload from the provided keywords but did not send it.
     - `aspm.py`
     - `tests/test_aspm_path_id.py`
