@@ -317,6 +317,18 @@
     - `tests/test_query_string_keywords.py`
     - Thanks go out to @ajaykr0905 for identifying, reporting and contributing the fix for this issue! 🙇
 
++ Fixed: Five more Service Class methods drop documented query string keywords. _entities_knowledge_bases_update_v1_ (__Knowledge Bases__, `project_id`), _create_user_mssp_ (__User Management__, `validate_only`), _update_registry_entities_ (__Falcon Container__, `id`), _indicator_aggregate_ (__IOC__, `filter` and `from_parent`) and _health_check_ (__Cloud Azure Registration__, `tenant_ids`) now pass their keywords to the query string. Methods that did not accept a `parameters` argument now do. Related to #1529.
+    - `cloud_azure_registration.py`
+    - `cloud_azure_registration.pyi`
+    - `falcon_container.py`
+    - `falcon_container.pyi`
+    - `ioc.py`
+    - `knowledge_bases.py`
+    - `knowledge_bases.pyi`
+    - `user_management.py`
+    - `user_management.pyi`
+    - `tests/test_query_string_keywords.py`
+
 + Fixed: Boolean keywords passed as `False` are dropped from network location, IDP policy rule and sensor update policy payloads. An explicit `False` for `enabled` (_create_network_locations_, _update_network_locations_ and _upsert_network_locations_), `enabled` and `simulation_mode` (_create_policy_rule_) and `show_early_adopter_builds` (sensor update policy create and update operations) is now sent. Keywords that are not provided are still left out. Closes #1530.
     - `_payload/_firewall.py`
     - `_payload/_identity_protection.py`
