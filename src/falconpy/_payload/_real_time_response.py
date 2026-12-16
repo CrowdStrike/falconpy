@@ -81,7 +81,7 @@ def command_payload(passed_keywords: dict) -> dict:  # pylint: disable=R0912  # 
         if passed_keywords.get(boolean, None) is not None:
             returned_payload[boolean] = passed_keywords.get(boolean, None)
 
-    if passed_keywords.get("id", -1) > -1:
+    if passed_keywords.get("id", None) is not None and passed_keywords.get("id") > -1:
         returned_payload["id"] = passed_keywords.get("id", None)
 
     list_keys = ["optional_hosts", "host_ids", "hosts_to_remove"]
