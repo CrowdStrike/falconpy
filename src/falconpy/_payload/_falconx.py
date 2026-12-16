@@ -74,7 +74,7 @@ def falconx_payload(passed_keywords: dict) -> dict:
             sandbox_item[key] = passed_keywords.get(key, None)
     if passed_keywords.get("enable_tor", None) is not None:
         sandbox_item["enable_tor"] = passed_keywords.get("enable_tor", None)
-    if passed_keywords.get("environment_id", 0) > 0:
+    if passed_keywords.get("environment_id", None) is not None and passed_keywords.get("environment_id") > 0:
         sandbox_item["environment_id"] = passed_keywords.get("environment_id", None)
     if sandbox_item:
         sandbox.append(sandbox_item)

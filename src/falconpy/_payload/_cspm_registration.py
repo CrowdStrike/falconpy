@@ -96,7 +96,7 @@ def cspm_registration_payload(passed_keywords: dict) -> Dict[str, List[Dict[str,
             item[key] = passed_keywords.get(key, None)
 
     for key in int_keys:
-        if passed_keywords.get(key, -1) >= 0:
+        if passed_keywords.get(key, None) is not None and passed_keywords.get(key) >= 0:
             item[key] = passed_keywords.get(key, -1)
 
     for key in list_keys:
@@ -148,7 +148,7 @@ def cspm_policy_payload(passed_keywords: dict) -> Dict[str, List[Dict[str, Union
             item[key] = passed_keywords.get(key, None)
 
     for key in int_keys:
-        if passed_keywords.get(key, -1) >= 0:
+        if passed_keywords.get(key, None) is not None and passed_keywords.get(key) >= 0:
             item[key] = passed_keywords.get(key, -1)
 
     for key in list_keys:

@@ -98,7 +98,7 @@ def azure_registration_payload(passed_keywords: dict) -> Dict[str, List[Dict[str
     if passed_keywords.get("default_subscription", None) is not None:
         item["default_subscription"] = passed_keywords.get("default_subscription", None)
 
-    if passed_keywords.get("years_valid", -1) >= 0:
+    if passed_keywords.get("years_valid", None) is not None and passed_keywords.get("years_valid") >= 0:
         item["years_valid"] = passed_keywords.get("years_valid", -1)
 
     returned_payload["resources"].append(item)
