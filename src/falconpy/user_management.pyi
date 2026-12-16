@@ -111,6 +111,7 @@ class UserManagement(ServiceClass):
         password: Optional[str] = None,
         uid: Optional[str] = None,
         body: Optional[dict] = None,
+        parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
     def delete_user_mssp(

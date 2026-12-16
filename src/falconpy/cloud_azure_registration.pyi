@@ -21,6 +21,7 @@ class CloudAzureRegistration(ServiceClass):
         *args: Union[str, List[str]],
         tenant_ids: Optional[Union[str, List[str]]] = None,
         body: Optional[dict] = None,
+        parameters: Optional[dict] = None,
     ) -> Union[Dict[str, Union[int, dict]], Result]: ...
 
     def get_registration(

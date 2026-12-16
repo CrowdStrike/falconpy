@@ -600,8 +600,12 @@ class FalconContainer(ServiceClass):
             body=body
             )
 
-    @force_default(defaults=["body"], default_types=["dict"])
-    def update_registry_entities(self: object, body: dict = None, **kwargs) -> Union[Dict[str, Union[int, dict]], Result]:
+    @force_default(defaults=["body", "parameters"], default_types=["dict", "dict"])
+    def update_registry_entities(self: object,
+                                 body: dict = None,
+                                 parameters: dict = None,
+                                 **kwargs
+                                 ) -> Union[Dict[str, Union[int, dict]], Result]:
         """Update the registry entity, as identified by the entity UUID, using the provided details.
 
         HTTP Method: PATCH
@@ -617,6 +621,10 @@ class FalconContainer(ServiceClass):
                 {
                     Payload here
                 }
+        id : str
+            UUID of the registry entity to update.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
 
         This method only supports keywords for providing arguments.
 
@@ -632,7 +640,9 @@ class FalconContainer(ServiceClass):
             calling_object=self,
             endpoints=Endpoints,
             operation_id="UpdateRegistryEntities",
-            body=body
+            keywords=kwargs,
+            body=body,
+            params=parameters
             )
 
     @force_default(defaults=["body"], default_types=["dict"])
