@@ -120,6 +120,7 @@ This has been a critical element in the development of the FalconPy project.
 + Ajay Kumar Pondugala, `@ajaykr0905`
 + Giri Kondisetty, `@giri-kondisetty`
 + QianEric, `@qianeric-backup`
++ Saina Kakkar, `@sainakakkar2006`
 
 
 ## Sponsors
