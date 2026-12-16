@@ -14,12 +14,17 @@ sys.path.append(os.path.abspath('src'))
 from falconpy import (
     AgentInvocation,
     Agents,
+    CloudAzureRegistration,
     CustomStorage,
+    FalconContainer,
     FalconXSandbox,
     FirewallManagement,
     Hosts,
+    IOC,
+    KnowledgeBases,
     NGSIEM,
-    RealTimeResponse
+    RealTimeResponse,
+    UserManagement
     )
 import falconpy._util._functions as _funcs
 
@@ -75,6 +80,26 @@ CASES = [
                  {"id": "inv-1", "status": "cancelled", "project_id": "proj-1"},
                  {"project_id": "proj-1"}, {"id": "inv-1", "status": "cancelled"},
                  id="update_agent_invocation"),
+    pytest.param(KnowledgeBases, "entities_knowledge_bases_update_v1",
+                 {"id": "kb-1", "name": "renamed", "project_id": "proj-1"},
+                 {"project_id": "proj-1"}, {"id": "kb-1", "name": "renamed"},
+                 id="entities_knowledge_bases_update_v1"),
+    pytest.param(UserManagement, "create_user_mssp",
+                 {"uid": "user@example.com", "validate_only": True},
+                 {"validate_only": True}, {"uid": "user@example.com"},
+                 id="create_user_mssp"),
+    pytest.param(FalconContainer, "update_registry_entities",
+                 {"id": "reg-1", "user_defined_alias": "renamed"},
+                 {"id": "reg-1"}, {"user_defined_alias": "renamed"},
+                 id="update_registry_entities"),
+    pytest.param(IOC, "indicator_aggregate",
+                 {"field": "type", "type": "terms", "filter": "type:'domain'", "from_parent": False},
+                 {"filter": "type:'domain'", "from_parent": False}, {"field": "type"},
+                 id="indicator_aggregate"),
+    pytest.param(CloudAzureRegistration, "health_check",
+                 {"tenant_ids": ["tenant-1"]},
+                 {"tenant_ids": ["tenant-1"]}, {},
+                 id="health_check"),
 ]
 
 

@@ -298,9 +298,10 @@ class KnowledgeBases(ServiceClass):
             body=body
             )
 
-    @force_default(defaults=["body"], default_types=["dict"])
+    @force_default(defaults=["body", "parameters"], default_types=["dict", "dict"])
     def entities_knowledge_bases_update_v1(self: object,
                                            body: dict = None,
+                                           parameters: dict = None,
                                            **kwargs
                                            ) -> Union[Dict[str, Union[int, dict]], Result]:
         """Update an existing knowledge base.
@@ -379,6 +380,8 @@ class KnowledgeBases(ServiceClass):
             The updated_by value.
         project_id : str
             Scope the operation to a project.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
 
         This method only supports keywords for providing arguments.
 
@@ -394,7 +397,9 @@ class KnowledgeBases(ServiceClass):
             calling_object=self,
             endpoints=Endpoints,
             operation_id="EntitiesKnowledgeBasesUpdateV1",
-            body=body
+            keywords=kwargs,
+            body=body,
+            params=parameters
             )
 
     @force_default(defaults=["parameters"], default_types=["dict"])

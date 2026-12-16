@@ -108,8 +108,13 @@ class CloudAzureRegistration(ServiceClass):
             body=body
             )
 
-    @force_default(defaults=["body"], default_types=["dict"])
-    def health_check(self: object, *args, body: dict = None, **kwargs) -> Union[Dict[str, Union[int, dict]], Result]:
+    @force_default(defaults=["body", "parameters"], default_types=["dict", "dict"])
+    def health_check(self: object,
+                     *args,
+                     body: dict = None,
+                     parameters: dict = None,
+                     **kwargs
+                     ) -> Union[Dict[str, Union[int, dict]], Result]:
         """Trigger health check scan for Azure registrations.
 
         HTTP Method: POST
@@ -124,6 +129,8 @@ class CloudAzureRegistration(ServiceClass):
             Azure tenant IDs.
         body : dict
             Full body payload as a dictionary. Not required if using other keywords.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
 
         Arguments
         ---------
@@ -143,7 +150,9 @@ class CloudAzureRegistration(ServiceClass):
             calling_object=self,
             endpoints=Endpoints,
             operation_id="cloud_registration_azure_trigger_health_check",
-            body=body
+            keywords=kwargs,
+            body=body,
+            params=parameters
             )
 
     @force_default(defaults=["parameters"], default_types=["dict"])

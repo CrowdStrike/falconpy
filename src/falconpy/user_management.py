@@ -556,8 +556,12 @@ class UserManagement(ServiceClass):
             body=body
             )
 
-    @force_default(defaults=["body"], default_types=["dict"])
-    def create_user_mssp(self: object, body: dict = None, **kwargs) -> Union[Dict[str, Union[int, dict]], Result]:
+    @force_default(defaults=["body", "parameters"], default_types=["dict", "dict"])
+    def create_user_mssp(self: object,
+                         body: dict = None,
+                         parameters: dict = None,
+                         **kwargs
+                         ) -> Union[Dict[str, Union[int, dict]], Result]:
         """Create a new user. Supports Flight Control.
 
         After creating a user, assign one or more roles with `user_roles_action`.
@@ -595,6 +599,10 @@ class UserManagement(ServiceClass):
             single sign-on is not enabled, we send a user activation request to their
             email address when you create the user with no password. The user should use
             the activation email to set their own password.
+        validate_only : bool
+            Only validate the request, without creating the user.
+        parameters : dict
+            Full parameters payload. Not required if using other keywords.
 
         Arguments
         ---------
@@ -619,7 +627,9 @@ class UserManagement(ServiceClass):
             calling_object=self,
             endpoints=Endpoints,
             operation_id="createUserV1",
-            body=body
+            keywords=kwargs,
+            body=body,
+            params=parameters
             )
 
     @force_default(defaults=["parameters"], default_types=["dict"])
