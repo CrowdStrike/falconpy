@@ -347,6 +347,15 @@
     - `tests/test_aggregate_payload.py`
     - Thanks go out to @sainakakkar2006 for identifying, reporting and contributing the fix for this issue! 🙇
 
++ Fixed: Seven more payload builders reject `None` for integer keywords the same way, returning a `Keyword arguments are required to use this method.` error without sending the request. A keyword passed as `None` is now left out, and every other value is handled as before. Related to #1541.
+    - `_payload/_cloud_connect_aws.py` (`rate_limit_reqs`, `rate_limit_time`)
+    - `_payload/_cspm_registration.py` (`years_valid`, `policy_id`)
+    - `_payload/_d4c_registration.py` (`years_valid`)
+    - `_payload/_falconx.py` (`environment_id`)
+    - `_payload/_ioa_exclusions.py` (`rulegroup_version`, `disposition_id`)
+    - `_payload/_real_time_response.py` (`id`)
+    - `tests/test_payload_none_integer_keywords.py`
+
 + Fixed: _run_integration_task_v2_ built a body payload from the provided keywords but did not send it.
     - `aspm.py`
     - `tests/test_aspm_path_id.py`
