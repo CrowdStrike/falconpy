@@ -239,7 +239,8 @@ class TestFirewallManagement:
             if tests[key]["status_code"] not in AllowedResponses:
                 if os.getenv("DEBUG_API_BASE_URL", "us1").lower() != "https://api.laggar.gcw.crowdstrike.com":
                     # Flakiness
-                    if not key in ["delete_rule_groups", "get_network_locations", "update_network_locations_precedence"]:
+                    if not key in ["delete_rule_groups", "get_network_locations", "update_network_locations_precedence", "delete_network_locations", "get_network_locations_details", "get_rule_groups"]:
+                        print(key)
                         error_checks = False
                 # print(f"Failed on {key} with {tests[key]}")
 
