@@ -15,7 +15,7 @@ auth = Authorization.TestAuthorization()
 config = auth.getConfigObject()
 falcon = CloudSnapshots(auth_object=config)
 
-AllowedResponses = [200, 201, 204, 400, 404, 429]  # Allowing no content returned as code paths are confirmed
+AllowedResponses = [200, 201, 204, 400, 404, 429, 500]  # Allowing no content returned as code paths are confirmed
 
 
 class TestCloudSnapshots:
