@@ -42,3 +42,39 @@ class TestCertificateBasedExclusions:
             #   print(key)
             #   print(tests[key])
         assert error_checks
+
+
+class TestCertificateBasedExclusionsBooleans:
+    """Confirm a False applied_globally is sent in the exclusion payload."""
+
+    @staticmethod
+    def _capture(monkeypatch):
+        """Intercept process_service_request, recording the body it receives."""
+        import falconpy.certificate_based_exclusions as exclusions_mod
+
+        captured = {}
+
+        def fake_request(**kwargs):
+            captured.update(kwargs)
+            return {"status_code": 200, "body": {}, "headers": {}}
+
+        monkeypatch.setattr(exclusions_mod, "process_service_request", fake_request)
+        return captured
+
+    def test_false_is_sent(self, monkeypatch):
+        """applied_globally=False must reach the API instead of being dropped."""
+        captured = self._capture(monkeypatch)
+        falcon.create_exclusions(name="excl", applied_globally=False)
+        assert captured["body"] == {"exclusions": [{"name": "excl", "applied_globally": False}]}
+
+    def test_true_is_sent(self, monkeypatch):
+        """applied_globally=True is still sent."""
+        captured = self._capture(monkeypatch)
+        falcon.create_exclusions(name="excl", applied_globally=True)
+        assert captured["body"] == {"exclusions": [{"name": "excl", "applied_globally": True}]}
+
+    def test_omitted_stays_omitted(self, monkeypatch):
+        """applied_globally is not added when it is not passed, and empty strings are still dropped."""
+        captured = self._capture(monkeypatch)
+        falcon.create_exclusions(name="excl", comment="")
+        assert captured["body"] == {"exclusions": [{"name": "excl"}]}

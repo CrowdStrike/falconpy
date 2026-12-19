@@ -91,9 +91,12 @@ def certificate_based_exclusions_payload(passed_keywords: dict) -> Dict[str, Lis
             certkey[key] = passed_keywords.get(key, None)
     if certkey:
         item["certificate"] = certkey
+    bool_keys = ["applied_globally"]
     for key in keys:
-        if passed_keywords.get(key, None):
-            item[key] = passed_keywords.get(key, None)
+        keyval = passed_keywords.get(key, None)
+        # Boolean keys must keep False, other keys are only added when truthy
+        if keyval or (key in bool_keys and keyval is not None):
+            item[key] = keyval
     for key in list_keys:
         if passed_keywords.get(key, None):
             provided = passed_keywords.get(key, None)

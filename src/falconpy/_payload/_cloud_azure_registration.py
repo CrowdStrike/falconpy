@@ -168,10 +168,13 @@ def cloud_azure_registration_legacy_payload(passed_keywords: dict) -> Dict[str, 
         "resources": []
     }
     keys = ["retain_client", "subscription_id", "tenant_id"]
+    bool_keys = ["retain_client"]
     item = {}
     for key in keys:
-        if passed_keywords.get(key, None):
-            item[key] = passed_keywords.get(key, None)
+        keyval = passed_keywords.get(key, None)
+        # Boolean keys must keep False, other keys are only added when truthy
+        if keyval or (key in bool_keys and keyval is not None):
+            item[key] = keyval
 
     returned["resources"].append(item)
 
