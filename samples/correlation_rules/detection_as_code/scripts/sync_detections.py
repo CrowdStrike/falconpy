@@ -169,7 +169,7 @@ class CorrelationRulesClient:
             'description',
             'severity',
             'tactic',
-            'technique'
+            'technique',
             'search.outcome',
             'search.filter',
             'search.lookback'
