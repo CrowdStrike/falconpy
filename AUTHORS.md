@@ -121,7 +121,11 @@ This has been a critical element in the development of the FalconPy project.
 + Giri Kondisetty, `@giri-kondisetty`
 + QianEric, `@qianeric-backup`
 + Saina Kakkar, `@sainakakkar2006`
-
++ `@zendannyy`
++ Aaron Thomas, `@arxhr007`
++ `@youssefelaboudy`
++ Vyankatesh Rohokale, `@VyankateshRohokale`
++ `@ethomas-cs`
 
 ## Sponsors
 Without the support of these executives, the FalconPy project would not have happened.
