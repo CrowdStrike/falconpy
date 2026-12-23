@@ -278,7 +278,8 @@ def calc_content_return(resp: requests.Response,
                         auth: bool,
                         log: Logger,
                         pythonic_mode: bool,
-                        api_method: str
+                        api_method: str,
+                        reject_redirects: bool = False
                         ) -> Union[dict, bytes]:
     """Calculate the returned content based upon the results from the call to requests."""
     returned = {}
@@ -287,6 +288,20 @@ def calc_content_return(resp: requests.Response,
         returned_content_type = resp.headers.get("Content-Type", "Binary")
     if log:
         log.debug("RECEIVED: Content returned in %s format", returned_content_type)
+    if reject_redirects and resp.status_code in (301, 302, 303, 307, 308):
+        # Redirect targets can contain signed download URLs.
+        headers = {key: value for key, value in resp.headers.items() if key.lower() != "location"}
+        error = APIError(
+            code=resp.status_code,
+            message="The download endpoint returned an HTTP redirect that was not followed.",
+            headers=headers
+        )
+        if log:
+            log.warning(error.message)
+        if pythonic_mode:
+            raise error
+        return error.result, returned_content_type
+
     if returned_content_type.startswith("application/json"):  # Issue 708
         json_resp: Union[dict, Result] = {}
         try:
@@ -465,7 +480,10 @@ def perform_request(endpoint: str = "",  # noqa: C901
                                                                              api.authenticating,
                                                                              api.log_util,
                                                                              pythonic,
-                                                                             api.method
+                                                                             api.method,
+                                                                             reject_redirects=kwargs.get(
+                                                                                 "reject_redirects", False
+                                                                             )
                                                                              )
                 # Expanded results allow for status code and
                 # header checks on binary returns.
@@ -804,7 +822,8 @@ def process_service_request(calling_object: ServiceClass,  # pylint: disable=R09
         "container": container,
         "pythonic": do_pythonic,
         "perform": True,
-        "stream": kwargs.get("stream", False)
+        "stream": kwargs.get("stream", False),
+        "reject_redirects": kwargs.get("reject_redirects", False)
     }
 
     return service_request(**new_keywords)
