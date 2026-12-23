@@ -225,6 +225,7 @@ class NGSIEM(ServiceClass):
         Returns
         -------
         binary object on SUCCESS, dict object containing API response on FAILURE.
+        Redirects are reported as errors. Use stream=True to inspect the raw response.
         """
         repository = kwargs.get("repository", None)
         filename = kwargs.get("filename", None)
@@ -241,6 +242,7 @@ class NGSIEM(ServiceClass):
                 params=parameters,
                 repository=repository,
                 filename=filename,
+                reject_redirects=True,
                 stream=kwargs.get("stream", False)
                 )
         else:
@@ -292,6 +294,7 @@ class NGSIEM(ServiceClass):
         Returns
         -------
         binary object on SUCCESS, dict object containing API response on FAILURE.
+        Redirects are reported as errors. Use stream=True to inspect the raw response.
         """
         repository = kwargs.get("repository", False)
         filename = kwargs.get("filename", False)
@@ -314,6 +317,7 @@ class NGSIEM(ServiceClass):
                 filename=filename,
                 namespace=namespace,
                 package=package,
+                reject_redirects=True,
                 stream=kwargs.get("stream", False)
                 )
         else:
@@ -361,6 +365,7 @@ class NGSIEM(ServiceClass):
         Returns
         -------
         binary object on SUCCESS, dict object containing API response on FAILURE.
+        Redirects are reported as errors. Use stream=True to inspect the raw response.
         """
         repository = kwargs.get("repository", None)
         filename = kwargs.get("filename", None)
@@ -380,6 +385,7 @@ class NGSIEM(ServiceClass):
                 repository=repository,
                 filename=filename,
                 package=package,
+                reject_redirects=True,
                 stream=kwargs.get("stream", False)
                 )
         else:
