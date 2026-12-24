@@ -132,3 +132,39 @@ class TestCloudAzureRegistration:
         falcon.cloud_registration_azure_create_registration(account_type="string", additional_features="string", additional_properties="string", api_client_key_id="string", api_client_key_type="string", cs_infra_region="string", cs_infra_subscription_id="string", cs_infra_subscription_name="string", deployment_method="string", deployment_stack_host_id="string", deployment_stack_host_region="string", deployment_stack_name="string", dspm_custom_vnet_configuration="string", dspm_host_subscription_id="string", dspm_network_configuration_type="string", dspm_regions="string", environment="string", event_hub_settings="string", management_group_ids="string", microsoft_graph_permission_ids="string", microsoft_graph_permission_ids_readonly="string", primary_domain="string", products="string", registration_description="string", registration_name="string", resource_name_prefix="string", resource_name_suffix="string", status="string", subscription_ids="string", tags="string", template_version="string", tenant_id="string", tenant_name="string", vulnerability_scanning_custom_vnet_configuration="string", vulnerability_scanning_host_subscription_id="string", vulnerability_scanning_network_configuration_type="string", vulnerability_scanning_regions="string")
         falcon.cloud_registration_azure_update_registration(account_type="string", additional_features="string", additional_properties="string", api_client_key_id="string", api_client_key_type="string", cs_infra_region="string", cs_infra_subscription_id="string", cs_infra_subscription_name="string", deployment_method="string", deployment_stack_host_id="string", deployment_stack_host_region="string", deployment_stack_name="string", dspm_custom_vnet_configuration="string", dspm_host_subscription_id="string", dspm_network_configuration_type="string", dspm_regions="string", environment="string", event_hub_settings="string", management_group_ids="string", microsoft_graph_permission_ids="string", microsoft_graph_permission_ids_readonly="string", primary_domain="string", products="string", registration_description="string", registration_id="string", registration_name="string", resource_name_prefix="string", resource_name_suffix="string", status="string", subscription_ids="string", tags="string", template_version="string", tenant_id="string", tenant_name="string", vulnerability_scanning_custom_vnet_configuration="string", vulnerability_scanning_host_subscription_id="string", vulnerability_scanning_network_configuration_type="string", vulnerability_scanning_regions="string")
         assert True
+
+
+class TestCloudAzureRegistrationLegacyBooleans:
+    """Confirm a False retain_client is sent when deleting legacy subscriptions."""
+
+    @staticmethod
+    def _capture(monkeypatch):
+        """Intercept process_service_request, recording the body it receives."""
+        import falconpy.cloud_azure_registration as azure_mod
+
+        captured = {}
+
+        def fake_request(**kwargs):
+            captured.update(kwargs)
+            return {"status_code": 200, "body": {}, "headers": {}}
+
+        monkeypatch.setattr(azure_mod, "process_service_request", fake_request)
+        return captured
+
+    def test_false_is_sent(self, monkeypatch):
+        """retain_client=False must reach the API instead of being dropped."""
+        captured = self._capture(monkeypatch)
+        falcon.delete_legacy_subscription(subscription_id="sub", tenant_id="ten", retain_client=False)
+        assert captured["body"] == {"resources": [{"retain_client": False, "subscription_id": "sub", "tenant_id": "ten"}]}
+
+    def test_true_is_sent(self, monkeypatch):
+        """retain_client=True is still sent."""
+        captured = self._capture(monkeypatch)
+        falcon.delete_legacy_subscription(subscription_id="sub", tenant_id="ten", retain_client=True)
+        assert captured["body"] == {"resources": [{"retain_client": True, "subscription_id": "sub", "tenant_id": "ten"}]}
+
+    def test_omitted_stays_omitted(self, monkeypatch):
+        """retain_client is not added when it is not passed, and empty strings are still dropped."""
+        captured = self._capture(monkeypatch)
+        falcon.delete_legacy_subscription(subscription_id="sub", tenant_id="")
+        assert captured["body"] == {"resources": [{"subscription_id": "sub"}]}

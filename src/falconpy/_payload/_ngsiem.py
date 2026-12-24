@@ -270,9 +270,11 @@ def ngsiem_data_connection_payload(passed_keywords: dict) -> Dict[str, Union[str
             "parser", "vendor_name", "vendor_product_name"
             ]
     list_keys = ["log_sources"]
+    bool_keys = ["enable_host_enrichment", "enable_user_enrichment"]
     for key in keys:
-        if passed_keywords.get(key, None):
-            keyval = passed_keywords.get(key, None)
+        keyval = passed_keywords.get(key, None)
+        # Boolean keys must keep False, other keys are only added when truthy
+        if keyval or (key in bool_keys and keyval is not None):
             if key in list_keys and isinstance(keyval, str):
                 keyval = keyval.split(",")
             returned[key] = keyval

@@ -565,3 +565,39 @@ class TestNGSIEMTemplateUploads:
         """schema_validation_enabled reaches the API as a form field."""
         body = self._sent(monkeypatch, "test_parser_from_template", schema_validation_enabled=True)
         assert b'name="schema_validation_enabled"\r\n\r\ntrue' in body
+
+
+class TestNGSIEMDataConnectionBooleans:
+    """Confirm False booleans are sent in the data connection payload."""
+
+    @staticmethod
+    def _capture(monkeypatch):
+        """Intercept process_service_request, recording the body it receives."""
+        import falconpy.ngsiem as ngsiem_mod
+
+        captured = {}
+
+        def fake_request(**kwargs):
+            captured.update(kwargs)
+            return {"status_code": 200, "body": {}, "headers": {}}
+
+        monkeypatch.setattr(ngsiem_mod, "process_service_request", fake_request)
+        return captured
+
+    def test_false_is_sent(self, monkeypatch):
+        """A False enrichment flag must reach the API instead of being dropped."""
+        captured = self._capture(monkeypatch)
+        falcon.create_data_connection(name="conn", enable_host_enrichment=False, enable_user_enrichment=False)
+        assert captured["body"] == {"name": "conn", "enable_host_enrichment": False, "enable_user_enrichment": False}
+
+    def test_true_is_sent(self, monkeypatch):
+        """A True enrichment flag is still sent."""
+        captured = self._capture(monkeypatch)
+        falcon.create_data_connection(name="conn", enable_host_enrichment=True, enable_user_enrichment=True)
+        assert captured["body"] == {"name": "conn", "enable_host_enrichment": True, "enable_user_enrichment": True}
+
+    def test_omitted_stays_omitted(self, monkeypatch):
+        """Flags that are not passed are not added to the payload, and empty strings are still dropped."""
+        captured = self._capture(monkeypatch)
+        falcon.create_data_connection(name="conn", description="", log_sources="a,b")
+        assert captured["body"] == {"name": "conn", "log_sources": ["a", "b"]}
