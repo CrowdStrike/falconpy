@@ -970,7 +970,7 @@ class CustomStorage(ServiceClass):
             operation_id="BatchGetObjects",
             keywords=kwargs,
             params=parameters,
-            path_id=target_collection_name
+            collection_name=target_collection_name
             )
 
     @force_default(defaults=["parameters"], default_types=["dict"])
@@ -1020,7 +1020,8 @@ class CustomStorage(ServiceClass):
             operation_id="BatchGetObjectsByVersion",
             keywords=kwargs,
             params=parameters,
-            path_id=target_collection_name
+            collection_name=target_collection_name,
+            collection_version=target_collection_version
             )
 
     # These method names align to the operation IDs in the API but

@@ -38,6 +38,7 @@ For more information, please refer to <https://unlicense.org>
 from __future__ import annotations
 import base64
 import functools
+import re
 from warnings import warn
 from json import loads
 try:
@@ -741,7 +742,7 @@ def process_service_request(calling_object: ServiceClass,  # pylint: disable=R09
     collection_name -- Repository collection name [PATH] (Custom Objects API)
     collection_version -- Repository version [PATH] (Custom Objects API)
     object_key -- Object Key [PATH] (Custom Objects API)
-    path_id -- ASPM ID path variable [PATH] (ASPM API)
+    path_id -- Value for the only path variable of an operation [PATH] (ASPM, Code Security and Falcon Container APIs)
     stream -- Enabling streaming download.
     """
     # Log the operation ID if we have logging enabled.
@@ -861,8 +862,9 @@ def handle_path_variables(passed: dict, route_url: str):
     if passed_vertex_type:
         route_url = route_url.format(encode_path_segment(passed_vertex_type))
     passed_id = passed.get("path_id", None)
-    if "aspm-api-gateway" in route_url and passed_id:
-        route_url = route_url.format(encode_path_segment(passed_id))
+    if passed_id:
+        # Used by operations with one PATH variable. Its placeholder can have any name, or none.
+        route_url = re.sub(r"{\w*}", encode_path_segment(passed_id), route_url)
     # Falcon Container
     passed_uuid = passed.get("uuid", None)
     if passed_uuid:
