@@ -92,7 +92,7 @@ def perform_lookup(clid, csec, mid, base, cr_id, seq):  # pylint: disable=R0913
     # Loop through each Cloud Request ID provided and check it's status
     for request_id in cr_id.split(","):
         result = rtr.check_admin_command_status(cloud_request_id=request_id,
-                                                sequence=seq
+                                                sequence_id=seq
                                                 )
 
         # Display the Cloud Request ID
@@ -100,11 +100,12 @@ def perform_lookup(clid, csec, mid, base, cr_id, seq):  # pylint: disable=R0913
 
         # Display the API error result
         if result["status_code"] != 200:
-            for err in result["body"]["errors"]:
+            for err in result["body"].get("errors", []):
                 print(f"[{err['code']}] {err['message']}\n")
+            continue
 
         # Display the contents of `stdout` and `stderr` for the returned result
-        for execution in result["body"]["resources"]:
+        for execution in result["body"].get("resources", []):
             for std in ["stdout", "stderr"]:
                 if std in execution:
                     if execution[std]:
