@@ -129,7 +129,18 @@ def scrub_target(oper: str, scrubbed: str, kwas: dict) -> str:
         "StartSearchV1": ["repository"],
         "GetSearchStatusV1": ["repository", "id", "search_id"],
         "StopSearchV1": ["repository", "id"],
-        "GetReportByScanID": ["uuid"]
+        "GetReportByScanID": ["uuid"],
+        "HandleGetReportByScanID": ["uuid"],
+        "HandleGetReportByScanIDV2": ["uuid"],
+        "GetSCMConnection": ["uuid"],
+        "DeleteSCMConnection": ["uuid"],
+        "TriggerSCMSync": ["uuid"],
+        "DeleteExclusionRule": ["id"],
+        "GetPullJob": ["pull_job_id"],
+        "ListSCMRepositoryBranches": ["repository_id"],
+        "CreatePullJob": ["repository_id"],
+        "BatchGetObjects": ["collection_name"],
+        "BatchGetObjectsByVersion": ["collection_name", "collection_version"]
     }
     for field_value, field_names in field_mapping.items():
         if oper == field_value:  # Only perform replacements on mapped operation IDs.
