@@ -60,15 +60,24 @@ def retrieve_uptimes(detail: dict, sdk: RealTimeResponse, sdk_admin: RealTimeRes
         """Check the returned RTR result for a result or an error message."""
         request_id = rtr_result["body"]["resources"][0]["cloud_request_id"]
         keyname = f"{host_id} [{dev_id}]"
-        completed = False
-        while not completed:
-            # stdout will be small, so we can go with the default sequence_id of 0
-            result = sdk_admin.check_admin_command_status(cloud_request_id=request_id)
-            stdout = result["body"]["resources"][0]["stdout"]
-            stderr = result["body"]["resources"][0]["stderr"]
-            if stdout or stderr:
-                completed = True
-        sdk.delete_session(session_id=session_id)
+        try:
+            while True:
+                # stdout will be small, so we can go with the default sequence_id of 0
+                result = sdk_admin.check_admin_command_status(cloud_request_id=request_id)
+                body = (result or {}).get("body", {})
+                resources = body.get("resources") or []
+                if (result or {}).get("status_code", 200) != 200 or not resources:
+                    errors = body.get("errors") or []
+                    detail = errors[0].get("message", "no result returned") if errors else "no result returned"
+                    print(f"Unable to retrieve RTR uptime result for {host_id} [{dev_id}]: {detail}")
+                    return
+                resource = resources[0]
+                stdout = resource.get("stdout") or ""
+                stderr = resource.get("stderr") or ""
+                if resource.get("complete") or stdout or stderr:
+                    break
+        finally:
+            sdk.delete_session(session_id=session_id)
         results[keyname] = stdout
         if stderr:
             results[keyname] = stderr
