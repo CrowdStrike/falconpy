@@ -669,6 +669,9 @@ def args_to_params(payload: dict,
     Returns: dictionary representing QueryString parameters.
     """
     returned_payload = {}
+    # Merge keyword values into a copy, the dictionary passed by the caller is left unchanged.
+    if isinstance(payload, dict):
+        payload = dict(payload)
     if epname != "Manual":  # pylint: disable=R1702
         if epname in operation_deprecation_mapping:
             deprecated_operation(pyth, log_utl, epname, operation_deprecation_mapping[epname])
